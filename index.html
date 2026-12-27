@@ -332,6 +332,7 @@ footer p{max-width:80ch}
 .report[hidden]{display:none}
 .report h3{font-size:1.25rem}
 .report pre{white-space:pre-wrap;word-break:break-word;font-family:"IBM Plex Mono",monospace;font-size:.84rem;line-height:1.6;background:var(--bg);border-radius:12px;padding:16px;margin:14px 0 0}
+.report pre[hidden],.report .alert[hidden]{display:none}
 .copy-status{font-size:.88rem;color:var(--accent2);font-weight:700;align-self:center}
 /* guia + legenda + blocos separados */
 .howto{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 14px;padding:0;list-style:none}
@@ -399,6 +400,7 @@ footer p{max-width:80ch}
 @media print{
   body{background:#fff}
   body.calc-invalid #relatorio pre{display:none!important}
+  #report-invalid{display:none!important}
   body.calc-invalid #relatorio::after{content:"Relatório bloqueado: há valores inválidos na calculadora (ex.: negativo ou parcela acima de 100%). Corrija os campos marcados para emitir, baixar, copiar ou imprimir.";display:block;font-weight:700;padding:16px 0}
   .wrap>*{display:none!important}
   .wrap>#calculadora{display:block!important}
@@ -804,6 +806,7 @@ h1:focus,h2:focus{outline:none}
     <div class="report-brand"><span class="brand brand--sm"><svg class="brand-mark" viewBox="2 4 60 56" role="img" aria-label="Logo ProvaR Carbono: círculo aberto grafite, check laranja queimado e trilha de pontos de evidência"><path class="bm-circle" d="M45 17 A21 21 0 1 0 45 47"/><path class="bm-check" d="M20 33 L28.5 41.5 L45 21"/><circle class="bm-dot bm-dot--o" cx="52.5" cy="25" r="2.5"/><circle class="bm-dot" cx="53.5" cy="33" r="2.1"/><circle class="bm-dot bm-dot--o" cx="51.5" cy="41" r="1.7"/></svg><span class="brand-text"><span class="brand-word">Prova<span class="brand-r">R</span> <span class="brand-carbono">Carbono</span></span><span class="brand-tag">o carbono da tua cadeia, com prova</span></span></span></div>
     <h3>Relatório simples para análise</h3>
     <p style="color:var(--muted);margin:0;font-size:.92rem">Separado por origem: <strong>✏️ o que você informou</strong>, <strong>🔒 o que veio automático da metodologia</strong> e <strong>📊 o resultado calculado</strong>. Confira, baixe ou copie. Para PDF, imprima esta página pelo navegador — só o relatório sai na impressão.</p>
+    <div class="alert" id="report-invalid" role="alert" hidden><strong>⛔ Relatório invalidado:</strong> os dados atuais têm valores inválidos (veja os campos marcados na calculadora). O texto do relatório foi ocultado para não exibir valores antigos ou normalizados — corrija os campos para o relatório voltar a ser exibido e liberado para baixar, copiar ou imprimir.</div>
     <pre id="report-text"></pre>
     <div class="btn-row">
       <button class="btn primary" id="btn-txt" type="button">Baixar resumo (.txt)</button>
@@ -1292,8 +1295,8 @@ sim();
       mudou:"só o <strong>agrupamento</strong> muda — escopos viram <strong>categorias 1 a 4</strong> da norma (5 e 6 fora do teste). O total e os fatores são os mesmos."},
     sbce:{t:"📊 Triagem regulatória — SBCE (Lei 15.042/2024, art. 30)",sub:"Separada do inventário corporativo: os limiares valem para as emissões das fontes e instalações reguladas (diretas). Energia comprada e material comprado não entram no enquadramento.",
       nome:"Triagem SBCE",
-      auto:[["Limiar automático de monitoramento","10.000 tCO₂e/ano (art. 30)"],
-        ["Limiar automático de reconciliação","25.000 tCO₂e/ano (art. 30)"],
+      auto:[["Limiar automático de monitoramento","acima de 10.000 tCO₂e/ano (art. 30); até 10.000, fora"],
+        ["Limiar automático de conciliação","acima de 25.000 tCO₂e/ano (art. 30); até 25.000, monitoramento"],
         ["Base da triagem regulatória","Só emissões diretas das fontes/instalações reguladas (escopo 1 de combustíveis/processo informados), anualizadas"],
         ["Fora da triagem","Energia comprada (escopo 2) e material, resíduo e frete (escopo 3) — ficam no inventário corporativo, não no enquadramento"],
         ["GWP / fatores","AR5 · mesmos fatores automáticos abaixo"]],
@@ -1418,6 +1421,14 @@ sim();
       aco:aco,aluminio:aluminio,aterro:aterro,reciclado:reciclado,frete:frete,
       e1:e1,e2:e2,e3:e3,total:total,anual:anual,sbceBase:sbceBase,foraSbce:foraSbce,prod:prod,receita:receita,aloc:aloc,parcela:parcela,preco:preco,custo:custo};
   }
+  /* art. 30 da Lei 15.042/2024: monitoramento só ACIMA de 10.000 e conciliação só ACIMA de 25.000 tCO2e/ano.
+     Arredonda a 6 casas para o valor exato no limiar não cair na faixa seguinte por erro de ponto flutuante. */
+  function faixaSbce(base){
+    var b=Math.round(base*1000000)/1000000;
+    if(b<=10000)return "fora";
+    if(b<=25000)return "monitoramento";
+    return "conciliacao";
+  }
   function bars(rows){
     var max=Math.max.apply(null,rows.map(function(r){return r[1];}).concat([0.0001]));
     return rows.map(function(r){
@@ -1456,15 +1467,15 @@ sim();
       bigK="Base de triagem SBCE — emissões diretas anualizadas";bigV=f2(r.sbceBase)+" tCO₂e/ano";
       bigD="Inventário corporativo total (separado): "+f2(r.anual)+" tCO₂e/ano anualizados. Só a base direta acima é comparada aos limiares do art. 30.";
       barRows=[["Diretas · entram na triagem (anualizado)",r.sbceBase],["Energia + material/resíduo/frete · fora da triagem",r.foraSbce]];
-      var faixa,cls;
-      if(r.sbceBase<10000){faixa="Base direta abaixo de 10.000 tCO₂e/ano — fora do monitoramento do SBCE nesta triagem, mesmo que o inventário total seja maior. A pressão para medir vem da homologação do cliente, não da lei.";cls="ok";}
-      else if(r.sbceBase<=25000){faixa="Base direta entre 10.000 e 25.000 tCO₂e/ano — faixa de monitoramento e relato no SBCE (MRV). Organizar a trilha de evidências vira prioridade.";cls="";}
-      else{faixa="Base direta acima de 25.000 tCO₂e/ano — faixa de reconciliação no SBCE, com obrigações mais pesadas. Procure orientação especializada.";cls="";}
+      var faixa,cls,fx=faixaSbce(r.sbceBase);
+      if(fx==="fora"){faixa="Base direta de até 10.000 tCO₂e/ano — fora do monitoramento do SBCE nesta triagem (a lei fala em acima de 10.000), mesmo que o inventário total seja maior. A pressão para medir vem da homologação do cliente, não da lei.";cls="ok";}
+      else if(fx==="monitoramento"){faixa="Base direta acima de 10.000 e até 25.000 tCO₂e/ano — faixa de monitoramento e relato no SBCE (MRV). Organizar a trilha de evidências vira prioridade.";cls="";}
+      else{faixa="Base direta acima de 25.000 tCO₂e/ano — faixa de conciliação no SBCE, com obrigações mais pesadas. Procure orientação especializada.";cls="";}
       kvRows=[["Base de triagem SBCE (diretas, escopo 1)",f2(r.sbceBase)+" tCO₂e/ano"],
         ["Inventário corporativo total (escopos 1+2+3)",f2(r.anual)+" tCO₂e/ano"],
         ["Fora da triagem: energia comprada + escopo 3",f2(r.foraSbce)+" tCO₂e/ano"],
-        ["Limiar de monitoramento (art. 30)","10.000 tCO₂e/ano"],["Limiar de reconciliação (art. 30)","25.000 tCO₂e/ano"],
-        ["Distância da base até o 1º limiar",r.sbceBase<10000?f2(10000-r.sbceBase)+" tCO₂e/ano abaixo":f2(r.sbceBase-10000)+" tCO₂e/ano acima"]].concat(baseKv);
+        ["Limiar de monitoramento (art. 30)","acima de 10.000 tCO₂e/ano"],["Limiar de conciliação (art. 30)","acima de 25.000 tCO₂e/ano"],
+        ["Distância da base até o 1º limiar",fx==="fora"?(Math.round(r.sbceBase*1000000)/1000000===10000?"no limiar":f2(10000-r.sbceBase)+" tCO₂e/ano abaixo"):f2(r.sbceBase-10000)+" tCO₂e/ano acima"]].concat(baseKv);
       alert='<div class="alert '+cls+'"><strong>Triagem regulatória (art. 30 da Lei 15.042/2024):</strong> '+faixa+' Material comprado, resíduo, frete e energia comprada são emissões indiretas: entram no inventário corporativo, <strong>não</strong> no enquadramento. É triagem — o enquadramento jurídico definitivo depende das fontes/instalações reguladas e da regulamentação; isto não é parecer jurídico.</div>';
     }else{
       bigK="Créditos equivalentes ao período";bigV=f2(r.total)+" créditos";
@@ -1543,7 +1554,8 @@ sim();
     L.push("- Escopo 2 / Cat. 2 (energia): "+f2(r.e2)+" tCO2e");
     L.push("- Escopo 3 (material, resíduos, frete): "+f2(r.e3)+" tCO2e");
     L.push("- TOTAL: "+f2(r.total)+" tCO2e · projeção anualizada: "+f2(r.anual)+" tCO2e/ano");
-    L.push("- Triagem regulatória SBCE (art. 30, Lei 15.042/2024) — SEPARADA do inventário: base de emissões diretas (escopo 1) anualizada = "+f2(r.sbceBase)+" tCO2e/ano -> "+(r.sbceBase<10000?"abaixo de 10.000 tCO2e/ano (fora do monitoramento nesta triagem)":r.sbceBase<=25000?"entre 10.000 e 25.000 tCO2e/ano (faixa de monitoramento)":"acima de 25.000 tCO2e/ano (faixa de reconciliação)")+". Energia comprada e escopo 3 ("+f2(r.foraSbce)+" tCO2e/ano anualizados) NÃO entram no enquadramento. Triagem, não enquadramento jurídico definitivo.");
+    var fxSbce=faixaSbce(r.sbceBase);
+    L.push("- Triagem regulatória SBCE (art. 30, Lei 15.042/2024) — SEPARADA do inventário: base de emissões diretas (escopo 1) anualizada = "+f2(r.sbceBase)+" tCO2e/ano -> "+(fxSbce==="fora"?"até 10.000 tCO2e/ano (fora do monitoramento nesta triagem; a lei fala em acima de 10.000)":fxSbce==="monitoramento"?"acima de 10.000 e até 25.000 tCO2e/ano (faixa de monitoramento)":"acima de 25.000 tCO2e/ano (faixa de conciliação)")+". Energia comprada e escopo 3 ("+f2(r.foraSbce)+" tCO2e/ano anualizados) NÃO entram no enquadramento. Triagem, não enquadramento jurídico definitivo.");
     if(r.prod)L.push("- Intensidade: "+f2(r.total/r.prod)+" tCO2e por tonelada produzida");
     if(r.receita)L.push("- Intensidade: "+f2(r.total/(r.receita/1000000))+" tCO2e por R$ 1 milhão de receita");
     L.push("- Parcela atribuída à âncora ("+f0(r.aloc)+"% declarado): "+f2(r.parcela)+" tCO2e");
@@ -1563,7 +1575,16 @@ sim();
     L.push("3. Fechar o mês e gerar o dossiê pronto para verificação, com lacunas declaradas.");
     return L.join("\n");
   }
-  function buildReport(){el("report-text").textContent=reportText();}
+  function buildReport(){
+    var rt=el("report-text"),ri=el("report-invalid");
+    if(validate().erros>0){
+      /* relatório já aberto não pode continuar exibindo texto com valores normalizados/antigos */
+      rt.textContent="";rt.hidden=true;ri.hidden=false;
+      var st=el("copy-status");if(st)st.textContent="";
+      return;
+    }
+    ri.hidden=true;rt.hidden=false;rt.textContent=reportText();
+  }
   function bloqueado(){return validate().erros>0;}
   el("btn-relatorio").addEventListener("click",function(){
     if(bloqueado()){el("valid-summary").scrollIntoView({behavior:"smooth",block:"center"});return;}
