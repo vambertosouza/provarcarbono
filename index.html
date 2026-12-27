@@ -398,6 +398,8 @@ footer p{max-width:80ch}
 @media (prefers-reduced-motion: reduce){.auto-card.flash{animation:none}}
 @media print{
   body{background:#fff}
+  body.calc-invalid #relatorio pre{display:none!important}
+  body.calc-invalid #relatorio::after{content:"Relatório bloqueado: há valores inválidos na calculadora (ex.: negativo ou parcela acima de 100%). Corrija os campos marcados para emitir, baixar, copiar ou imprimir.";display:block;font-weight:700;padding:16px 0}
   .wrap>*{display:none!important}
   .wrap>#calculadora{display:block!important}
   #calculadora>*{display:none!important}
@@ -508,6 +510,23 @@ h1:focus,h2:focus{outline:none}
   .bottom-nav button[aria-current="page"]{color:var(--accent);background:var(--accent-soft)}
 }
 @media(max-width:420px){.calc-shortcut{padding:0 13px;font-size:.86rem}}
+/* etapas curtas da calculadora no celular */
+.calc-stepper{display:none}
+.step-nav{display:none}
+@media(max-width:700px){
+  .calc-stepper{display:block;margin-bottom:14px}
+  .calc-stepper .st-top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:.86rem;font-weight:700;margin-bottom:7px}
+  .calc-stepper .st-count{font-family:"IBM Plex Mono",monospace;color:var(--accent2);white-space:nowrap}
+  .calc-stepper .progress{height:8px}
+  .st-all{background:transparent;border:none;color:var(--accent2);font-weight:700;font-size:.84rem;padding:4px 0;min-height:2.2rem;text-align:left}
+  .user-card.stepped .calc-step{display:none}
+  .user-card.stepped .calc-step.active{display:block}
+  .step-nav{display:flex;gap:10px;margin-top:18px;align-items:center}
+  .step-nav .btn{flex:1}
+  .step-nav .btn:disabled{opacity:.4;cursor:default}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+}
+.btn:disabled{opacity:.45;cursor:not-allowed}
 @media print{
   .topbar,.side-nav,.bottom-nav{display:none!important}
   .shell{display:block;padding-top:0}
@@ -659,7 +678,7 @@ h1:focus,h2:focus{outline:none}
   <div class="meth-grid" role="group" aria-label="Passo 1 — escolha a metodologia">
     <button class="meth" data-meth="ghg" aria-pressed="true"><div class="m-k">Metodologia 1</div><div class="m-t">GHG Protocol Brasil</div><div class="m-d">Escopos 1, 2 e 3. Fatores versionados por ano-base, GWP do AR5. É a base do cálculo do dossiê.</div></button>
     <button class="meth" data-meth="iso" aria-pressed="false"><div class="m-k">Metodologia 2</div><div class="m-t">ISO 14064-1</div><div class="m-d">As mesmas emissões reorganizadas nas categorias 1 a 6 da norma — útil quando o cliente ou verificador pede nesse formato.</div></button>
-    <button class="meth" data-meth="sbce" aria-pressed="false"><div class="m-k">Metodologia 3</div><div class="m-t">Triagem SBCE</div><div class="m-d">Lei 15.042/2024: onde a empresa cairia pelos limiares de 10 mil e 25 mil tCO₂e/ano. Triagem, não parecer jurídico.</div></button>
+    <button class="meth" data-meth="sbce" aria-pressed="false"><div class="m-k">Metodologia 3</div><div class="m-t">Triagem SBCE</div><div class="m-d">Lei 15.042/2024 (art. 30): limiares de 10 mil e 25 mil tCO₂e/ano aplicados só às emissões diretas das fontes/instalações reguladas — separados do inventário corporativo. Triagem, não parecer jurídico.</div></button>
     <button class="meth" data-meth="credito" aria-pressed="false"><div class="m-k">Metodologia 4</div><div class="m-t">Crédito de carbono</div><div class="m-d">Quantidade equivalente em créditos e custo estimado pelo preço que você informar. Compensação fica fora do inventário.</div></button>
   </div>
 
@@ -674,11 +693,19 @@ h1:focus,h2:focus{outline:none}
           <p>Passo 2 — só estes campos são seus. Exemplo pré-preenchido e <strong>fictício</strong> (MPE metalmecânica): troque pelos seus números, na unidade de cada campo. Não se aplica? Digite <strong>0</strong>. Nada é enviado nem salvo.</p>
         </div>
         <div class="block-body">
+          <div class="calc-stepper" id="calc-stepper">
+            <div class="st-top"><span id="st-title">Etapa 1 · Empresa e período</span><span class="st-count" id="st-count">1 de 4</span></div>
+            <div class="progress" aria-hidden="true"><i id="st-bar" style="width:25%"></i></div>
+            <button type="button" class="st-all" id="st-all">Ver todos os campos de uma vez</button>
+          </div>
+          <div class="calc-step active" data-step-title="Empresa e período">
           <div class="field-grid">
             <div class="field"><label for="c-empresa">Empresa (para o relatório)</label><input id="c-empresa" type="text" value="Metalúrgica Exemplo Ltda (fictícia)"><p class="help"><b>Onde encontrar:</b> nome como quer ver no relatório. Ex.: “Metalúrgica Exemplo Ltda”.</p><p class="field-msg" id="m-c-empresa"></p></div>
             <div class="field"><label for="c-meses">Período dos dados</label><div class="unit-wrap"><input id="c-meses" type="number" min="1" max="12" step="1" value="12"><span class="unit">meses</span></div><p class="help"><b>Onde encontrar:</b> quantos meses os valores mensais abaixo representam. Ex.: <b>12</b> para um ano, <b>1</b> para um mês só.</p><p class="field-msg" id="m-c-meses"></p></div>
           </div>
 
+          </div>
+          <div class="calc-step" data-step-title="Energia e combustíveis">
           <div class="calc-sub">Energia · escopo 2</div>
           <div class="field-grid">
             <div class="field"><label for="c-energia">Energia elétrica consumida</label><div class="unit-wrap"><input id="c-energia" type="number" min="0" step="any" value="4820"><span class="unit">kWh/mês</span></div><p class="help"><b>Onde encontrar:</b> na fatura da concessionária (Neoenergia, Equatorial etc.), campo <b>“consumo” em kWh</b> — não é o valor em R$. Ex.: 4.820 kWh/mês.</p><p class="field-msg" id="m-c-energia"></p></div>
@@ -692,6 +719,8 @@ h1:focus,h2:focus{outline:none}
             <div class="field"><label for="c-glp">GLP (gás de cozinha industrial)</label><div class="unit-wrap"><input id="c-glp" type="number" min="0" step="any" value="90"><span class="unit">kg/mês</span></div><p class="help"><b>Onde encontrar:</b> nota do fornecedor de gás, em <b>kg</b> (botijão P45 = 45 kg). Ex.: 90 kg/mês = 2 botijões P45.</p><p class="field-msg" id="m-c-glp"></p></div>
           </div>
 
+          </div>
+          <div class="calc-step" data-step-title="Material, resíduo e frete">
           <div class="calc-sub">Material, resíduo e transporte · escopo 3</div>
           <div class="field-grid">
             <div class="field"><label for="c-aco">Aço comprado</label><div class="unit-wrap"><input id="c-aco" type="number" min="0" step="any" value="6"><span class="unit">t/mês</span></div><p class="help"><b>Onde encontrar:</b> NF-e de compra do material, quantidade em <b>toneladas</b> (6.000 kg = 6 t). Ex.: 6 t/mês.</p><p class="field-msg" id="m-c-aco"></p></div>
@@ -701,6 +730,8 @@ h1:focus,h2:focus{outline:none}
             <div class="field"><label for="c-frete">Frete / viagens (opcional)</label><div class="unit-wrap"><input id="c-frete" type="number" min="0" step="any" value="1500"><span class="unit">km/mês</span></div><p class="help"><b>Onde encontrar:</b> conhecimento de transporte (CT-e), romaneio ou hodômetro — <b>km rodados</b> no mês (se tiver t·km, some os km das viagens). Ex.: 1.500 km/mês.</p><p class="field-msg" id="m-c-frete"></p></div>
           </div>
 
+          </div>
+          <div class="calc-step" data-step-title="Intensidade, alocação e crédito">
           <div class="calc-sub">Intensidade, alocação e crédito (opcional)</div>
           <div class="field-grid">
             <div class="field"><label for="c-producao">Produção</label><div class="unit-wrap"><input id="c-producao" type="number" min="0" step="any" value="18"><span class="unit">t/mês</span></div><p class="help"><b>Onde encontrar:</b> controle de produção/expedição, em <b>toneladas</b> produzidas. Serve para a intensidade. Ex.: 18 t/mês.</p><p class="field-msg" id="m-c-producao"></p></div>
@@ -711,6 +742,12 @@ h1:focus,h2:focus{outline:none}
           <div class="btn-row">
             <button class="btn" id="btn-exemplo2" type="button">↺ Restaurar exemplo fictício</button>
           </div>
+          </div>
+          <div class="step-nav" id="step-nav">
+            <button class="btn" id="st-prev" type="button">← Voltar</button>
+            <button class="btn primary" id="st-next" type="button">Avançar →</button>
+          </div>
+          <p class="field-msg err" id="st-msg" role="alert"></p>
         </div>
       </div>
 
@@ -829,7 +866,7 @@ h1:focus,h2:focus{outline:none}
     <div class="card">
       <span class="tag">Exceção 4</span><h3>Quanto do carbono é “da âncora”? (alocação)</h3>
       <p><strong>Problema:</strong> a MPE atende vários clientes; atribuir 100% das emissões a uma âncora seria falso.</p>
-      <p><strong>Regra:</strong> a parcela é <strong>atribuída por regra declarada e auditável</strong> — por exemplo, participação da âncora no faturamento ou no volume comprado no período — definida no setup, visível para MPE, âncora e verificador, e igual para todos os fornecedores da mesma cadeia. Mudou a regra, muda com registro de versão e data.</p>
+      <p><strong>Regra:</strong> a parcela é <strong>atribuída por regra declarada e auditável</strong> — por exemplo, participação da âncora no faturamento ou no volume comprado no período — definida no setup e igual para todos os fornecedores da mesma cadeia. A âncora conhece o <strong>método em termos gerais</strong> (ex.: participação no volume comprado), mas <strong>não vê o percentual exato</strong> — esse fica só com a MPE e o verificador (ver “Privacidade por inferência” abaixo). Mudou a regra, muda com registro de versão e data.</p>
     </div>
   </div>
 </section>
@@ -844,11 +881,13 @@ h1:focus,h2:focus{outline:none}
       <tr><td data-l="Informação"><span class="who">Consumos (kWh, litros, kg de material/resíduo)</span></td><td data-l="MPE"><span class="yes">Vê tudo</span></td><td data-l="Âncora"><span class="no">Não vê</span></td><td data-l="Verificador"><span class="yes">Vê, na trilha do lançamento</span></td></tr>
       <tr><td data-l="Informação"><span class="who">Emissões totais da MPE (escopos 1, 2 e 3)</span></td><td data-l="MPE"><span class="yes">Vê tudo</span></td><td data-l="Âncora"><span class="no">Não vê o total</span></td><td data-l="Verificador"><span class="yes">Vê</span></td></tr>
       <tr><td data-l="Informação"><span class="who">Parcela atribuída à âncora (escopo 3 cat. 1)</span></td><td data-l="MPE"><span class="yes">Vê, antes de compartilhar</span></td><td data-l="Âncora"><span class="yes">Vê</span></td><td data-l="Verificador"><span class="yes">Vê, com a regra aplicada</span></td></tr>
-      <tr><td data-l="Informação"><span class="who">Regra de alocação e fatores de emissão</span></td><td data-l="MPE"><span class="yes">Vê</span></td><td data-l="Âncora"><span class="yes">Vê</span></td><td data-l="Verificador"><span class="yes">Vê, com versão e fonte</span></td></tr>
+      <tr><td data-l="Informação"><span class="who">Método de alocação (em termos gerais) e fatores de emissão</span></td><td data-l="MPE"><span class="yes">Vê</span></td><td data-l="Âncora"><span class="yes">Vê o método, sem o percentual</span></td><td data-l="Verificador"><span class="yes">Vê, com versão e fonte</span></td></tr>
+      <tr><td data-l="Informação"><span class="who">Percentual exato de alocação da âncora</span></td><td data-l="MPE"><span class="yes">Vê</span></td><td data-l="Âncora"><span class="no">Não vê</span></td><td data-l="Verificador"><span class="yes">Vê, com a regra aplicada</span></td></tr>
       <tr><td data-l="Informação"><span class="who">Pendências e status do dossiê</span></td><td data-l="MPE"><span class="yes">Vê</span></td><td data-l="Âncora"><span class="yes">Vê o tipo, não o documento</span></td><td data-l="Verificador"><span class="yes">Vê</span></td></tr>
       <tr><td data-l="Informação"><span class="who">Quem mais a MPE atende</span></td><td data-l="MPE"><span class="yes">Só ela</span></td><td data-l="Âncora"><span class="no">Não vê</span></td><td data-l="Verificador"><span class="part">Só o percentual da regra, sem nomes</span></td></tr>
     </tbody>
   </table>
+  <div class="callout"><p><strong>Privacidade por inferência:</strong> parcela + percentual exato revelam o total do fornecedor por divisão — se a âncora recebesse 77,56 tCO₂e e soubesse que isso é 35%, reconstruiria o total: 77,56 ÷ 35% = 221,60 tCO₂e. Por isso a âncora recebe <strong>só a parcela atribuída e o método em termos gerais</strong> (ex.: “participação no volume comprado no período, regra v1.0”), nunca o percentual exato nem o total. O percentual exato fica visível apenas para a <strong>MPE</strong> (é o dado dela) e para o <strong>verificador</strong> (que precisa conferir a regra aplicada). Relatórios e exportações da âncora saem sem percentual.</p></div>
   <div class="callout"><p><strong>Consentimento explícito:</strong> no primeiro acesso, a MPE autoriza o compartilhamento da parcela com aquela âncora específica. Pode revogar — a parcela futura para de fluir e o histórico já entregue fica registrado como entregue naquela data.</p></div>
 </section>
 
@@ -1061,7 +1100,7 @@ ancora:{device:"web",cap:"Painel web da âncora — tela fictícia.",steps:[
   mock:{k:"Escopo 3 · categoria 1",h:"Parcela atribuída à sua empresa",s:"Regra v1.0 · participação no volume comprado (fictício)",
    kpis:[["Parcela do mês","182 tCO₂e"],["Dado primário","91%"],["Estimativa","9%"]],
    rows:[["Metalúrgica Exemplo Ltda","3,1 tCO₂e atribuídas",["Primário","p-ok"]],["Plásticos Exemplo ME","5,8 tCO₂e atribuídas",["Primário","p-ok"]],["Transportes Exemplo EPP","1,2 tCO₂e atribuídas",["Estimativa","p-wait"]]],
-   cta:"Exportar para o inventário",note:"Sem faturas, sem preços, sem o total de emissões do fornecedor."}},
+   cta:"Exportar para o inventário",note:"Sem faturas, sem preços, sem o total do fornecedor e sem o percentual exato de alocação — só a parcela e o método em termos gerais."}},
  {t:"Usa na homologação e no relato",time:"sob demanda",
   user:"Consulta status do dossiê de cada fornecedor (pronto, em verificação, com ressalvas, validade) para homologação, cliente e relato.",
   system:"Mantém status e ressalvas resumidas atualizados, sem expor documentos-fonte.",
@@ -1251,13 +1290,14 @@ sim();
         ["GWP (potencial de aquecimento)","AR5 (IPCC), mesmos fatores do GHG Protocol neste teste"],
         ["Ano-base dos fatores","SIN 2025 · aço worldsteel 2025 · demais: exemplo, conferir fonte oficial"]],
       mudou:"só o <strong>agrupamento</strong> muda — escopos viram <strong>categorias 1 a 4</strong> da norma (5 e 6 fora do teste). O total e os fatores são os mesmos."},
-    sbce:{t:"📊 Triagem — SBCE (Lei 15.042/2024)",sub:"Onde o total anualizado cairia nos limiares da lei. Triagem por instalação/fonte — não é parecer jurídico.",
+    sbce:{t:"📊 Triagem regulatória — SBCE (Lei 15.042/2024, art. 30)",sub:"Separada do inventário corporativo: os limiares valem para as emissões das fontes e instalações reguladas (diretas). Energia comprada e material comprado não entram no enquadramento.",
       nome:"Triagem SBCE",
-      auto:[["Limiar automático de monitoramento","10.000 tCO₂e/ano"],
-        ["Limiar automático de reconciliação","25.000 tCO₂e/ano"],
-        ["Base da triagem","Total anualizado a partir dos meses que você informou"],
+      auto:[["Limiar automático de monitoramento","10.000 tCO₂e/ano (art. 30)"],
+        ["Limiar automático de reconciliação","25.000 tCO₂e/ano (art. 30)"],
+        ["Base da triagem regulatória","Só emissões diretas das fontes/instalações reguladas (escopo 1 de combustíveis/processo informados), anualizadas"],
+        ["Fora da triagem","Energia comprada (escopo 2) e material, resíduo e frete (escopo 3) — ficam no inventário corporativo, não no enquadramento"],
         ["GWP / fatores","AR5 · mesmos fatores automáticos abaixo"]],
-      mudou:"entram os <strong>limiares automáticos do SBCE</strong> (10 mil e 25 mil tCO₂e/ano) e o resultado passa a ser o <strong>total anualizado</strong> comparado a eles."},
+      mudou:"a <strong>triagem regulatória se separa do inventário corporativo</strong>: os limiares de 10 mil e 25 mil tCO₂e/ano (art. 30) passam a valer só sobre as <strong>emissões diretas</strong> — energia comprada e material comprado ficam fora do enquadramento."},
     credito:{t:"📊 Crédito de carbono — equivalente e custo",sub:"Quantidade equivalente ao total estimado e custo pelo preço informado. Compensação fica fora do inventário e da meta.",
       nome:"Crédito de carbono",
       auto:[["Conversão automática","1 crédito = 1 tCO₂e do total estimado"],
@@ -1322,19 +1362,27 @@ sim();
       var raw=el(id).value.trim(),v=parseFloat(raw);
       if(raw===""||isNaN(v)){
         if(FACTOR_IDS.indexOf(id)>=0&&!fatoresDestravados){setMsg(id,"");return;}
-        setMsg(id,"⚠ Campo vazio: conta como 0 no resultado. Se não se aplica, digite 0 para confirmar.","warn");avisos++;return;
+        setMsg(id,"✕ Campo vazio: se não se aplica, digite 0. Sem isso, o relatório fica bloqueado — nenhum valor é presumido por você.","err");erros++;return;
       }
-      if(v<0){setMsg(id,"✕ Valor negativo não existe aqui: confira o número — no cálculo ele conta como 0.","err");erros++;return;}
-      if(id==="c-meses"&&(v<1||v>12)){setMsg(id,"✕ Período deve ser de 1 a 12 meses. No cálculo, foi ajustado para esse intervalo.","err");erros++;return;}
-      if(id==="c-alocacao"&&v>100){setMsg(id,"✕ Parcela não pode passar de 100%. No cálculo, foi limitada a 100%.","err");erros++;return;}
+      if(v<0){setMsg(id,"✕ Valor negativo não existe aqui: corrija o número. Enquanto houver erro, emitir/baixar/copiar/imprimir o relatório fica bloqueado — o valor digitado nunca é trocado por 0 no relatório.","err");erros++;return;}
+      if(id==="c-meses"&&(!Number.isInteger(v)||v<1||v>12)){setMsg(id,"✕ Período deve ser um número inteiro de 1 a 12 meses. Corrija para liberar o relatório.","err");erros++;return;}
+      if(id==="c-alocacao"&&v>100){setMsg(id,"✕ Parcela não pode passar de 100%. Corrija para liberar o relatório — o valor digitado nunca é trocado por 100% no relatório.","err");erros++;return;}
       if(HIGH[id]&&v>HIGH[id][0]){setMsg(id,"⚠ Valor muito alto para "+HIGH[id][1]+". Se estiver certo, pode manter — o cálculo usa o valor digitado.","warn");avisos++;return;}
       setMsg(id,"");
     });
     var box=el("valid-summary");
     if(erros||avisos){
-      box.innerHTML="<strong>Confira os campos marcados:</strong> "+(erros?erros+" erro(s)":"")+(erros&&avisos?" e ":"")+(avisos?avisos+" aviso(s)":"")+" no bloco azul ✏️"+(fatoresDestravados?" ou nos fatores destravados":"")+". O resultado ao lado já mostra como cada um foi tratado.";
+      box.innerHTML=(erros?"<strong>⛔ Relatório bloqueado:</strong> "+erros+" erro(s) para corrigir"+(avisos?" e "+avisos+" aviso(s)":"")+" nos campos marcados. Emitir, baixar, copiar e imprimir só liberam depois da correção — nenhum valor inválido é substituído em silêncio (nada de −100 virar 0 ou 120% virar 100% no relatório). A prévia ao lado é provisória enquanto houver erro."
+        :"<strong>Confira os avisos:</strong> "+avisos+" campo(s) marcado(s) para conferência. O relatório está liberado e usa exatamente os valores digitados.");
       box.classList.add("show");
     }else{box.innerHTML="";box.classList.remove("show");}
+    /* bloqueio efetivo da exportação */
+    ["btn-relatorio","btn-txt","btn-csv","btn-copiar"].forEach(function(bid){
+      var b=el(bid);if(!b)return;
+      b.disabled=erros>0;
+      b.title=erros>0?"Bloqueado: corrija os valores inválidos marcados para liberar o relatório":"";
+    });
+    document.body.classList.toggle("calc-invalid",erros>0);
     return {erros:erros,avisos:avisos};
   }
   function refreshFactorBadges(){
@@ -1361,12 +1409,14 @@ sim();
     var frete=num("c-frete")*num("f-frete")/1000*meses;
     var e1=diesel+gasolina+glp,e2=energia,e3=aco+aluminio+aterro+reciclado+frete;
     var total=e1+e2+e3,anual=meses?total/meses*12:0;
+    var sbceBase=meses?e1/meses*12:0; /* triagem art.30: só diretas (escopo 1) */
+    var foraSbce=meses?(e2+e3)/meses*12:0;
     var prod=num("c-producao")*meses,receita=num("c-receita")*meses;
     var aloc=Math.min(100,num("c-alocacao")),parcela=total*aloc/100;
     var preco=num("c-preco"),custo=total*preco;
     return {meses:meses,energia:energia,diesel:diesel,gasolina:gasolina,etanolBio:etanolBio,glp:glp,
       aco:aco,aluminio:aluminio,aterro:aterro,reciclado:reciclado,frete:frete,
-      e1:e1,e2:e2,e3:e3,total:total,anual:anual,prod:prod,receita:receita,aloc:aloc,parcela:parcela,preco:preco,custo:custo};
+      e1:e1,e2:e2,e3:e3,total:total,anual:anual,sbceBase:sbceBase,foraSbce:foraSbce,prod:prod,receita:receita,aloc:aloc,parcela:parcela,preco:preco,custo:custo};
   }
   function bars(rows){
     var max=Math.max.apply(null,rows.map(function(r){return r[1];}).concat([0.0001]));
@@ -1403,16 +1453,19 @@ sim();
         ["Categorias 5 e 6 — uso do produto e outras","não incluídas neste teste"]].concat(baseKv);
       alert='<div class="alert info"><strong>Mesmo total, outro mapa:</strong> a ISO 14064-1 reorganiza os escopos do GHG Protocol em categorias. O total não muda — muda a forma de apresentar ao verificador.</div>';
     }else if(curMeth==="sbce"){
-      bigK="Total anualizado (triagem SBCE)";bigV=f2(r.anual)+" tCO₂e/ano";
-      bigD="A partir de "+f2(r.total)+" tCO₂e em "+r.meses+(r.meses===1?" mês":" meses")+" informados.";
-      barRows=[["Escopo 1",r.e1],["Escopo 2",r.e2],["Escopo 3",r.e3]];
+      bigK="Base de triagem SBCE — emissões diretas anualizadas";bigV=f2(r.sbceBase)+" tCO₂e/ano";
+      bigD="Inventário corporativo total (separado): "+f2(r.anual)+" tCO₂e/ano anualizados. Só a base direta acima é comparada aos limiares do art. 30.";
+      barRows=[["Diretas · entram na triagem (anualizado)",r.sbceBase],["Energia + material/resíduo/frete · fora da triagem",r.foraSbce]];
       var faixa,cls;
-      if(r.anual<10000){faixa="Abaixo de 10.000 tCO₂e/ano — fora do monitoramento do SBCE nesta triagem. A pressão para medir vem da homologação do cliente, não da lei.";cls="ok";}
-      else if(r.anual<=25000){faixa="Entre 10.000 e 25.000 tCO₂e/ano — faixa de monitoramento e relato no SBCE (MRV). Organizar a trilha de evidências vira prioridade.";cls="";}
-      else{faixa="Acima de 25.000 tCO₂e/ano — faixa de reconciliação no SBCE, com obrigações mais pesadas. Procure orientação especializada.";cls="";}
-      kvRows=[["Limiar de monitoramento","10.000 tCO₂e/ano"],["Limiar de reconciliação","25.000 tCO₂e/ano"],
-        ["Distância até o 1º limiar",r.anual<10000?f2(10000-r.anual)+" tCO₂e/ano abaixo":f2(r.anual-10000)+" tCO₂e/ano acima"]].concat(baseKv);
-      alert='<div class="alert '+cls+'"><strong>Triagem:</strong> '+faixa+' O enquadramento real é por instalação/fonte e depende da regulamentação — isto não é parecer jurídico.</div>';
+      if(r.sbceBase<10000){faixa="Base direta abaixo de 10.000 tCO₂e/ano — fora do monitoramento do SBCE nesta triagem, mesmo que o inventário total seja maior. A pressão para medir vem da homologação do cliente, não da lei.";cls="ok";}
+      else if(r.sbceBase<=25000){faixa="Base direta entre 10.000 e 25.000 tCO₂e/ano — faixa de monitoramento e relato no SBCE (MRV). Organizar a trilha de evidências vira prioridade.";cls="";}
+      else{faixa="Base direta acima de 25.000 tCO₂e/ano — faixa de reconciliação no SBCE, com obrigações mais pesadas. Procure orientação especializada.";cls="";}
+      kvRows=[["Base de triagem SBCE (diretas, escopo 1)",f2(r.sbceBase)+" tCO₂e/ano"],
+        ["Inventário corporativo total (escopos 1+2+3)",f2(r.anual)+" tCO₂e/ano"],
+        ["Fora da triagem: energia comprada + escopo 3",f2(r.foraSbce)+" tCO₂e/ano"],
+        ["Limiar de monitoramento (art. 30)","10.000 tCO₂e/ano"],["Limiar de reconciliação (art. 30)","25.000 tCO₂e/ano"],
+        ["Distância da base até o 1º limiar",r.sbceBase<10000?f2(10000-r.sbceBase)+" tCO₂e/ano abaixo":f2(r.sbceBase-10000)+" tCO₂e/ano acima"]].concat(baseKv);
+      alert='<div class="alert '+cls+'"><strong>Triagem regulatória (art. 30 da Lei 15.042/2024):</strong> '+faixa+' Material comprado, resíduo, frete e energia comprada são emissões indiretas: entram no inventário corporativo, <strong>não</strong> no enquadramento. É triagem — o enquadramento jurídico definitivo depende das fontes/instalações reguladas e da regulamentação; isto não é parecer jurídico.</div>';
     }else{
       bigK="Créditos equivalentes ao período";bigV=f2(r.total)+" créditos";
       bigD="1 crédito = 1 tCO₂e · custo estimado de "+money(r.custo)+" a "+money(r.preco)+"/t informado por você.";
@@ -1490,7 +1543,7 @@ sim();
     L.push("- Escopo 2 / Cat. 2 (energia): "+f2(r.e2)+" tCO2e");
     L.push("- Escopo 3 (material, resíduos, frete): "+f2(r.e3)+" tCO2e");
     L.push("- TOTAL: "+f2(r.total)+" tCO2e · projeção anualizada: "+f2(r.anual)+" tCO2e/ano");
-    if(curMeth==="sbce")L.push("- Triagem SBCE: "+(r.anual<10000?"abaixo de 10.000 tCO2e/ano":r.anual<=25000?"entre 10.000 e 25.000 tCO2e/ano":"acima de 25.000 tCO2e/ano")+" (triagem, não parecer jurídico)");
+    L.push("- Triagem regulatória SBCE (art. 30, Lei 15.042/2024) — SEPARADA do inventário: base de emissões diretas (escopo 1) anualizada = "+f2(r.sbceBase)+" tCO2e/ano -> "+(r.sbceBase<10000?"abaixo de 10.000 tCO2e/ano (fora do monitoramento nesta triagem)":r.sbceBase<=25000?"entre 10.000 e 25.000 tCO2e/ano (faixa de monitoramento)":"acima de 25.000 tCO2e/ano (faixa de reconciliação)")+". Energia comprada e escopo 3 ("+f2(r.foraSbce)+" tCO2e/ano anualizados) NÃO entram no enquadramento. Triagem, não enquadramento jurídico definitivo.");
     if(r.prod)L.push("- Intensidade: "+f2(r.total/r.prod)+" tCO2e por tonelada produzida");
     if(r.receita)L.push("- Intensidade: "+f2(r.total/(r.receita/1000000))+" tCO2e por R$ 1 milhão de receita");
     L.push("- Parcela atribuída à âncora ("+f0(r.aloc)+"% declarado): "+f2(r.parcela)+" tCO2e");
@@ -1500,7 +1553,8 @@ sim();
     L.push("- Estimativa para teste, a partir de dados informados sem documentos.");
     L.push("- Não é inventário verificado, selo, certificado nem garantia de neutralidade.");
     L.push("- Fatores marcados como exemplo devem ser conferidos na fonte oficial do ano-base.");
-    L.push("- Triagem SBCE não é parecer jurídico; enquadramento é por instalação/fonte.");
+    L.push("- Triagem SBCE não é parecer jurídico; enquadramento é pelas fontes/instalações reguladas (art. 30) e pela regulamentação.");
+    L.push("- Privacidade por inferência: este relatório é da própria empresa e traz o percentual exato. Para a âncora, compartilhe só a parcela atribuída e o método em termos gerais — parcela + percentual exato permitiriam reconstruir o total por divisão.");
     L.push("- Crédito de carbono fica fora do inventário e da meta; qualidade (CCP/VCMI) deve ser exigida.");
     L.push("");
     L.push("PRÓXIMOS PASSOS");
@@ -1510,7 +1564,9 @@ sim();
     return L.join("\n");
   }
   function buildReport(){el("report-text").textContent=reportText();}
+  function bloqueado(){return validate().erros>0;}
   el("btn-relatorio").addEventListener("click",function(){
+    if(bloqueado()){el("valid-summary").scrollIntoView({behavior:"smooth",block:"center"});return;}
     buildReport();var r=el("relatorio");r.hidden=false;
     r.scrollIntoView({behavior:"smooth",block:"start"});
   });
@@ -1519,8 +1575,9 @@ sim();
     var a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();
     document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(url);},500);
   }
-  el("btn-txt").addEventListener("click",function(){buildReport();download("provar-carbono-relatorio-gee-simples.txt",reportText(),"text/plain;charset=utf-8");});
+  el("btn-txt").addEventListener("click",function(){if(bloqueado())return;buildReport();download("provar-carbono-relatorio-gee-simples.txt",reportText(),"text/plain;charset=utf-8");});
   el("btn-csv").addEventListener("click",function(){
+    if(bloqueado())return;
     var r=calc(),rows=[["origem","item","valor","unidade","observacao"]];
     rows.push(["plataforma","nome","ProvaR Carbono","","o carbono da tua cadeia, com prova"]);
     rows.push(["usuario","empresa",el("c-empresa").value||"","","informado pelo usuario"]);
@@ -1549,6 +1606,7 @@ sim();
     download("provar-carbono-relatorio-gee-dados.csv",csv,"text/csv;charset=utf-8");
   });
   el("btn-copiar").addEventListener("click",function(){
+    if(bloqueado())return;
     buildReport();
     var txt=reportText(),st=el("copy-status");
     function done(){st.textContent="Resumo copiado.";setTimeout(function(){st.textContent="";},3000);}
@@ -1561,6 +1619,50 @@ sim();
       document.body.removeChild(ta);
     }
   });
+  /* ===== etapas curtas no celular (desktop mostra tudo; estado preservado) ===== */
+  (function(){
+    var card=document.querySelector(".user-card");
+    var steps=[].slice.call(card.querySelectorAll(".calc-step"));
+    var mq=window.matchMedia("(max-width:700px)");
+    var cur=0,verTudo=false;
+    function apply(){
+      var stepped=mq.matches&&!verTudo;
+      card.classList.toggle("stepped",stepped);
+      steps.forEach(function(st,i){st.classList.toggle("active",i===cur);});
+      el("st-title").textContent="Etapa "+(cur+1)+" · "+steps[cur].getAttribute("data-step-title");
+      el("st-count").textContent=(cur+1)+" de "+steps.length;
+      el("st-bar").style.width=((cur+1)/steps.length*100)+"%";
+      el("st-prev").disabled=cur===0;
+      el("st-next").textContent=cur===steps.length-1?"Ver resultado ↓":"Avançar →";
+      el("st-all").textContent=verTudo?"Voltar ao passo a passo":"Ver todos os campos de uma vez";
+      el("step-nav").style.display=verTudo?"none":"";
+      el("calc-stepper").querySelector(".st-top").style.display=verTudo?"none":"";
+      el("calc-stepper").querySelector(".progress").style.display=verTudo?"none":"";
+    }
+    function errosNaEtapa(){
+      var bad=steps[cur].querySelectorAll("input.invalid");
+      return bad.length;
+    }
+    el("st-next").addEventListener("click",function(){
+      var msg=el("st-msg");
+      if(errosNaEtapa()>0){
+        msg.textContent="Corrija o(s) campo(s) marcado(s) nesta etapa para avançar — ou avance mesmo assim tocando de novo; o relatório continua bloqueado até corrigir.";
+        if(msg.dataset.armado==="1"){msg.dataset.armado="";msg.classList.remove("show");}
+        else{msg.dataset.armado="1";msg.classList.add("show");return;}
+      }else{msg.dataset.armado="";msg.classList.remove("show");}
+      if(cur<steps.length-1){cur++;apply();card.scrollIntoView({behavior:"smooth",block:"start"});}
+      else{
+        var res=document.querySelector(".result-card");
+        if(res)res.scrollIntoView({behavior:"smooth",block:"start"});
+      }
+    });
+    el("st-prev").addEventListener("click",function(){
+      if(cur>0){cur--;apply();card.scrollIntoView({behavior:"smooth",block:"start"});}
+    });
+    el("st-all").addEventListener("click",function(){verTudo=!verTudo;apply();});
+    if(mq.addEventListener)mq.addEventListener("change",apply);
+    apply();
+  })();
   renderAutoInfo();
   renderCalc();
 })();
@@ -1644,7 +1746,7 @@ sim();
     {t:"O mês típico da MPE",c:"fluxo",target:"mes",k:"mes rotina push pendencia ciclo"},
     {t:"Estados e pendências",c:"fluxo",target:"estados",k:"estados pendencia dossie pronto verificacao"},
     {t:"Exceções: ilegível, MTR sem CDF, mês faltando",c:"excecoes",target:"excecoes-sec",k:"excecao ilegivel mtr cdf alocacao estimativa"},
-    {t:"Privacidade: quem vê o quê",c:"excecoes",target:"privacidade",k:"privacidade fatura preco consentimento"},
+    {t:"Privacidade: quem vê o quê",c:"excecoes",target:"privacidade",k:"privacidade fatura preco consentimento inferencia percentual alocacao reconstruir total"},
     {t:"Funil de adesão e métricas do piloto",c:"validacao",target:"metricas",k:"adesao funil piloto receita 79 metricas"},
     {t:"O que o fluxo ainda precisa provar",c:"validacao",target:"validar",k:"hipoteses validar provar riscos"}
   ];
