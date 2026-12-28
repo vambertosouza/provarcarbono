@@ -653,6 +653,81 @@ h1:focus,h2:focus{outline:none}
 @media screen and (min-width:1021px) and (max-width:1240px){.journey{grid-template-columns:220px minmax(0,1fr)}.detail{grid-column:1/-1}}
 .rel-texto{margin-top:16px}.rel-texto summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
 #res-rosca{margin:14px 0 6px}#res-rosca button:focus-visible{outline:3px solid var(--accent2)}
+
+/* ---------- revisão de responsividade e navegação mobile ---------- */
+.mobile-subnav{display:none}
+.mobile-subnav[hidden],.mobile-subgroup[hidden]{display:none!important}
+.calc-guide{margin:0 0 16px}
+.calc-guide>summary,.factor-details>summary{font-weight:700;cursor:pointer;line-height:1.4}
+.calc-guide>summary{padding:10px 0}
+.factor-details>summary{padding:12px 20px;background:var(--surface2);border-top:1px solid var(--line);min-height:44px}
+.calc-guide[open]>summary{margin-bottom:6px}
+#metodologias,#dados-empresa,#auto-card,#result-card,#relatorio{scroll-margin-top:calc(var(--topbar-h) + 14px)}
+@media screen and (max-width:920px){
+  .mobile-subnav:not([hidden]){display:block;margin:12px 0 6px}
+  .mobile-subgroup:not([hidden]){display:flex;flex-wrap:wrap;gap:6px}
+  .mobile-subgroup button{min-height:44px;padding:7px 11px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--accent2);font-size:.83rem;font-weight:700;line-height:1.25;flex:1 1 auto}
+  .mobile-subgroup button:focus-visible,.factor-details>summary:focus-visible,.calc-guide>summary:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+  .calc-guide{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:0 12px}
+  .calc-guide>summary{min-height:44px;padding:12px 0}
+  .calc-guide .howto li{background:var(--bg)}
+  .kv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 12px;align-items:start}
+  .kv>*{min-width:0;overflow-wrap:anywhere}
+  .kv b{white-space:normal;text-align:right;max-width:none!important}
+  .mobile-total{bottom:var(--mobile-nav-h,calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))));gap:8px;padding:9px 10px 9px 12px}
+  .mobile-total .mt-k{font-size:.66rem;line-height:1.22;letter-spacing:.025em;overflow-wrap:anywhere}
+  .mobile-total .mt-v{font-size:1rem;line-height:1.2;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+  .mobile-total button{padding:0 9px;font-size:.83rem;white-space:nowrap}
+  body.calc-active .wrap{padding-bottom:calc(var(--mobile-nav-h,76px) + var(--mobile-total-h,110px) + 24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .report{padding:12px}
+  .rv-corpo,.rv-card,.rv-tile,.rv-dois,.rv-tiles{min-width:0}
+  .rv-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rv-tile b,.rv-heroi .n,.rv-heroi .u{overflow-wrap:anywhere;white-space:normal}
+  .vz-leg button{grid-template-columns:26px minmax(0,1fr) auto;gap:6px;padding:6px 3px}
+  .vz-leg button>span{min-width:0;overflow-wrap:anywhere}
+  .vz-leg .v{white-space:normal;text-align:right}
+  .vz-ic{width:26px;height:26px}
+  .vz-barra .l,.vz-meterl{flex-wrap:wrap}
+  .vz-barra .l b{white-space:normal;overflow-wrap:anywhere}
+  .vz-segleg li{grid-template-columns:14px minmax(0,1fr) auto;gap:6px}
+  .vz-segleg li>*{min-width:0;overflow-wrap:anywhere}
+  .browser-bar i{flex:0 0 10px}
+  .browser-bar .url{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;line-height:1.3;flex:1;margin-left:2px}
+  .footer-signature a{min-width:44px;justify-content:center}
+  .footer-signature p{flex:1;min-width:0}
+}
+@media screen and (max-width:480px){
+  .kv{grid-template-columns:minmax(0,1fr);gap:3px}
+  .kv b,.auto-info .kv b{text-align:left!important}
+  .block-head,.block-body{padding-left:15px;padding-right:15px}
+  .report .btn-row{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+  .report .btn-row .btn{width:100%;min-width:0;overflow-wrap:anywhere}
+  .rv-corpo{padding:12px 10px 16px}
+  .rv-card{padding:12px 10px}
+  .rv-capa{padding:18px 14px}
+  .rv .vz-leg button{grid-template-columns:26px minmax(0,1fr);column-gap:7px;row-gap:2px}
+  .rv .vz-leg .vz-ic{grid-row:1 / span 2}
+  .rv .vz-leg .v{grid-column:2;text-align:left}
+  .rv .vz-segleg li{grid-template-columns:14px minmax(0,1fr)}
+  .rv .vz-segleg b{grid-column:2}
+  .rv-rol{max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain}
+  .result-big .v{overflow-wrap:anywhere}
+}
+@media screen and (max-width:360px){
+  .topbar{gap:6px;padding-inline:10px}
+  .calc-shortcut{padding:0 10px;font-size:.81rem;gap:5px}
+  .mobile-total{left:8px;right:8px;padding:8px 8px 8px 10px}
+  .mobile-total button{font-size:.78rem;padding:0 8px}
+  .rv-tiles{grid-template-columns:minmax(0,1fr)}
+  .bar-row{grid-template-columns:minmax(0,1fr) auto;gap:5px 8px}
+  .bar-row .bar-track{grid-row:2;grid-column:1 / -1}
+  .bar-row .bv{grid-row:1;grid-column:2;overflow-wrap:anywhere}
+  .step-nav,.nav-row{flex-wrap:wrap;gap:7px}
+  .step-nav .btn,.nav-row .nav-btn{padding:10px;min-width:0;overflow-wrap:anywhere}
+  .nav-row .nav-count{order:3;flex:1 0 100%;text-align:center}
+}
+@media print{.mobile-subnav{display:none!important}}
+
 </style>
 </head>
 <body>
@@ -698,6 +773,31 @@ h1:focus,h2:focus{outline:none}
 <div class="side-foot"><b id="side-count">Categoria 1 de 5</b><div class="side-progress"><i id="side-bar" style="width:20%"></i></div>Telas e números fictícios. Dossiê pronto para verificação — não é certificado nem selo.</div>
 </nav>
 <main class="wrap" id="conteudo">
+<nav class="mobile-subnav" aria-label="Atalhos da categoria" hidden>
+  <div class="mobile-subgroup" data-mobile-subs="calculadora" hidden>
+    <button type="button" data-go="calculadora" data-target="metodologias">Metodologia</button>
+    <button type="button" data-go="calculadora" data-target="dados-empresa">Seus dados</button>
+    <button type="button" data-go="calculadora" data-target="auto-card">Fatores</button>
+    <button type="button" data-go="calculadora" data-target="result-card">Resultado</button>
+    <button type="button" data-go="calculadora" data-target="relatorio">Relatório</button>
+  </div>
+  <div class="mobile-subgroup" data-mobile-subs="como-funciona" hidden>
+    <button type="button" data-go="como-funciona" data-target="mapa">Mapa geral</button>
+    <button type="button" data-go="como-funciona" data-target="jornadas">Jornadas</button>
+    <button type="button" data-go="como-funciona" data-target="mes">Mês típico</button>
+    <button type="button" data-go="como-funciona" data-target="estados">Estados e pendências</button>
+  </div>
+  <div class="mobile-subgroup" data-mobile-subs="seguranca" hidden>
+    <button type="button" data-go="seguranca" data-target="privacidade">Quem vê o quê</button>
+    <button type="button" data-go="seguranca" data-target="excecoes-sec">Exceções</button>
+  </div>
+  <div class="mobile-subgroup" data-mobile-subs="piloto" hidden>
+    <button type="button" data-go="piloto" data-target="participar">Participar</button>
+    <button type="button" data-go="piloto" data-target="acompanha">Indicadores</button>
+    <button type="button" data-go="piloto" data-target="politica-privacidade">Privacidade</button>
+    <button type="button" data-go="piloto" data-target="termos-uso">Termos de uso</button>
+  </div>
+</nav>
 
 
 <header class="intro" data-cat="inicio">
@@ -782,7 +882,8 @@ h1:focus,h2:focus{outline:none}
   <h2 id="calc-t">Calculadora de GEE e crédito de carbono</h2>
   <p class="sub">Teste público da ProvaR Carbono, antes do cadastro — e a mesma calculadora dentro do app, já com os documentos do mês. <strong>Você só preenche o bloco azul.</strong> Os fatores da metodologia vêm prontos e travados no bloco grafite — não precisa mexer neles. <strong>É uma estimativa para análise: não é inventário verificado, selo, certificado nem garantia de neutralidade.</strong></p>
 
-  <h3 style="margin:0 0 10px">Como usar em 4 passos</h3>
+  <details class="calc-guide" id="calc-guide" open>
+    <summary>Como usar em 4 passos</summary>
   <ol class="howto">
     <li><span class="hn">1</span><b>Escolha a metodologia</b><p>GHG Protocol, ISO 14064-1, triagem SBCE ou crédito de carbono — nos cartões logo abaixo. Pode trocar depois: seus dados ficam.</p></li>
     <li><span class="hn">2</span><b>Informe os dados da empresa</b><p>Só o bloco azul ✏️: energia, combustível, material e resíduo, na unidade indicada em cada campo. Cada campo diz onde encontrar o número.</p></li>
@@ -800,7 +901,9 @@ h1:focus,h2:focus{outline:none}
     <span class="on">1 · Calculadora pública</span><i>→</i><span>2 · Exemplo com os seus números</span><i>→</i><span>3 · Convite e app</span><i>→</i><span>4 · Envio das evidências</span><i>→</i><span>5 · Dossiê pronto para verificação</span>
   </div>
 
-  <div class="meth-grid" role="group" aria-label="Passo 1 — escolha a metodologia">
+  </details>
+
+  <div class="meth-grid" id="metodologias" role="group" aria-label="Passo 1 — escolha a metodologia">
     <button class="meth" data-meth="ghg" aria-pressed="true"><div class="m-k">Metodologia 1</div><div class="m-t">GHG Protocol Brasil</div><div class="m-d">Escopos 1, 2 e 3. Fatores versionados por ano-base, GWP do AR5. É a base do cálculo do dossiê.</div></button>
     <button class="meth" data-meth="iso" aria-pressed="false"><div class="m-k">Metodologia 2</div><div class="m-t">ISO 14064-1</div><div class="m-d">As mesmas emissões reorganizadas nas categorias 1 a 6 da norma — útil quando o cliente ou verificador pede nesse formato.</div></button>
     <button class="meth" data-meth="sbce" aria-pressed="false"><div class="m-k">Metodologia 3</div><div class="m-t">Triagem SBCE</div><div class="m-d">Lei 15.042/2024 (art. 30): limiares de 10 mil e 25 mil tCO₂e/ano aplicados só às emissões diretas das fontes/instalações reguladas — separados do inventário corporativo. Triagem, não parecer jurídico.</div></button>
@@ -812,7 +915,7 @@ h1:focus,h2:focus{outline:none}
   <div class="calc-layout">
     <div class="calc-col">
 
-      <div class="calc-card user-card">
+      <div class="calc-card user-card" id="dados-empresa">
         <div class="block-head">
           <h3>✏️ Dados que você informa</h3>
           <p>Passo 2 — só estes campos são seus. Exemplo pré-preenchido e <strong>fictício</strong> (MPE metalmecânica): troque pelos seus números, na unidade de cada campo. Não se aplica? Digite <strong>0</strong>. <strong>Decimal com vírgula</strong> (0,4) e milhar com ponto (1.500): nos campos de kWh, km, litros, kg e R$, o ponto de milhar é leitura natural, sem aviso; em toneladas, o campo avisa como entendeu. Nada é enviado nem salvo.</p>
@@ -881,6 +984,8 @@ h1:focus,h2:focus{outline:none}
           <h3>🔒 Dados automáticos da metodologia — não precisa preencher</h3>
           <p>Passo 3 — estes valores vêm da metodologia escolhida, com fonte e ano-base, e já entram no cálculo sozinhos. Estão <strong>travados</strong> para você não digitar fator por engano.</p>
         </div>
+        <details class="factor-details" id="factor-details" open>
+          <summary id="factor-summary">Conferir fatores, fontes e ajuste avançado</summary>
         <div class="block-body">
           <div class="auto-info" id="auto-info" aria-live="polite"></div>
           <div class="factor-list" id="factor-list">
@@ -903,6 +1008,7 @@ h1:focus,h2:focus{outline:none}
             <strong>Atenção — modo avançado:</strong> os fatores foram destravados. Se você alterar algum, o relatório passa a marcar <strong>“fator alterado pelo usuário”</strong> naquele item, para quem ler saber que não é mais o valor automático da metodologia. Para voltar ao padrão, use “Restaurar exemplo fictício”.
           </div>
         </div>
+        </details>
       </div>
     </div>
 
@@ -1660,6 +1766,9 @@ if(CONTATO_EMAIL){
       if(aviso){setMsg(id,aviso+" O cálculo usa o valor entendido acima; se não era isso, corrija a digitação.","warn");avisos++;return;}
       setMsg(id,"");
     });
+    var factorErrors=FACTOR_IDS.some(function(id){return el(id).classList.contains("invalid");});
+    if(factorErrors&&el("factor-details"))el("factor-details").open=true;
+    if(el("factor-summary"))el("factor-summary").textContent=factorErrors?"Corrigir fatores marcados":(algumFatorAlterado()?"Conferir fatores (há valores alterados)":"Conferir fatores, fontes e ajuste avançado");
     var box=el("valid-summary");
     if(erros||avisos){
       box.innerHTML=(erros?"<strong>⛔ Relatório bloqueado:</strong> "+erros+" erro(s) para corrigir"+(avisos?" e "+avisos+" aviso(s)":"")+" nos campos marcados. Emitir, baixar, copiar e imprimir só liberam depois da correção — nenhum valor inválido é substituído em silêncio (nada de −100 virar 0 ou 120% virar 100% no relatório). A prévia ao lado é provisória enquanto houver erro."
@@ -1852,12 +1961,20 @@ if(CONTATO_EMAIL){
     window.visualViewport.addEventListener("scroll",syncKb);
   }
   window.addEventListener("resize",syncKb);
+  /* Mantém a navegação e o resumo fixo fora do conteúdo, inclusive quando o texto quebra. */
+  function medirBarras(){
+    var nav=document.querySelector(".bottom-nav"),mt=el("mobile-total");
+    if(nav&&nav.offsetHeight)document.documentElement.style.setProperty("--mobile-nav-h",nav.offsetHeight+"px");
+    if(mt&&mt.offsetHeight)document.documentElement.style.setProperty("--mobile-total-h",mt.offsetHeight+"px");
+  }
+  if("ResizeObserver" in window){var ro=new ResizeObserver(medirBarras);[document.querySelector(".bottom-nav"),el("mobile-total")].filter(Boolean).forEach(function(n){ro.observe(n);});}
+  window.addEventListener("resize",medirBarras);medirBarras();
   if("IntersectionObserver" in window&&el("mobile-total")){
     var visiveis={};
     var io=new IntersectionObserver(function(entries){
       entries.forEach(function(en){visiveis[en.target.id]=en.isIntersecting;});
       el("mobile-total").classList.toggle("concealed",!!(visiveis["result-card"]||visiveis["relatorio"]));
-    },{threshold:0.12});
+    },{threshold:0,rootMargin:"-64px 0px -76px 0px"});
     io.observe(el("result-card"));io.observe(el("relatorio"));
   }
   function setLock(locked){
@@ -2138,6 +2255,13 @@ if(CONTATO_EMAIL){
     if(mq.addEventListener)mq.addEventListener("change",apply);
     apply();
   })();
+  /* Inicia compacto no celular e expandido no desktop; a pessoa pode abrir quando quiser. */
+  (function(){
+    var mq=window.matchMedia("(max-width:920px)"),guide=el("calc-guide"),factors=el("factor-details");
+    function apply(){if(guide)guide.open=!mq.matches;if(factors)factors.open=!mq.matches||fatoresDestravados||FACTOR_IDS.some(function(id){return el(id).classList.contains("invalid");});}
+    if(mq.addEventListener)mq.addEventListener("change",apply);else if(mq.addListener)mq.addListener(apply);
+    apply();
+  })();
   renderAutoInfo();
   renderCalc();
 })();
@@ -2162,12 +2286,13 @@ if(CONTATO_EMAIL){
   function show(cat,opts){
     opts=opts||{};
     if(!CATS[cat])cat="inicio";
+    var sameCategory=current===cat;
     current=cat;
     panels.forEach(function(el){
       var on=el.getAttribute("data-cat")===cat;
       el.hidden=!on;
       el.classList.remove("view-enter");
-      if(on&&!opts.noAnim){void el.offsetWidth;el.classList.add("view-enter");}
+      if(on&&!opts.noAnim&&!sameCategory){void el.offsetWidth;el.classList.add("view-enter");}
     });
     document.querySelectorAll("[data-go]").forEach(function(b){
       if(b.classList.contains("side-btn")||b.closest(".bottom-nav")){
@@ -2178,6 +2303,8 @@ if(CONTATO_EMAIL){
     document.querySelectorAll("[data-subs]").forEach(function(el){
       el.classList.toggle("show",el.getAttribute("data-subs")===cat);
     });
+    var mobileSubnav=document.querySelector(".mobile-subnav");
+    if(mobileSubnav){mobileSubnav.hidden=cat==="inicio";mobileSubnav.querySelectorAll("[data-mobile-subs]").forEach(function(g){g.hidden=g.getAttribute("data-mobile-subs")!==cat;});}
     var crumb=document.getElementById("crumb-current");
     if(crumb)crumb.textContent=CATS[cat];
     var idx=ORDER.indexOf(cat)+1;
@@ -2204,7 +2331,11 @@ if(CONTATO_EMAIL){
         if(vs)vs.scrollIntoView({behavior:"smooth",block:"center"});
         return;
       }
-      if(t){t.scrollIntoView({behavior:"smooth",block:"start"});return;}
+      if(t){
+        if(opts.target==="auto-card"){var factors=document.getElementById("factor-details");if(factors)factors.open=true;}
+        if(opts.focus){var h=t.querySelector("h1,h2,h3")||t;h.setAttribute("tabindex","-1");h.focus({preventScroll:true});}
+        t.scrollIntoView({behavior:"smooth",block:"start"});return;
+      }
     }
     if(opts.scroll!==false)window.scrollTo({top:0,behavior:"auto"});
     if(opts.focus){
@@ -2215,8 +2346,11 @@ if(CONTATO_EMAIL){
   }
   document.addEventListener("click",function(e){
     var b=e.target.closest("[data-go]");
-    if(!b)return;
-    show(b.getAttribute("data-go"),{target:b.getAttribute("data-target")||null,focus:true});
+    if(b){e.preventDefault();show(b.getAttribute("data-go"),{target:b.getAttribute("data-target")||null,focus:true});return;}
+    var link=e.target.closest("a[href^=\"#\"]");
+    if(!link)return;
+    var hash=link.getAttribute("href").slice(1),target=document.getElementById(hash),panel=target&&target.closest("[data-cat]");
+    if(CATS[hash]||panel){e.preventDefault();show(CATS[hash]?hash:panel.getAttribute("data-cat"),{target:CATS[hash]?null:hash,focus:true});}
   });
   /* aceita categoria (#piloto), seção (#jornadas) e vazio (Início) */
   function fromHash(){
