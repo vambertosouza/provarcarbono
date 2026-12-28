@@ -980,6 +980,13 @@ h1:focus,h2:focus{outline:none}
             <div class="field"><label for="c-aco">Aço comprado</label><div class="unit-wrap"><input id="c-aco" type="text" inputmode="decimal" autocomplete="off" data-min="0" step="any" value="6"><span class="unit">t/mês</span></div><p class="help"><b>Onde encontrar:</b> NF-e de compra do material, quantidade em <b>toneladas</b> (6.000 kg = 6 t). Ex.: 6 t/mês.</p><p class="field-msg" id="m-c-aco"></p></div>
             <div class="field"><label for="c-aluminio">Alumínio comprado</label><div class="unit-wrap"><input id="c-aluminio" type="text" inputmode="decimal" autocomplete="off" data-min="0" step="any" value="0,4"><span class="unit">t/mês</span></div><p class="help"><b>Onde encontrar:</b> NF-e de compra, em <b>toneladas</b> (400 kg = 0,4 t). Ex.: 0,4 t/mês.</p><p class="field-msg" id="m-c-aluminio"></p></div>
             <div class="field"><label for="c-aterro">Resíduo para aterro</label><div class="unit-wrap"><input id="c-aterro" type="text" inputmode="decimal" autocomplete="off" data-min="0" step="any" value="1,2"><span class="unit">t/mês</span></div><p class="help"><b>Onde encontrar:</b> MTR/CDF ou ticket de balança do destinador, em <b>toneladas</b>. Ex.: 1,2 t/mês.</p><p class="field-msg" id="m-c-aterro"></p></div>
+            <div class="field"><label for="c-aterro-tipo">Tipo do resíduo que vai para aterro</label><select id="c-aterro-tipo" aria-describedby="h-c-aterro-tipo">
+              <option value="">Misturado ou não sei</option>
+              <option value="urbano">Lixo comum, como o urbano de Pernambuco</option>
+              <option value="comida">Restos de comida</option>
+              <option value="papel">Papel e papelão</option>
+              <option value="industrial">Industrial, com pouca matéria orgânica</option>
+            </select><p class="help" id="h-c-aterro-tipo"><b>Muda o cálculo:</b> comida e papel geram muito mais metano no aterro. Se há mais de um tipo, deixe “Misturado ou não sei”.</p></div>
             <div class="field"><label for="c-reciclado">Resíduo reciclado</label><div class="unit-wrap"><input id="c-reciclado" type="text" inputmode="decimal" autocomplete="off" data-min="0" step="any" value="2,8"><span class="unit">t/mês</span></div><p class="help"><b>Onde encontrar:</b> MTR/CDF da recicladora/cooperativa ou balança, em <b>toneladas</b>. Ex.: 2,8 t/mês.</p><p class="field-msg" id="m-c-reciclado"></p></div>
             <div class="field"><label for="c-frete">Frete contratado (opcional)</label><div class="unit-wrap"><input id="c-frete" type="text" inputmode="decimal" autocomplete="off" data-min="0" step="any" value="0"><span class="unit">km/mês</span></div><p class="help"><b>Onde encontrar:</b> conhecimento de transporte (CT-e), romaneio ou hodômetro — <b>km rodados</b> no mês por caminhões de terceiros (não use t·km). Frota própria já entra no diesel. Ex.: 1.500 km/mês.</p><p class="field-msg" id="m-c-frete"></p></div>
           </div>
@@ -1020,11 +1027,11 @@ h1:focus,h2:focus{outline:none}
             <div class="factor-row"><div><div class="fr-t">Biodiesel no diesel do posto<span class="changed-badge" id="ch-f-mix-bio">alterado por você</span></div><div class="fr-s">Média de 2025: 14% até julho e 15% desde agosto. O CO₂ dessa parte é biogênico e fica fora do total.</div><p class="field-msg" id="m-f-mix-bio"></p></div><div class="unit-wrap"><input id="f-mix-bio" type="text" inputmode="decimal" autocomplete="off" data-min="0" step="any" value="14,42" disabled aria-label="Percentual de biodiesel no diesel, automático"><span class="unit">%</span></div></div>
             <div class="factor-row"><div><div class="fr-t">Gasolina — parte fóssil<span class="changed-badge" id="ch-f-gasolina">alterado por você</span></div><div class="fr-s">GHG Protocol Brasil: 2,239 kg CO₂ por litro de gasolina pura (ferramenta de 2023), mais CH₄ e N₂O (GWP do AR5). Conferir na ferramenta do ano-base.</div><p class="field-msg" id="m-f-gasolina"></p></div><div class="unit-wrap"><input id="f-gasolina" type="text" inputmode="decimal" autocomplete="off" data-min="0" step="any" value="2,331" disabled aria-label="Fator da parte fóssil da gasolina, automático"><span class="unit">kgCO₂e/L</span></div></div>
             <div class="factor-row"><div><div class="fr-t">Etanol na gasolina do posto<span class="changed-badge" id="ch-f-mix-etanol">alterado por você</span></div><div class="fr-s">Média de 2025: 27% até julho e 30% desde agosto. Em agosto de 2026 passou a 32%, temporariamente. O CO₂ dessa parte é biogênico e fica fora do total.</div><p class="field-msg" id="m-f-mix-etanol"></p></div><div class="unit-wrap"><input id="f-mix-etanol" type="text" inputmode="decimal" autocomplete="off" data-min="0" step="any" value="28,25" disabled aria-label="Percentual de etanol na gasolina, automático"><span class="unit">%</span></div></div>
-            <div class="factor-row"><div><div class="fr-t">Fator do etanol (biogênico)<span class="changed-badge show">fixo</span></div><div class="fr-s">GHG Protocol Brasil, etanol hidratado. CO₂ biogênico: relatado à parte, fora do total fóssil.</div></div><div class="unit-wrap"><input type="text" inputmode="decimal" autocomplete="off" value="1,457" disabled aria-label="Fator etanol biogênico fixo"><span class="unit">kgCO₂/L</span></div></div>
+            <div class="factor-row"><div><div class="fr-t">Fator do etanol (biogênico)<span class="changed-badge show">fixo</span></div><div class="fr-s">Etanol hidratado: Inventário Nacional 2026 (MCTI), p. 620 da versão em inglês. CO₂ biogênico: relatado à parte, fora do total fóssil.</div></div><div class="unit-wrap"><input type="text" inputmode="decimal" autocomplete="off" value="1,511" disabled aria-label="Fator etanol biogênico fixo"><span class="unit">kgCO₂/L</span></div></div>
             <div class="factor-row"><div><div class="fr-t">Fator do GLP<span class="changed-badge" id="ch-f-glp">alterado por você</span></div><div class="fr-s">GHG Protocol Brasil: 2,932 kg CO₂ por kg. Só CO₂; CH₄ e N₂O não incluídos.</div><p class="field-msg" id="m-f-glp"></p></div><div class="unit-wrap"><input id="f-glp" type="text" inputmode="decimal" autocomplete="off" data-min="0" step="any" value="2,932" disabled aria-label="Fator GLP automático"><span class="unit">kgCO₂/kg</span></div></div>
             <div class="factor-row"><div><div class="fr-t">Fator do aço<span class="changed-badge" id="ch-f-aco">alterado por você</span></div><div class="fr-s">Fonte: worldsteel 2025, média global. No dossiê, vale o fator do fornecedor quando houver.</div><p class="field-msg" id="m-f-aco"></p></div><div class="unit-wrap"><input id="f-aco" type="text" inputmode="decimal" autocomplete="off" data-min="0" step="any" value="2,17" disabled aria-label="Fator aço automático"><span class="unit">tCO₂e/t</span></div></div>
             <div class="factor-row"><div><div class="fr-t">Fator do alumínio<span class="changed-badge" id="ch-f-aluminio">alterado por você</span></div><div class="fr-s">Fonte: International Aluminium Institute, média mundial de 2023, primário e reciclado. Varia muito com a origem: primário mundial 14,8; primário brasileiro cerca de 3 (ABAL). Se o fornecedor informar o fator dele, use esse.</div><p class="field-msg" id="m-f-aluminio"></p></div><div class="unit-wrap"><input id="f-aluminio" type="text" inputmode="decimal" autocomplete="off" data-min="0" step="any" value="10,04" disabled aria-label="Fator alumínio automático"><span class="unit">tCO₂e/t</span></div></div>
-            <div class="factor-row"><div><div class="fr-t">Fator do resíduo em aterro<span class="changed-badge" id="ch-f-aterro">alterado por você</span></div><div class="fr-s">Fonte: governo britânico (DESNZ/DEFRA 2026), resíduo comercial e industrial misturado. Referência estrangeira: não achamos fator oficial brasileiro equivalente. Só sucata metálica: 0,009.</div><p class="field-msg" id="m-f-aterro"></p></div><div class="unit-wrap"><input id="f-aterro" type="text" inputmode="decimal" autocomplete="off" data-min="0" step="any" value="0,521" disabled aria-label="Fator aterro automático"><span class="unit">tCO₂e/t</span></div></div>
+            <div class="factor-row"><div><div class="fr-t">Fator do resíduo em aterro<span class="changed-badge" id="ch-f-aterro">alterado por você</span></div><div class="fr-s" id="fs-aterro">Fonte: governo britânico (DESNZ/DEFRA 2026), resíduo comercial e industrial misturado. Referência estrangeira, para quando o tipo não é conhecido. Só sucata metálica: 0,009.</div><p class="field-msg" id="m-f-aterro"></p></div><div class="unit-wrap"><input id="f-aterro" type="text" inputmode="decimal" autocomplete="off" data-min="0" step="any" value="0,521" disabled aria-label="Fator aterro automático"><span class="unit">tCO₂e/t</span></div></div>
             <div class="factor-row"><div><div class="fr-t">Fator do resíduo reciclado<span class="changed-badge" id="ch-f-reciclado">alterado por você</span></div><div class="fr-s">Fonte: governo britânico (DESNZ/DEFRA 2026). Cobre só coleta e transporte até a recicladora; a reciclagem em si entra na conta de quem compra o material reciclado.</div><p class="field-msg" id="m-f-reciclado"></p></div><div class="unit-wrap"><input id="f-reciclado" type="text" inputmode="decimal" autocomplete="off" data-min="0" step="any" value="0,0047" disabled aria-label="Fator reciclagem automático"><span class="unit">tCO₂e/t</span></div></div>
             <div class="factor-row"><div><div class="fr-t">Fator do frete<span class="changed-badge" id="ch-f-frete">alterado por você</span></div><div class="fr-s">Caminhão médio a diesel: 5,81 km por litro (Inventário Nacional de Veículos, ano-base 2024), com a mistura de biodiesel acima. Caminhão pesado (3,61 km por litro): use 0,63.</div><p class="field-msg" id="m-f-frete"></p></div><div class="unit-wrap"><input id="f-frete" type="text" inputmode="decimal" autocomplete="off" data-min="0" step="any" value="0,39" disabled aria-label="Fator frete automático"><span class="unit">kgCO₂e/km</span></div></div>
           </div>
@@ -1636,7 +1643,7 @@ if(CONTATO_EMAIL){
       nome:"GHG Protocol Brasil",
       auto:[["Classificação automática","Escopo 1 combustíveis · Escopo 2 energia · Escopo 3 material, resíduo e frete"],
         ["GWP (potencial de aquecimento)","AR5 (IPCC), como no PBGHG"],
-        ["Ano-base dos fatores","SIN e mistura dos combustíveis 2025 · aço worldsteel 2025 · alumínio IAI 2023 · resíduos DESNZ/DEFRA 2026"],
+        ["Ano-base dos fatores","SIN e mistura dos combustíveis 2025 · aço worldsteel 2025 · alumínio IAI 2023 · resíduo reciclado DESNZ/DEFRA 2026 · aterro conforme o tipo escolhido"],
         ["Regra de alocação à âncora","Parcela = total × % declarado por você (regra declarada e auditável)"]],
       mudou:"a classificação passa a ser em <strong>escopos 1, 2 e 3</strong>, com GWP AR5 e a regra de alocação à âncora."},
     iso:{t:"📊 Resultado — ISO 14064-1",sub:"As mesmas emissões nas categorias 1–6 da norma. Categorias 5 e 6 não estão neste teste (uso do produto e outras).",
@@ -1644,7 +1651,7 @@ if(CONTATO_EMAIL){
       auto:[["Classificação automática","Cat. 1 diretas · Cat. 2 energia · Cat. 3 transporte · Cat. 4 produtos/serviços usados"],
         ["Categorias 5 e 6","Uso do produto e outras — fora deste teste, declaradas como lacuna"],
         ["GWP (potencial de aquecimento)","AR5 (IPCC), mesmos fatores do GHG Protocol neste teste"],
-        ["Ano-base dos fatores","SIN e mistura dos combustíveis 2025 · aço worldsteel 2025 · alumínio IAI 2023 · resíduos DESNZ/DEFRA 2026"]],
+        ["Ano-base dos fatores","SIN e mistura dos combustíveis 2025 · aço worldsteel 2025 · alumínio IAI 2023 · resíduo reciclado DESNZ/DEFRA 2026 · aterro conforme o tipo escolhido"]],
       mudou:"só o <strong>agrupamento</strong> muda — escopos viram <strong>categorias 1 a 4</strong> da norma (5 e 6 fora do teste). O total e os fatores são os mesmos."},
     sbce:{t:"📊 Triagem regulatória — SBCE (Lei 15.042/2024, art. 30)",sub:"Separada do inventário corporativo: os limiares valem para as emissões das fontes e instalações reguladas (diretas). Energia comprada e material comprado não entram no enquadramento.",
       nome:"Triagem SBCE",
@@ -1668,6 +1675,21 @@ if(CONTATO_EMAIL){
   var FACTOR_LABEL={"f-sin":"Fator SIN (energia)","f-diesel":"Fator diesel, parte fóssil","f-mix-bio":"Biodiesel no diesel","f-gasolina":"Fator gasolina, parte fóssil","f-mix-etanol":"Etanol na gasolina","f-glp":"Fator GLP","f-aco":"Fator aço","f-aluminio":"Fator alumínio","f-aterro":"Fator resíduo em aterro","f-reciclado":"Fator resíduo reciclado","f-frete":"Fator frete"};
   var FACTOR_UNIT={"f-sin":"tCO2/MWh","f-diesel":"kgCO2e/L","f-mix-bio":"%","f-gasolina":"kgCO2e/L","f-mix-etanol":"%","f-glp":"kgCO2/kg","f-aco":"tCO2e/t","f-aluminio":"tCO2e/t","f-aterro":"tCO2e/t","f-reciclado":"tCO2e/t","f-frete":"kgCO2e/km"};
   var FACTOR_SOURCE={"f-sin":"MCTI — média anual SIN 2025","f-diesel":"GHG Protocol Brasil 2023: 2,631 CO2 + CH4 e N2O (AR5)","f-mix-bio":"média 2025: 14% até julho, 15% desde agosto","f-gasolina":"GHG Protocol Brasil 2023: 2,239 CO2 + CH4 e N2O (AR5)","f-mix-etanol":"média 2025: 27% até julho, 30% desde agosto","f-glp":"GHG Protocol Brasil, só CO2","f-aco":"worldsteel 2025 (média global)","f-aluminio":"International Aluminium Institute 2023 (média mundial, primário e reciclado)","f-aterro":"DESNZ/DEFRA 2026, Reino Unido: resíduo comercial e industrial","f-reciclado":"DESNZ/DEFRA 2026, Reino Unido: só coleta e transporte","f-frete":"caminhão médio, 5,81 km/L — Inventário Nacional de Veículos 2024"};
+  /* Aterro por tipo de resíduo. Estimativa nossa, não é fator publicado pelo MCTI:
+     tCO2e/t = C degradável (base úmida) × DOCf 0,5 × MCF 1,0 × F 0,5 × 16/12 × GWP 28.
+     Parâmetros: Inventário Nacional 2026 (NIR), p. 437 a 453 da versão em inglês
+     (https://unfccc.int/documents/666200). Matéria seca IPCC 2006: comida 40%, papel 90%.
+     C degradável: comida 0,40×0,38; papel 0,90×0,44; industrial geral 0,01;
+     urbano PE 59,7% comida + 9,4% papel (p. 451).
+     Soma todo o metano ao longo dos anos, em aterro sanitário ou controlado, sem captura. */
+  var ATERRO_NIR="Estimativa ProvaR com parâmetros do Inventário Nacional 2026 (MCTI) e do IPCC 2006; todo o metano ao longo dos anos, sem captura de gás";
+  var ATERRO={
+    "":{nome:"misturado ou não informado",v:"0,521",fonte:FACTOR_SOURCE["f-aterro"],texto:el("fs-aterro").textContent},
+    urbano:{nome:"lixo comum, composição urbana de Pernambuco",v:"1,194"},
+    comida:{nome:"restos de comida",v:"1,419"},
+    papel:{nome:"papel e papelão",v:"3,696"},
+    industrial:{nome:"industrial, com pouca matéria orgânica",v:"0,093"}};
+  function tipoAterro(){return ATERRO[el("c-aterro-tipo").value]||ATERRO[""];}
   /* limites de sanidade: acima disso, provavelmente erro de unidade */
   var HIGH={"c-energia":[200000,"kWh/mês — confira se não digitou o valor da conta em R$ ou o consumo do ano inteiro"],
     "c-diesel":[50000,"litros/mês — confira se não somou o ano inteiro ou digitou em R$"],
@@ -1688,7 +1710,7 @@ if(CONTATO_EMAIL){
     "f-glp":[10,"kgCO₂/kg — bem acima do usual (≈2,93)"],
     "f-aco":[10,"tCO₂e/t — bem acima do usual (≈2,17)"],
     "f-aluminio":[30,"tCO₂e/t — bem acima do primário mundial (14,8)"],
-    "f-aterro":[5,"tCO₂e/t — bem acima do usual (≈0,52)"],
+    "f-aterro":[5,"tCO₂e/t — bem acima do usual (de 0,09 a 3,70, conforme o resíduo)"],
     "f-reciclado":[5,"tCO₂e/t — bem acima do usual (≈0,005)"],
     "f-frete":[2,"kgCO₂e/km — bem acima de um caminhão pesado (≈0,63)"]};
   function el(id){return document.getElementById(id);}
@@ -1763,6 +1785,14 @@ if(CONTATO_EMAIL){
   var leituraAmbigua={};
   USER_IDS.concat(FACTOR_IDS).forEach(function(id){defaults[id]=el(id).value;});
   function fatorAlterado(id){return parseBR(id,el(id).value).v!==parseBR(id,defaults[id]).v;}
+  /* troca o fator automático do aterro; valor ajustado à mão no modo avançado é mantido e segue marcado */
+  function aplicarTipoAterro(){
+    var t=tipoAterro(),manual=fatorAlterado("f-aterro");
+    defaults["f-aterro"]=t.v;
+    if(!manual)el("f-aterro").value=t.v;
+    FACTOR_SOURCE["f-aterro"]=t.fonte||ATERRO_NIR+" ("+t.nome+")";
+    el("fs-aterro").textContent=t.texto||ATERRO_NIR+". Tipo: "+t.nome+". Não é fator publicado pelo MCTI.";
+  }
   function algumFatorAlterado(){return FACTOR_IDS.some(fatorAlterado);}
 
   function setMsg(id,text,kind){
@@ -1824,8 +1854,9 @@ if(CONTATO_EMAIL){
   }
   /* Combustível vendido no Brasil é mistura: só a parte fóssil gera CO2 no escopo 1.
      A parte renovável entra com CH4 e N2O (naoCO2, GWP AR5) e o CO2 dela é biogênico,
-     relatado à parte. Valores por litro puro, GHG Protocol Brasil. */
-  var BIO={etanolHidratado:{co2:1.457,naoCO2:0.01329},etanolAnidro:{co2:1.582,naoCO2:0.00881},biodiesel:{co2:2.456,naoCO2:0.01454}};
+     relatado à parte. Valores por litro puro, GHG Protocol Brasil; o CO2 do etanol
+     hidratado vem do Inventário Nacional 2026 (MCTI), p. 620 da versão em inglês. */
+  var BIO={etanolHidratado:{co2:1.511,naoCO2:0.01329},etanolAnidro:{co2:1.582,naoCO2:0.00881},biodiesel:{co2:2.456,naoCO2:0.01454}};
   function calc(){
     var meses=Math.min(12,Math.max(1,num("c-meses")||1));
     var energia=num("c-energia")/1000*num("f-sin")*meses;
@@ -1965,6 +1996,7 @@ if(CONTATO_EMAIL){
   });
   USER_IDS.concat(FACTOR_IDS).forEach(function(id){el(id).addEventListener("input",function(){delete leituraAmbigua[id];refresh();});});
   el("c-setor").addEventListener("change",refresh);
+  el("c-aterro-tipo").addEventListener("change",function(){aplicarTipoAterro();refresh();});
   /* ao sair do campo, a exibição vira pt-BR canônica (0.4 -> 0,4 · 1.500 -> 1500),
      confirmando visualmente como o valor foi entendido */
   USER_IDS.slice(1).concat(FACTOR_IDS).forEach(function(id){
@@ -2038,6 +2070,7 @@ if(CONTATO_EMAIL){
   }
   el("btn-ajustar-fator").addEventListener("click",function(){setLock(fatoresDestravados);refresh();});
   function restaurarExemplo(){
+    el("c-aterro-tipo").value="";aplicarTipoAterro();
     USER_IDS.concat(FACTOR_IDS).forEach(function(id){el(id).value=defaults[id];delete leituraAmbigua[id];});
     el("c-setor").value="";
     setLock(true);refresh();
@@ -2147,6 +2180,7 @@ if(CONTATO_EMAIL){
     L.push("- GLP: "+fmtVal(num("c-glp"))+" kg/mês (nota do fornecedor de gás)");
     L.push("- Aço comprado: "+fmtVal(num("c-aco"))+" t/mês · Alumínio comprado: "+fmtVal(num("c-aluminio"))+" t/mês (NF-e de compra)");
     L.push("- Resíduo para aterro: "+fmtVal(num("c-aterro"))+" t/mês · Resíduo reciclado: "+fmtVal(num("c-reciclado"))+" t/mês (MTR/CDF/balança)");
+    L.push("- Tipo do resíduo em aterro: "+tipoAterro().nome);
     L.push("- Frete contratado: "+fmtVal(num("c-frete"))+" km/mês (CT-e/romaneio)");
     L.push("- Produção: "+fmtVal(num("c-producao"))+" t/mês · Receita: "+money(num("c-receita"))+"/mês");
     L.push("- Parcela da âncora declarada: "+fmtVal(r.aloc)+"% · Preço do crédito informado: "+money(r.preco)+"/tCO2e");
@@ -2157,7 +2191,7 @@ if(CONTATO_EMAIL){
       L.push("- "+FACTOR_LABEL[id]+": "+fmtVal(num(id))+" "+FACTOR_UNIT[id]+" ("+FACTOR_SOURCE[id]+")"+
         (fatorAlterado(id)?"  ⚠ FATOR ALTERADO PELO USUÁRIO (automático seria "+fmtVal(parseBR(id,defaults[id]).v)+" "+FACTOR_UNIT[id]+")":""));
     });
-    L.push("- Fator etanol biogênico: 1,457 kgCO2/L (fixo, etanol hidratado)");
+    L.push("- Fator etanol biogênico: 1,511 kgCO2/L (fixo, etanol hidratado; Inventário Nacional 2026, MCTI)");
     if(algumFatorAlterado())L.push("⚠ ATENÇÃO: há fator(es) alterado(s) pelo usuário no modo avançado — o resultado não usa só os valores automáticos da metodologia.");
     L.push("");
     L.push("3) 📊 RESULTADO CALCULADO NO PERÍODO");
@@ -2356,6 +2390,7 @@ if(CONTATO_EMAIL){
     rows.push(["usuario","metodologia_escolhida",curMeth,"","escolhida pelo usuario"]);
     rows.push(["usuario","setor_sbce",setorSbce().nome,"","informado pelo usuario; nao altera o calculo"]);
     rows.push(["automatico_metodologia","calendario_sbce",setorSbce().inicio,"","Portaria SEMC/MF 3.199/2026, conferida em 28/12/2026"]);
+    rows.push(["usuario","tipo_residuo_aterro",tipoAterro().nome,"","informado pelo usuario; define o fator de aterro"]);
     rows.push(["usuario","periodo",r.meses,"meses","informado pelo usuario"]);
     [["energia","c-energia","kWh/mes"],["diesel","c-diesel","L/mes"],["gasolina","c-gasolina","L/mes"],
      ["etanol","c-etanol","L/mes"],["glp","c-glp","kg/mes"],["aco","c-aco","t/mes"],
@@ -2368,7 +2403,7 @@ if(CONTATO_EMAIL){
       rows.push(["automatico_metodologia",id,num(id),FACTOR_UNIT[id],
         fatorAlterado(id)?"FATOR ALTERADO PELO USUARIO (automatico seria "+fmtVal(parseBR(id,defaults[id]).v)+")":FACTOR_SOURCE[id]]);
     });
-    rows.push(["automatico_metodologia","f-etanol-biogenico",1.457,"kgCO2/L","fixo; fora do total fossil"]);
+    rows.push(["automatico_metodologia","f-etanol-biogenico",1.511,"kgCO2/L","fixo; fora do total fossil; Inventario Nacional 2026 (MCTI)"]);
     [["escopo1",r.e1,"tCO2e"],["escopo2",r.e2,"tCO2e"],["escopo3",r.e3,"tCO2e"],["co2_biogenico_fora_do_total",r.biogenico,"tCO2"],
      ["total",r.total,"tCO2e"],["anualizado",r.anual,"tCO2e/ano"],
      ["base_triagem_sbce_anual",r.sbceBase,"tCO2e/ano"],["fora_triagem_sbce_anual",r.foraSbce,"tCO2e/ano"],
