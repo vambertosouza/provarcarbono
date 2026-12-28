@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2323272d'/%3E%3Cpath d='M45 17 A21 21 0 1 0 45 47' fill='none' stroke='%23eef1f4' stroke-width='5.5' stroke-linecap='round'/%3E%3Cpath d='M20 33 L28.5 41.5 L45 21' fill='none' stroke='%23e67a3c' stroke-width='6.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='52.5' cy='25' r='2.5' fill='%23e67a3c'/%3E%3Ccircle cx='53.5' cy='33' r='2.1' fill='%23eef1f4'/%3E%3Ccircle cx='51.5' cy='41' r='1.7' fill='%23e67a3c'/%3E%3C/svg%3E">
-<title>ProvaR Carbono — o carbono da tua cadeia, com prova · fluxo do usuário</title>
-<meta name="description" content="ProvaR Carbono: o carbono da tua cadeia, com prova. Fluxo do usuário, calculadora de GEE e crédito de carbono e relatório simples. Telas e números fictícios.">
+<title>ProvaR Carbono — o carbono da tua cadeia, com prova</title>
+<meta name="description" content="ProvaR Carbono: o carbono da tua cadeia, com prova. Como funciona, calculadora de GEE e crédito de carbono e relatório simples. Telas e números fictícios.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -82,9 +82,10 @@ a{color:var(--accent2)}
 /* ---------- intro ---------- */
 .intro{padding:38px 0 8px}
 .eyebrow{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent2);font-weight:600;margin:0 0 10px}
-h1{font-size:clamp(1.9rem,4.6vw,3.1rem);line-height:1.08;margin:0 0 14px;letter-spacing:-.02em;max-width:20ch}
+h1{font-size:clamp(1.9rem,4.6vw,3.1rem);line-height:1.08;margin:0 0 14px;letter-spacing:-.02em;max-width:24ch}
 .lede{font-size:1.08rem;color:var(--muted);max-width:72ch;margin:0 0 20px}
 .lede strong{color:var(--ink)}
+.hero-cta{margin:0 0 22px}
 .badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
 .badge{font-size:.82rem;font-weight:600;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px}
 .badge.warn{background:var(--amber-bg);color:var(--amber);border-color:transparent}
@@ -247,25 +248,13 @@ td .who{font-weight:700}
   td:first-child::before{display:none}
 }
 
-/* funnel / simulator */
-.sim{display:grid;grid-template-columns:1fr 1.1fr;gap:22px;align-items:start}
-@media(max-width:860px){.sim{grid-template-columns:1fr}}
-.slider-row{margin-bottom:18px}
-.slider-row label{display:flex;justify-content:space-between;font-weight:600;font-size:.93rem;margin-bottom:6px}
-.slider-row output{font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--accent2)}
-input[type=range]{width:100%;height:36px;accent-color:var(--accent2);margin:0}
-.funnel{display:flex;flex-direction:column;gap:7px}
-.f-row{display:grid;grid-template-columns:150px 1fr 64px;gap:10px;align-items:center;font-size:.86rem}
-.f-row .f-l{font-weight:600}
-.f-bar{height:26px;background:var(--surface2);border-radius:7px;overflow:hidden}
-.f-bar i{display:block;height:100%;background:var(--accent2);border-radius:7px;transition:width .25s}
-.f-row .f-v{font-family:"IBM Plex Mono",monospace;text-align:right;font-weight:600}
-@media(max-width:520px){.f-row{grid-template-columns:104px 1fr 52px;font-size:.8rem}}
-.sim-out{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
-.sim-out .cell{background:var(--accent-soft);border-radius:12px;padding:14px}
-.sim-out .k{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
-.sim-out .v{font-size:1.45rem;font-weight:800}
-.sim-out .d{font-size:.82rem;color:var(--muted)}
+/* contato do piloto */
+.contact{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:14px;background:var(--accent-soft);border-radius:var(--radius);padding:20px}
+.contact>div{flex:1 1 280px}
+.contact h3{margin:0 0 4px}.contact p{margin:0;font-size:.95rem}
+.contact .btn{text-decoration:none;display:inline-flex;align-items:center;min-height:2.75rem}
+.contact [hidden]{display:none}
+.contact-missing{color:var(--amber);background:var(--amber-bg);border-radius:12px;padding:12px 14px}
 
 /* month timeline */
 .month{display:grid;grid-template-columns:repeat(5,1fr);gap:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
@@ -566,7 +555,7 @@ h1:focus,h2:focus{outline:none}
 <body>
 <header class="topbar">
   <span class="brand brand--sm"><svg class="brand-mark" viewBox="2 4 60 56" role="img" aria-label="Logo ProvaR Carbono"><path class="bm-circle" d="M45 17 A21 21 0 1 0 45 47"/><path class="bm-check" d="M20 33 L28.5 41.5 L45 21"/><circle class="bm-dot bm-dot--o" cx="52.5" cy="25" r="2.5"/><circle class="bm-dot" cx="53.5" cy="33" r="2.1"/><circle class="bm-dot bm-dot--o" cx="51.5" cy="41" r="1.7"/></svg><span class="brand-text"><span class="brand-word">Prova<span class="brand-r">R</span> <span class="brand-carbono">Carbono</span></span><span class="brand-tag">o carbono da tua cadeia, com prova</span></span></span>
-  <nav class="crumbs" aria-label="Você está em"><span>Fluxo do usuário</span><span class="sep">/</span><b id="crumb-current">Início</b></nav>
+  <nav class="crumbs" aria-label="Você está em"><span>Protótipo</span><span class="sep">/</span><b id="crumb-current">Início</b></nav>
   <div class="topbar-right">
     <div class="nav-search-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.6-4.6"/></svg>
       <input class="nav-search" id="nav-search" type="search" placeholder="Buscar seção…  ( / )" aria-label="Buscar seção da página" autocomplete="off">
@@ -579,27 +568,27 @@ h1:focus,h2:focus{outline:none}
 <nav class="side-nav" aria-label="Categorias da página">
 <p class="sn-k">Categorias</p>
 <button type="button" class="side-btn" data-go="inicio" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg><span><span class="sb-t">Início</span><span class="sb-d">Resumo e atalhos</span></span></button>
-<button type="button" class="side-btn" data-go="calculadora"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8.5 6.5h7"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h.01M15.5 18h.01"/></svg><span><span class="sb-t">Calculadora GEE</span><span class="sb-d">Teste e relatório simples</span></span></button>
+<button type="button" class="side-btn" data-go="calculadora"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8.5 6.5h7"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h.01M15.5 18h.01"/></svg><span><span class="sb-t">Calculadora</span><span class="sb-d">Teste e relatório simples</span></span></button>
 <div class="side-sub" data-subs="calculadora">
 <button type="button" data-go="calculadora" data-target="calculadora">Guia, dados e resultado</button>
 <button type="button" data-go="calculadora" data-target="relatorio">Relatório simples</button>
 </div>
-<button type="button" class="side-btn" data-go="fluxo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="6" r="2.4"/><circle cx="19" cy="6" r="2.4"/><circle cx="12" cy="18.5" r="2.4"/><path d="M7.4 6h9.2M6.2 8.2l4 8M17.8 8.2l-4 8"/></svg><span><span class="sb-t">Fluxo e jornadas</span><span class="sb-d">MPE · âncora · verificador</span></span></button>
-<div class="side-sub" data-subs="fluxo">
-<button type="button" data-go="fluxo" data-target="mapa">Mapa geral</button>
-<button type="button" data-go="fluxo" data-target="jornadas">As três jornadas</button>
-<button type="button" data-go="fluxo" data-target="mes">O mês típico</button>
-<button type="button" data-go="fluxo" data-target="estados">Estados e pendências</button>
+<button type="button" class="side-btn" data-go="como-funciona"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="6" r="2.4"/><circle cx="19" cy="6" r="2.4"/><circle cx="12" cy="18.5" r="2.4"/><path d="M7.4 6h9.2M6.2 8.2l4 8M17.8 8.2l-4 8"/></svg><span><span class="sb-t">Como funciona</span><span class="sb-d">Fornecedor · âncora · verificador</span></span></button>
+<div class="side-sub" data-subs="como-funciona">
+<button type="button" data-go="como-funciona" data-target="mapa">Mapa geral</button>
+<button type="button" data-go="como-funciona" data-target="jornadas">As três jornadas</button>
+<button type="button" data-go="como-funciona" data-target="mes">O mês típico</button>
+<button type="button" data-go="como-funciona" data-target="estados">Estados e pendências</button>
 </div>
-<button type="button" class="side-btn" data-go="excecoes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 2.6v5.2c0 4.6-3 8.4-7 10.2-4-1.8-7-5.6-7-10.2V5.6z"/><path d="m9 11.8 2.2 2.2 3.8-4.2"/></svg><span><span class="sb-t">Exceções e privacidade</span><span class="sb-d">Pendências e quem vê o quê</span></span></button>
-<div class="side-sub" data-subs="excecoes">
-<button type="button" data-go="excecoes" data-target="excecoes-sec">Quando foge do roteiro</button>
-<button type="button" data-go="excecoes" data-target="privacidade">Quem vê o quê</button>
+<button type="button" class="side-btn" data-go="seguranca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 2.6v5.2c0 4.6-3 8.4-7 10.2-4-1.8-7-5.6-7-10.2V5.6z"/><path d="m9 11.8 2.2 2.2 3.8-4.2"/></svg><span><span class="sb-t">Segurança e privacidade</span><span class="sb-d">Quem vê o quê e exceções</span></span></button>
+<div class="side-sub" data-subs="seguranca">
+<button type="button" data-go="seguranca" data-target="privacidade">Quem vê o quê</button>
+<button type="button" data-go="seguranca" data-target="excecoes-sec">Quando foge do roteiro</button>
 </div>
-<button type="button" class="side-btn" data-go="validacao"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M21 20H3"/></svg><span><span class="sb-t">Validação e adesão</span><span class="sb-d">Funil, métricas e hipóteses</span></span></button>
-<div class="side-sub" data-subs="validacao">
-<button type="button" data-go="validacao" data-target="metricas">Funil de adesão</button>
-<button type="button" data-go="validacao" data-target="validar">O que falta provar</button>
+<button type="button" class="side-btn" data-go="piloto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7.5 8 6 8-6"/></svg><span><span class="sb-t">Piloto e contato</span><span class="sb-d">Quem participa e como entrar</span></span></button>
+<div class="side-sub" data-subs="piloto">
+<button type="button" data-go="piloto" data-target="participar">Participar do piloto</button>
+<button type="button" data-go="piloto" data-target="acompanha">O que o piloto acompanha</button>
 </div>
 <div class="side-foot"><b id="side-count">Categoria 1 de 5</b><div class="side-progress"><i id="side-bar" style="width:20%"></i></div>Telas e números fictícios. Dossiê pronto para verificação — não é certificado nem selo.</div>
 </nav>
@@ -610,15 +599,18 @@ h1:focus,h2:focus{outline:none}
   <div class="brand-hero">
     <span class="brand brand--hero"><svg class="brand-mark" viewBox="2 4 60 56" role="img" aria-label="Logo ProvaR Carbono: círculo aberto grafite, check laranja queimado e trilha de pontos de evidência"><path class="bm-circle" d="M45 17 A21 21 0 1 0 45 47"/><path class="bm-check" d="M20 33 L28.5 41.5 L45 21"/><circle class="bm-dot bm-dot--o" cx="52.5" cy="25" r="2.5"/><circle class="bm-dot" cx="53.5" cy="33" r="2.1"/><circle class="bm-dot bm-dot--o" cx="51.5" cy="41" r="1.7"/></svg><span class="brand-text"><span class="brand-word">Prova<span class="brand-r">R</span> <span class="brand-carbono">Carbono</span></span><span class="brand-tag">o carbono da tua cadeia, com prova</span></span></span>
   </div>
-  <p class="eyebrow">Conceito em validação · fluxo do usuário</p>
-  <h1>O fluxo do usuário, do convite à verificação</h1>
-  <p class="lede">Na <strong>ProvaR Carbono</strong>, a pequena empresa fornecedora <strong>envia os documentos pelo app</strong> — sem WhatsApp, sem aprender ESG — e a empresa âncora recebe a <strong>parcela de carbono da cadeia com prova</strong>, sem ver fatura nem preço do fornecedor. O <strong>dossiê</strong> é o documento do período: pronto para verificação, sem virar selo. Abaixo, as três jornadas passo a passo, com as telas de cada etapa.</p>
+  <p class="eyebrow">Conceito em validação</p>
+  <h1>Receba o carbono dos seus fornecedores com prova, sem expor os dados deles</h1>
+  <p class="lede">Na <strong>ProvaR Carbono</strong>, a pequena empresa fornecedora <strong>envia os documentos pelo app</strong> — sem WhatsApp, sem aprender ESG — e a empresa âncora recebe a <strong>parcela de carbono da cadeia com prova</strong>, sem ver fatura nem preço do fornecedor. O <strong>dossiê</strong> é o documento do período: pronto para verificação, sem virar selo.</p>
+  <div class="btn-row hero-cta">
+    <button type="button" class="btn primary" data-go="piloto">Quero participar do piloto</button>
+    <button type="button" class="btn" data-go="calculadora">Testar a calculadora</button>
+  </div>
   <div class="badges">
     <span class="badge warn">Telas e números fictícios — ilustração do conceito</span>
     <span class="badge">Coleta por app próprio (PWA)</span>
     <span class="badge">Sem WhatsApp</span>
     <span class="badge">GHG Protocol Brasil</span>
-    <a class="badge" href="#calculadora" style="text-decoration:none">Testar a calculadora ↓</a>
     <span class="badge">Dossiê pronto para verificação — não é certificado nem selo</span>
   </div>
   <div class="strip">
@@ -631,16 +623,16 @@ h1:focus,h2:focus{outline:none}
 
 <section class="shortcuts" data-cat="inicio" aria-labelledby="atalhos-t">
   <h2 id="atalhos-t">Por onde começar?</h2>
-  <p class="sub">A página está organizada em cinco categorias — use o menu ao lado (ou a barra inferior no celular) e veja uma de cada vez, sem rolagem infinita.</p>
+  <p class="sub">Escolha o que você quer ver primeiro.</p>
   <div class="short-grid">
-    <button type="button" class="short-card" data-go="calculadora"><span class="sc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8.5 6.5h7"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h.01M15.5 18h.01"/></svg></span><span><span class="sc-k">Categoria 2 · teste público</span><span class="sc-t">Calculadora GEE e crédito</span><span class="sc-d">GHG Protocol, ISO 14064-1, triagem SBCE e crédito de carbono, com guia de preenchimento e relatório simples.</span><span class="sc-go">Testar agora →</span></span></button>
-    <button type="button" class="short-card" data-go="fluxo"><span class="sc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="6" r="2.4"/><circle cx="19" cy="6" r="2.4"/><circle cx="12" cy="18.5" r="2.4"/><path d="M7.4 6h9.2M6.2 8.2l4 8M17.8 8.2l-4 8"/></svg></span><span><span class="sc-k">Categoria 3 · passo a passo</span><span class="sc-t">Fluxo e as três jornadas</span><span class="sc-d">Mapa geral em 7 etapas e as telas da MPE no app, da âncora no painel e do verificador.</span><span class="sc-go">Ver as jornadas →</span></span></button>
-    <button type="button" class="short-card" data-go="excecoes"><span class="sc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 2.6v5.2c0 4.6-3 8.4-7 10.2-4-1.8-7-5.6-7-10.2V5.6z"/><path d="m9 11.8 2.2 2.2 3.8-4.2"/></svg></span><span><span class="sc-k">Categoria 4 · confiança</span><span class="sc-t">Exceções e privacidade</span><span class="sc-d">Documento ilegível, MTR sem CDF, mês faltando, alocação — e quem vê o quê, sem expor a MPE.</span><span class="sc-go">Ver as regras →</span></span></button>
-    <button type="button" class="short-card" data-go="validacao"><span class="sc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M21 20H3"/></svg></span><span><span class="sc-k">Categoria 5 · piloto</span><span class="sc-t">Validação e adesão</span><span class="sc-d">Funil de adesão interativo, métricas do piloto e as hipóteses que a validação com empresas precisa provar.</span><span class="sc-go">Simular o funil →</span></span></button>
+    <button type="button" class="short-card" data-go="calculadora"><span class="sc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8.5 6.5h7"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h.01M15.5 18h.01"/></svg></span><span><span class="sc-k">Teste público</span><span class="sc-t">Calculadora GEE e crédito</span><span class="sc-d">GHG Protocol, ISO 14064-1, triagem SBCE e crédito de carbono, com guia de preenchimento e relatório simples.</span><span class="sc-go">Testar agora →</span></span></button>
+    <button type="button" class="short-card" data-go="como-funciona"><span class="sc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="6" r="2.4"/><circle cx="19" cy="6" r="2.4"/><circle cx="12" cy="18.5" r="2.4"/><path d="M7.4 6h9.2M6.2 8.2l4 8M17.8 8.2l-4 8"/></svg></span><span><span class="sc-k">Passo a passo</span><span class="sc-t">Como funciona</span><span class="sc-d">Mapa geral em 7 etapas e as telas da MPE no app, da âncora no painel e do verificador.</span><span class="sc-go">Ver as jornadas →</span></span></button>
+    <button type="button" class="short-card" data-go="seguranca"><span class="sc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 2.6v5.2c0 4.6-3 8.4-7 10.2-4-1.8-7-5.6-7-10.2V5.6z"/><path d="m9 11.8 2.2 2.2 3.8-4.2"/></svg></span><span><span class="sc-k">Confiança</span><span class="sc-t">Segurança e privacidade</span><span class="sc-d">Quem vê o quê, sem expor o fornecedor — e o que acontece com documento ilegível, MTR sem CDF ou mês faltando.</span><span class="sc-go">Ver as regras →</span></span></button>
+    <button type="button" class="short-card" data-go="piloto"><span class="sc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7.5 8 6 8-6"/></svg></span><span><span class="sc-k">Piloto</span><span class="sc-t">Piloto e contato</span><span class="sc-d">Para quem é, o que o piloto acompanha e como falar com a gente.</span><span class="sc-go">Quero participar →</span></span></button>
   </div>
 </section>
 
-<section id="mapa" data-cat="fluxo" aria-labelledby="mapa-t">
+<section id="mapa" data-cat="como-funciona" aria-labelledby="mapa-t">
   <h2 id="mapa-t">Mapa geral: quem faz o quê, em que ordem</h2>
   <p class="sub">Sete etapas, quatro atores. A MPE só aparece em tarefas curtas no app; o trabalho pesado (leitura, cálculo, agregação) fica com o sistema. A âncora nunca toca no documento do fornecedor.</p>
   <div class="lane-legend">
@@ -652,7 +644,7 @@ h1:focus,h2:focus{outline:none}
   <div class="swim"><div class="swim-grid" id="swim"></div></div>
 </section>
 
-<section id="jornadas" data-cat="fluxo" aria-labelledby="jornadas-t">
+<section id="jornadas" data-cat="como-funciona" aria-labelledby="jornadas-t">
   <h2 id="jornadas-t">As três jornadas, passo a passo</h2>
   <p class="sub">Escolha a jornada e avance pelos passos. Em cada um: a tela que a pessoa vê, o que ela faz, o que o sistema faz por trás, o que sai dali, quanto tempo leva — e onde ela pode desistir.</p>
   <div class="tabs" role="tablist" aria-label="Jornadas">
@@ -755,7 +747,7 @@ h1:focus,h2:focus{outline:none}
             <div class="field"><label for="c-aluminio">Alumínio comprado</label><div class="unit-wrap"><input id="c-aluminio" type="text" inputmode="decimal" autocomplete="off" data-min="0" step="any" value="0,4"><span class="unit">t/mês</span></div><p class="help"><b>Onde encontrar:</b> NF-e de compra, em <b>toneladas</b> (400 kg = 0,4 t). Ex.: 0,4 t/mês.</p><p class="field-msg" id="m-c-aluminio"></p></div>
             <div class="field"><label for="c-aterro">Resíduo para aterro</label><div class="unit-wrap"><input id="c-aterro" type="text" inputmode="decimal" autocomplete="off" data-min="0" step="any" value="1,2"><span class="unit">t/mês</span></div><p class="help"><b>Onde encontrar:</b> MTR/CDF ou ticket de balança do destinador, em <b>toneladas</b>. Ex.: 1,2 t/mês.</p><p class="field-msg" id="m-c-aterro"></p></div>
             <div class="field"><label for="c-reciclado">Resíduo reciclado</label><div class="unit-wrap"><input id="c-reciclado" type="text" inputmode="decimal" autocomplete="off" data-min="0" step="any" value="2,8"><span class="unit">t/mês</span></div><p class="help"><b>Onde encontrar:</b> MTR/CDF da recicladora/cooperativa ou balança, em <b>toneladas</b>. Ex.: 2,8 t/mês.</p><p class="field-msg" id="m-c-reciclado"></p></div>
-            <div class="field"><label for="c-frete">Frete / viagens (opcional)</label><div class="unit-wrap"><input id="c-frete" type="text" inputmode="decimal" autocomplete="off" data-min="0" step="any" value="1500"><span class="unit">km/mês</span></div><p class="help"><b>Onde encontrar:</b> conhecimento de transporte (CT-e), romaneio ou hodômetro — <b>km rodados</b> no mês (se tiver t·km, some os km das viagens). Ex.: 1.500 km/mês.</p><p class="field-msg" id="m-c-frete"></p></div>
+            <div class="field"><label for="c-frete">Frete contratado (opcional)</label><div class="unit-wrap"><input id="c-frete" type="text" inputmode="decimal" autocomplete="off" data-min="0" step="any" value="0"><span class="unit">km/mês</span></div><p class="help"><b>Onde encontrar:</b> conhecimento de transporte (CT-e), romaneio ou hodômetro — <b>km rodados</b> no mês por caminhões de terceiros (não use t·km). Frota própria já entra no diesel. Ex.: 1.500 km/mês.</p><p class="field-msg" id="m-c-frete"></p></div>
           </div>
 
           </div>
@@ -787,16 +779,18 @@ h1:focus,h2:focus{outline:none}
         <div class="block-body">
           <div class="auto-info" id="auto-info" aria-live="polite"></div>
           <div class="factor-list" id="factor-list">
-            <div class="factor-row"><div><div class="fr-t">Fator da energia (SIN)<span class="changed-badge" id="ch-f-sin">alterado por você</span></div><div class="fr-s">Fonte: SIN 2025 · conferir o fator do ano-base no PBGHG (FGVces). Aplica sobre os kWh que você informou.</div><p class="field-msg" id="m-f-sin"></p></div><div class="unit-wrap"><input id="f-sin" type="text" inputmode="decimal" autocomplete="off" data-min="0" step="any" value="0,0461" disabled aria-label="Fator SIN automático"><span class="unit">tCO₂/MWh</span></div></div>
-            <div class="factor-row"><div><div class="fr-t">Fator do diesel<span class="changed-badge" id="ch-f-diesel">alterado por você</span></div><div class="fr-s">Combustão · conferir fator PBGHG do ano-base. Aplica sobre os litros informados.</div><p class="field-msg" id="m-f-diesel"></p></div><div class="unit-wrap"><input id="f-diesel" type="text" inputmode="decimal" autocomplete="off" data-min="0" step="any" value="2,68" disabled aria-label="Fator diesel automático"><span class="unit">kgCO₂/L</span></div></div>
-            <div class="factor-row"><div><div class="fr-t">Fator da gasolina<span class="changed-badge" id="ch-f-gasolina">alterado por você</span></div><div class="fr-s">Valor de exemplo · conferir fonte oficial do ano-base.</div><p class="field-msg" id="m-f-gasolina"></p></div><div class="unit-wrap"><input id="f-gasolina" type="text" inputmode="decimal" autocomplete="off" data-min="0" step="any" value="2,31" disabled aria-label="Fator gasolina automático"><span class="unit">kgCO₂/L</span></div></div>
-            <div class="factor-row"><div><div class="fr-t">Fator do etanol (biogênico)<span class="changed-badge show">fixo</span></div><div class="fr-s">CO₂ de combustão biogênico: relatado à parte, fora do total fóssil.</div></div><div class="unit-wrap"><input type="text" inputmode="decimal" autocomplete="off" value="1,51" disabled aria-label="Fator etanol biogênico fixo"><span class="unit">kgCO₂/L</span></div></div>
-            <div class="factor-row"><div><div class="fr-t">Fator do GLP<span class="changed-badge" id="ch-f-glp">alterado por você</span></div><div class="fr-s">Valor de exemplo · conferir fonte oficial do ano-base.</div><p class="field-msg" id="m-f-glp"></p></div><div class="unit-wrap"><input id="f-glp" type="text" inputmode="decimal" autocomplete="off" data-min="0" step="any" value="2,98" disabled aria-label="Fator GLP automático"><span class="unit">kgCO₂/kg</span></div></div>
+            <div class="factor-row"><div><div class="fr-t">Fator da energia (SIN)<span class="changed-badge" id="ch-f-sin">alterado por você</span></div><div class="fr-s">Fonte: MCTI, fator médio anual do SIN em 2025, para inventários. Aplica sobre os kWh que você informou.</div><p class="field-msg" id="m-f-sin"></p></div><div class="unit-wrap"><input id="f-sin" type="text" inputmode="decimal" autocomplete="off" data-min="0" step="any" value="0,0461" disabled aria-label="Fator SIN automático"><span class="unit">tCO₂/MWh</span></div></div>
+            <div class="factor-row"><div><div class="fr-t">Diesel — parte fóssil<span class="changed-badge" id="ch-f-diesel">alterado por você</span></div><div class="fr-s">GHG Protocol Brasil: 2,603 kg CO₂ por litro de diesel puro, mais CH₄ e N₂O (GWP do AR5). Conferir na ferramenta do ano-base.</div><p class="field-msg" id="m-f-diesel"></p></div><div class="unit-wrap"><input id="f-diesel" type="text" inputmode="decimal" autocomplete="off" data-min="0" step="any" value="2,644" disabled aria-label="Fator da parte fóssil do diesel, automático"><span class="unit">kgCO₂e/L</span></div></div>
+            <div class="factor-row"><div><div class="fr-t">Biodiesel no diesel do posto<span class="changed-badge" id="ch-f-mix-bio">alterado por você</span></div><div class="fr-s">Média de 2025: 14% até julho e 15% desde agosto. O CO₂ dessa parte é biogênico e fica fora do total.</div><p class="field-msg" id="m-f-mix-bio"></p></div><div class="unit-wrap"><input id="f-mix-bio" type="text" inputmode="decimal" autocomplete="off" data-min="0" step="any" value="14,42" disabled aria-label="Percentual de biodiesel no diesel, automático"><span class="unit">%</span></div></div>
+            <div class="factor-row"><div><div class="fr-t">Gasolina — parte fóssil<span class="changed-badge" id="ch-f-gasolina">alterado por você</span></div><div class="fr-s">GHG Protocol Brasil: 2,212 kg CO₂ por litro de gasolina pura, mais CH₄ e N₂O (GWP do AR5). Conferir na ferramenta do ano-base.</div><p class="field-msg" id="m-f-gasolina"></p></div><div class="unit-wrap"><input id="f-gasolina" type="text" inputmode="decimal" autocomplete="off" data-min="0" step="any" value="2,304" disabled aria-label="Fator da parte fóssil da gasolina, automático"><span class="unit">kgCO₂e/L</span></div></div>
+            <div class="factor-row"><div><div class="fr-t">Etanol na gasolina do posto<span class="changed-badge" id="ch-f-mix-etanol">alterado por você</span></div><div class="fr-s">Média de 2025: 27% até julho e 30% desde agosto. Em agosto de 2026 passou a 32%, temporariamente. O CO₂ dessa parte é biogênico e fica fora do total.</div><p class="field-msg" id="m-f-mix-etanol"></p></div><div class="unit-wrap"><input id="f-mix-etanol" type="text" inputmode="decimal" autocomplete="off" data-min="0" step="any" value="28,25" disabled aria-label="Percentual de etanol na gasolina, automático"><span class="unit">%</span></div></div>
+            <div class="factor-row"><div><div class="fr-t">Fator do etanol (biogênico)<span class="changed-badge show">fixo</span></div><div class="fr-s">GHG Protocol Brasil, etanol hidratado. CO₂ biogênico: relatado à parte, fora do total fóssil.</div></div><div class="unit-wrap"><input type="text" inputmode="decimal" autocomplete="off" value="1,457" disabled aria-label="Fator etanol biogênico fixo"><span class="unit">kgCO₂/L</span></div></div>
+            <div class="factor-row"><div><div class="fr-t">Fator do GLP<span class="changed-badge" id="ch-f-glp">alterado por você</span></div><div class="fr-s">GHG Protocol Brasil: 2,932 kg CO₂ por kg. Só CO₂; CH₄ e N₂O não incluídos.</div><p class="field-msg" id="m-f-glp"></p></div><div class="unit-wrap"><input id="f-glp" type="text" inputmode="decimal" autocomplete="off" data-min="0" step="any" value="2,932" disabled aria-label="Fator GLP automático"><span class="unit">kgCO₂/kg</span></div></div>
             <div class="factor-row"><div><div class="fr-t">Fator do aço<span class="changed-badge" id="ch-f-aco">alterado por você</span></div><div class="fr-s">Fonte: worldsteel 2025, média global. No dossiê, vale o fator do fornecedor quando houver.</div><p class="field-msg" id="m-f-aco"></p></div><div class="unit-wrap"><input id="f-aco" type="text" inputmode="decimal" autocomplete="off" data-min="0" step="any" value="2,17" disabled aria-label="Fator aço automático"><span class="unit">tCO₂e/t</span></div></div>
-            <div class="factor-row"><div><div class="fr-t">Fator do alumínio<span class="changed-badge" id="ch-f-aluminio">alterado por você</span></div><div class="fr-s">Valor de exemplo · varia muito com a origem (primário × reciclado) — conferir fonte oficial.</div><p class="field-msg" id="m-f-aluminio"></p></div><div class="unit-wrap"><input id="f-aluminio" type="text" inputmode="decimal" autocomplete="off" data-min="0" step="any" value="6,5" disabled aria-label="Fator alumínio automático"><span class="unit">tCO₂e/t</span></div></div>
-            <div class="factor-row"><div><div class="fr-t">Fator do resíduo em aterro<span class="changed-badge" id="ch-f-aterro">alterado por você</span></div><div class="fr-s">Valor de exemplo · conferir fonte oficial do ano-base.</div><p class="field-msg" id="m-f-aterro"></p></div><div class="unit-wrap"><input id="f-aterro" type="text" inputmode="decimal" autocomplete="off" data-min="0" step="any" value="0,45" disabled aria-label="Fator aterro automático"><span class="unit">tCO₂e/t</span></div></div>
-            <div class="factor-row"><div><div class="fr-t">Fator do resíduo reciclado<span class="changed-badge" id="ch-f-reciclado">alterado por você</span></div><div class="fr-s">Valor de exemplo · conferir fonte oficial do ano-base.</div><p class="field-msg" id="m-f-reciclado"></p></div><div class="unit-wrap"><input id="f-reciclado" type="text" inputmode="decimal" autocomplete="off" data-min="0" step="any" value="0,05" disabled aria-label="Fator reciclagem automático"><span class="unit">tCO₂e/t</span></div></div>
-            <div class="factor-row"><div><div class="fr-t">Fator do frete<span class="changed-badge" id="ch-f-frete">alterado por você</span></div><div class="fr-s">Valor de exemplo · conferir fonte oficial; depende do veículo e da carga.</div><p class="field-msg" id="m-f-frete"></p></div><div class="unit-wrap"><input id="f-frete" type="text" inputmode="decimal" autocomplete="off" data-min="0" step="any" value="0,09" disabled aria-label="Fator frete automático"><span class="unit">kgCO₂e/km</span></div></div>
+            <div class="factor-row"><div><div class="fr-t">Fator do alumínio<span class="changed-badge" id="ch-f-aluminio">alterado por você</span></div><div class="fr-s">Fonte: International Aluminium Institute, média mundial de 2023, primário e reciclado. Varia muito com a origem: primário mundial 14,8; primário brasileiro cerca de 3 (ABAL). Se o fornecedor informar o fator dele, use esse.</div><p class="field-msg" id="m-f-aluminio"></p></div><div class="unit-wrap"><input id="f-aluminio" type="text" inputmode="decimal" autocomplete="off" data-min="0" step="any" value="10,04" disabled aria-label="Fator alumínio automático"><span class="unit">tCO₂e/t</span></div></div>
+            <div class="factor-row"><div><div class="fr-t">Fator do resíduo em aterro<span class="changed-badge" id="ch-f-aterro">alterado por você</span></div><div class="fr-s">Fonte: governo britânico (DESNZ/DEFRA 2026), resíduo comercial e industrial misturado. Referência estrangeira: não achamos fator oficial brasileiro equivalente. Só sucata metálica: 0,009.</div><p class="field-msg" id="m-f-aterro"></p></div><div class="unit-wrap"><input id="f-aterro" type="text" inputmode="decimal" autocomplete="off" data-min="0" step="any" value="0,521" disabled aria-label="Fator aterro automático"><span class="unit">tCO₂e/t</span></div></div>
+            <div class="factor-row"><div><div class="fr-t">Fator do resíduo reciclado<span class="changed-badge" id="ch-f-reciclado">alterado por você</span></div><div class="fr-s">Fonte: governo britânico (DESNZ/DEFRA 2026). Cobre só coleta e transporte até a recicladora; a reciclagem em si entra na conta de quem compra o material reciclado.</div><p class="field-msg" id="m-f-reciclado"></p></div><div class="unit-wrap"><input id="f-reciclado" type="text" inputmode="decimal" autocomplete="off" data-min="0" step="any" value="0,0047" disabled aria-label="Fator reciclagem automático"><span class="unit">tCO₂e/t</span></div></div>
+            <div class="factor-row"><div><div class="fr-t">Fator do frete<span class="changed-badge" id="ch-f-frete">alterado por você</span></div><div class="fr-s">Caminhão médio a diesel: 5,81 km por litro (Inventário Nacional de Veículos, ano-base 2024), com a mistura de biodiesel acima. Caminhão pesado (3,61 km por litro): use 0,63.</div><p class="field-msg" id="m-f-frete"></p></div><div class="unit-wrap"><input id="f-frete" type="text" inputmode="decimal" autocomplete="off" data-min="0" step="any" value="0,39" disabled aria-label="Fator frete automático"><span class="unit">kgCO₂e/km</span></div></div>
           </div>
           <p class="lock-note">🔒 Travado por padrão. Antes de usar o resultado para qualquer decisão, confira cada fator na fonte oficial do ano-base (PBGHG/FGVces, MCTI/SIRENE, fornecedor do material). No app, o fator fica versionado e ligado a cada documento.</p>
           <button class="adv-btn" id="btn-ajustar-fator" type="button" aria-expanded="false">Ajustar fator (avançado)</button>
@@ -843,7 +837,7 @@ h1:focus,h2:focus{outline:none}
   </div>
 </section>
 
-<section id="mes" data-cat="fluxo" aria-labelledby="mes-t">
+<section id="mes" data-cat="como-funciona" aria-labelledby="mes-t">
   <h2 id="mes-t">O mês típico da MPE</h2>
   <p class="sub">Depois do primeiro mês, a rotina é um ciclo curto e previsível. O lembrete (push) só chega para quem tem pendência — quem já enviou não é incomodado.</p>
   <div class="month">
@@ -855,7 +849,7 @@ h1:focus,h2:focus{outline:none}
   </div>
 </section>
 
-<section id="estados" data-cat="fluxo" aria-labelledby="estados-t">
+<section id="estados" data-cat="como-funciona" aria-labelledby="estados-t">
   <h2 id="estados-t">Estados e pendências</h2>
   <p class="sub">Cada fornecedor está sempre em um estado visível para os três lados. Nenhum estado “some” com a pendência: lacuna é mostrada como lacuna, com dono e próximo passo.</p>
   <table>
@@ -873,7 +867,27 @@ h1:focus,h2:focus{outline:none}
   </table>
 </section>
 
-<section id="excecoes-sec" data-cat="excecoes" aria-labelledby="excecoes-t">
+<section id="privacidade" data-cat="seguranca" aria-labelledby="priv-t">
+  <h2 id="priv-t">Privacidade: quem vê o quê</h2>
+  <p class="sub">A confiança da MPE é o produto. Ela entrega documento sensível (fatura, preço, fornecedor dela) porque a âncora recebe só o resultado atribuído — nunca a fonte.</p>
+  <table>
+    <thead><tr><th>Informação</th><th>MPE</th><th>Âncora</th><th>Verificador</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Informação"><span class="who">Fatura, nota, preço, condições comerciais</span></td><td data-l="MPE"><span class="yes">Vê tudo</span></td><td data-l="Âncora"><span class="no">Não vê</span></td><td data-l="Verificador"><span class="part">Só na amostra, com acesso temporário</span></td></tr>
+      <tr><td data-l="Informação"><span class="who">Consumos (kWh, litros, kg de material/resíduo)</span></td><td data-l="MPE"><span class="yes">Vê tudo</span></td><td data-l="Âncora"><span class="no">Não vê</span></td><td data-l="Verificador"><span class="yes">Vê, na trilha do lançamento</span></td></tr>
+      <tr><td data-l="Informação"><span class="who">Emissões totais da MPE (escopos 1, 2 e 3)</span></td><td data-l="MPE"><span class="yes">Vê tudo</span></td><td data-l="Âncora"><span class="no">Não vê o total</span></td><td data-l="Verificador"><span class="yes">Vê</span></td></tr>
+      <tr><td data-l="Informação"><span class="who">Parcela atribuída à âncora (escopo 3 cat. 1)</span></td><td data-l="MPE"><span class="yes">Vê, antes de compartilhar</span></td><td data-l="Âncora"><span class="yes">Vê</span></td><td data-l="Verificador"><span class="yes">Vê, com a regra aplicada</span></td></tr>
+      <tr><td data-l="Informação"><span class="who">Método de alocação (em termos gerais) e fatores de emissão</span></td><td data-l="MPE"><span class="yes">Vê</span></td><td data-l="Âncora"><span class="yes">Vê o método, sem o percentual</span></td><td data-l="Verificador"><span class="yes">Vê, com versão e fonte</span></td></tr>
+      <tr><td data-l="Informação"><span class="who">Percentual exato de alocação da âncora</span></td><td data-l="MPE"><span class="yes">Vê</span></td><td data-l="Âncora"><span class="no">Não vê</span></td><td data-l="Verificador"><span class="yes">Vê, com a regra aplicada</span></td></tr>
+      <tr><td data-l="Informação"><span class="who">Pendências e status do dossiê</span></td><td data-l="MPE"><span class="yes">Vê</span></td><td data-l="Âncora"><span class="yes">Vê o tipo, não o documento</span></td><td data-l="Verificador"><span class="yes">Vê</span></td></tr>
+      <tr><td data-l="Informação"><span class="who">Quem mais a MPE atende</span></td><td data-l="MPE"><span class="yes">Só ela</span></td><td data-l="Âncora"><span class="no">Não vê</span></td><td data-l="Verificador"><span class="part">Só o percentual da regra, sem nomes</span></td></tr>
+    </tbody>
+  </table>
+  <div class="callout"><p><strong>Privacidade por inferência:</strong> parcela + percentual exato revelam o total do fornecedor por divisão — se a âncora recebesse 81,52 tCO₂e e soubesse que isso é 35%, reconstruiria o total: 81,52 ÷ 35% ≈ 232,9 tCO₂e. Por isso a âncora recebe <strong>só a parcela atribuída e o método em termos gerais</strong> (ex.: “participação no volume comprado no período, regra v1.0”), nunca o percentual exato nem o total. O percentual exato fica visível apenas para a <strong>MPE</strong> (é o dado dela) e para o <strong>verificador</strong> (que precisa conferir a regra aplicada). Relatórios e exportações da âncora saem sem percentual.</p></div>
+  <div class="callout"><p><strong>Consentimento explícito:</strong> no primeiro acesso, a MPE autoriza o compartilhamento da parcela com aquela âncora específica. Pode revogar — a parcela futura para de fluir e o histórico já entregue fica registrado como entregue naquela data.</p></div>
+</section>
+
+<section id="excecoes-sec" data-cat="seguranca" aria-labelledby="excecoes-t">
   <h2 id="excecoes-t">Quando algo foge do roteiro</h2>
   <p class="sub">As quatro exceções que vão acontecer toda semana no piloto — e como o fluxo trata cada uma sem travar a MPE nem maquiar o número.</p>
   <div class="grid2">
@@ -895,75 +909,37 @@ h1:focus,h2:focus{outline:none}
     <div class="card">
       <span class="tag">Exceção 4</span><h3>Quanto do carbono é “da âncora”? (alocação)</h3>
       <p><strong>Problema:</strong> a MPE atende vários clientes; atribuir 100% das emissões a uma âncora seria falso.</p>
-      <p><strong>Regra:</strong> a parcela é <strong>atribuída por regra declarada e auditável</strong> — por exemplo, participação da âncora no faturamento ou no volume comprado no período — definida no setup e igual para todos os fornecedores da mesma cadeia. A âncora conhece o <strong>método em termos gerais</strong> (ex.: participação no volume comprado), mas <strong>não vê o percentual exato</strong> — esse fica só com a MPE e o verificador (ver “Privacidade por inferência” abaixo). Mudou a regra, muda com registro de versão e data.</p>
+      <p><strong>Regra:</strong> a parcela é <strong>atribuída por regra declarada e auditável</strong> — por exemplo, participação da âncora no faturamento ou no volume comprado no período — definida no setup e igual para todos os fornecedores da mesma cadeia. A âncora conhece o <strong>método em termos gerais</strong> (ex.: participação no volume comprado), mas <strong>não vê o percentual exato</strong> — esse fica só com a MPE e o verificador (ver “Privacidade por inferência” acima). Mudou a regra, muda com registro de versão e data.</p>
     </div>
   </div>
 </section>
 
-<section id="privacidade" data-cat="excecoes" aria-labelledby="priv-t">
-  <h2 id="priv-t">Privacidade: quem vê o quê</h2>
-  <p class="sub">A confiança da MPE é o produto. Ela entrega documento sensível (fatura, preço, fornecedor dela) porque a âncora recebe só o resultado atribuído — nunca a fonte.</p>
-  <table>
-    <thead><tr><th>Informação</th><th>MPE</th><th>Âncora</th><th>Verificador</th></tr></thead>
-    <tbody>
-      <tr><td data-l="Informação"><span class="who">Fatura, nota, preço, condições comerciais</span></td><td data-l="MPE"><span class="yes">Vê tudo</span></td><td data-l="Âncora"><span class="no">Não vê</span></td><td data-l="Verificador"><span class="part">Só na amostra, com acesso temporário</span></td></tr>
-      <tr><td data-l="Informação"><span class="who">Consumos (kWh, litros, kg de material/resíduo)</span></td><td data-l="MPE"><span class="yes">Vê tudo</span></td><td data-l="Âncora"><span class="no">Não vê</span></td><td data-l="Verificador"><span class="yes">Vê, na trilha do lançamento</span></td></tr>
-      <tr><td data-l="Informação"><span class="who">Emissões totais da MPE (escopos 1, 2 e 3)</span></td><td data-l="MPE"><span class="yes">Vê tudo</span></td><td data-l="Âncora"><span class="no">Não vê o total</span></td><td data-l="Verificador"><span class="yes">Vê</span></td></tr>
-      <tr><td data-l="Informação"><span class="who">Parcela atribuída à âncora (escopo 3 cat. 1)</span></td><td data-l="MPE"><span class="yes">Vê, antes de compartilhar</span></td><td data-l="Âncora"><span class="yes">Vê</span></td><td data-l="Verificador"><span class="yes">Vê, com a regra aplicada</span></td></tr>
-      <tr><td data-l="Informação"><span class="who">Método de alocação (em termos gerais) e fatores de emissão</span></td><td data-l="MPE"><span class="yes">Vê</span></td><td data-l="Âncora"><span class="yes">Vê o método, sem o percentual</span></td><td data-l="Verificador"><span class="yes">Vê, com versão e fonte</span></td></tr>
-      <tr><td data-l="Informação"><span class="who">Percentual exato de alocação da âncora</span></td><td data-l="MPE"><span class="yes">Vê</span></td><td data-l="Âncora"><span class="no">Não vê</span></td><td data-l="Verificador"><span class="yes">Vê, com a regra aplicada</span></td></tr>
-      <tr><td data-l="Informação"><span class="who">Pendências e status do dossiê</span></td><td data-l="MPE"><span class="yes">Vê</span></td><td data-l="Âncora"><span class="yes">Vê o tipo, não o documento</span></td><td data-l="Verificador"><span class="yes">Vê</span></td></tr>
-      <tr><td data-l="Informação"><span class="who">Quem mais a MPE atende</span></td><td data-l="MPE"><span class="yes">Só ela</span></td><td data-l="Âncora"><span class="no">Não vê</span></td><td data-l="Verificador"><span class="part">Só o percentual da regra, sem nomes</span></td></tr>
-    </tbody>
-  </table>
-  <div class="callout"><p><strong>Privacidade por inferência:</strong> parcela + percentual exato revelam o total do fornecedor por divisão — se a âncora recebesse 77,56 tCO₂e e soubesse que isso é 35%, reconstruiria o total: 77,56 ÷ 35% = 221,60 tCO₂e. Por isso a âncora recebe <strong>só a parcela atribuída e o método em termos gerais</strong> (ex.: “participação no volume comprado no período, regra v1.0”), nunca o percentual exato nem o total. O percentual exato fica visível apenas para a <strong>MPE</strong> (é o dado dela) e para o <strong>verificador</strong> (que precisa conferir a regra aplicada). Relatórios e exportações da âncora saem sem percentual.</p></div>
-  <div class="callout"><p><strong>Consentimento explícito:</strong> no primeiro acesso, a MPE autoriza o compartilhamento da parcela com aquela âncora específica. Pode revogar — a parcela futura para de fluir e o histórico já entregue fica registrado como entregue naquela data.</p></div>
-</section>
-
-<section id="metricas" data-cat="validacao" aria-labelledby="metricas-t">
-  <h2 id="metricas-t">Adesão: as métricas que decidem o piloto</h2>
-  <p class="sub">Sem WhatsApp, a fricção é baixar/abrir o app e enviar o primeiro documento. Mexa nas taxas do funil abaixo para ver quantos fornecedores ativos cada cenário gera. <strong>Taxas ilustrativas, a medir no piloto.</strong></p>
-  <div class="card">
-    <div class="sim">
-      <div>
-        <div class="slider-row"><label for="s-convites">Fornecedores convidados <output id="o-convites">50</output></label>
-          <input type="range" id="s-convites" min="10" max="300" step="5" value="50"></div>
-        <div class="slider-row"><label for="s-abriu">Abriram o convite <output id="o-abriu">70%</output></label>
-          <input type="range" id="s-abriu" min="10" max="100" step="5" value="70"></div>
-        <div class="slider-row"><label for="s-envio">Fizeram o 1º envio <output id="o-envio">60%</output></label>
-          <input type="range" id="s-envio" min="10" max="100" step="5" value="60"></div>
-        <div class="slider-row"><label for="s-mes2">Voltaram no 2º mês <output id="o-mes2">80%</output></label>
-          <input type="range" id="s-mes2" min="10" max="100" step="5" value="80"></div>
-        <p style="color:var(--muted);font-size:.88rem;margin:0">Leitura do piloto: <strong style="color:var(--ink)">convite → 1º envio</strong> mede a fricção do app; <strong style="color:var(--ink)">1º envio → 2º mês</strong> mede se a rotina cabe na vida da MPE. Se a primeira taxa for baixa, o problema é entrada; se a segunda for, é a rotina mensal.</p>
-      </div>
-      <div>
-        <div class="funnel" id="funnel"></div>
-        <div class="sim-out">
-          <div class="cell"><div class="k">Fornecedores ativos (2º mês)</div><div class="v" id="out-ativos">—</div><div class="d" id="out-conv">—</div></div>
-          <div class="cell"><div class="k">Convites para 100 ativos</div><div class="v" id="out-receita">—</div><div class="d">no ritmo das taxas acima</div></div>
-        </div>
-      </div>
-    </div>
+<section id="participar" data-cat="piloto" aria-labelledby="participar-t">
+  <h2 id="participar-t">Participe do piloto</h2>
+  <p class="sub">A ProvaR Carbono é um conceito em validação. Veja qual é o seu papel e escreva para a gente.</p>
+  <div class="grid3">
+    <div class="card"><span class="tag">Empresa âncora</span><h3>Quer o escopo 3 com prova</h3><p>Convida os fornecedores e acompanha cobertura, pendências e a parcela atribuída à sua empresa. É quem contrata, por fornecedor ativo.</p></div>
+    <div class="card"><span class="tag">Fornecedor (MPE)</span><h3>Foi cobrado por um cliente</h3><p>Envia até 4 documentos por mês pelo app e fica com o dossiê, que também serve para outros clientes. Grátis.</p></div>
+    <div class="card"><span class="tag">Verificador</span><h3>Confere a trilha</h3><p>Acessa por tempo limitado o caminho documento → fator → resultado. O parecer é sempre dele, não da plataforma.</p></div>
   </div>
-  <div class="grid3" style="margin-top:14px">
-    <div class="card"><span class="tag">Métrica 1</span><h3>Tempo até o 1º envio</h3><p>Do clique no convite ao primeiro documento confirmado. Meta do piloto: mediana abaixo de 48h com envio assistido disponível.</p></div>
-    <div class="card"><span class="tag">Métrica 2</span><h3>Tempo de apoio por fornecedor</h3><p>Por fornecedor/mês, conferindo leitura e exceções. Mede se a rotina é leve o bastante para a MPE e para quem apoia a operação.</p></div>
-    <div class="card"><span class="tag">Métrica 3</span><h3>% de meses com CDF</h3><p>Resíduos com destinação comprovada vs. só MTR. Mede se a “prova de destinação” é diferencial real ou promessa vazia.</p></div>
+  <div class="contact">
+    <div><h3>Fale com a gente</h3><p>Conte o nome da empresa, o seu papel e, se for âncora, quantos fornecedores tem.</p></div>
+    <a class="btn primary" id="btn-contato" hidden>Escrever por e-mail</a>
+    <p class="contact-missing" id="contato-falta"><strong>Rascunho:</strong> falta definir o e-mail de contato antes de publicar.</p>
   </div>
 </section>
 
-<section id="validar" data-cat="validacao" aria-labelledby="validar-t">
-  <h2 id="validar-t">O que este fluxo ainda precisa provar</h2>
-  <p class="sub">O desenho está fechado; estas são as hipóteses que só a validação com empresas reais responde:</p>
-  <div class="grid2">
-    <div class="card"><h3>Adesão ao app</h3><p>A MPE abre o convite e envia o primeiro documento sem WhatsApp? Mitigações já no fluxo: link mágico sem senha, dados pré-preenchidos pela âncora, primeiro envio assistido e checklist de no máximo 4 itens.</p></div>
-    <div class="card"><h3>Regra de alocação aceita</h3><p>Âncora e verificador aceitam a parcela “atribuída por regra declarada e auditável”? A regra precisa ser simples de explicar e igual para toda a cadeia.</p></div>
-    <div class="card"><h3>CDF existe na prática</h3><p>Os destinadores das MPEs emitem CDF em prazo útil, ou o dossiê vive de “MTR sem CDF”? Isso muda o valor da prova de destinação.</p></div>
-    <div class="card"><h3>Valor percebido pela âncora</h3><p>Empresas âncora reconhecem valor na parcela com prova e no acompanhamento da cadeia a ponto de contratar e renovar? A validação comercial é feita em conversa direta com as empresas.</p></div>
+<section id="acompanha" data-cat="piloto" aria-labelledby="acompanha-t">
+  <h2 id="acompanha-t">O que o piloto acompanha</h2>
+  <p class="sub">Três medidas simples para saber se a rotina funciona para o fornecedor e se a prova chega até a âncora.</p>
+  <div class="grid3">
+    <div class="card"><h3>Tempo até o 1º envio</h3><p>Do clique no convite ao primeiro documento confirmado.</p></div>
+    <div class="card"><h3>Tempo de apoio por fornecedor</h3><p>Quanto de ajuda cada fornecedor precisa por mês.</p></div>
+    <div class="card"><h3>Meses com CDF</h3><p>Quantos meses têm a destinação do resíduo comprovada, e não só o transporte (MTR).</p></div>
   </div>
 </section>
 
-<footer data-cat="validacao">
+<footer data-cat="piloto">
   <div class="footer-brand"><span class="brand brand--sm"><svg class="brand-mark" viewBox="2 4 60 56" role="img" aria-label="Logo ProvaR Carbono: círculo aberto grafite, check laranja queimado e trilha de pontos de evidência"><path class="bm-circle" d="M45 17 A21 21 0 1 0 45 47"/><path class="bm-check" d="M20 33 L28.5 41.5 L45 21"/><circle class="bm-dot bm-dot--o" cx="52.5" cy="25" r="2.5"/><circle class="bm-dot" cx="53.5" cy="33" r="2.1"/><circle class="bm-dot bm-dot--o" cx="51.5" cy="41" r="1.7"/></svg><span class="brand-text"><span class="brand-word">Prova<span class="brand-r">R</span> <span class="brand-carbono">Carbono</span></span><span class="brand-tag">o carbono da tua cadeia, com prova</span></span></span></div>
   <p><strong>Limites do conceito, por desenho:</strong> na ProvaR Carbono, o dossiê — o documento do período — é “pronto para verificação” — não é certificado, selo, garantia de neutralidade nem cumprimento do SBCE (a MPE típica está abaixo do limiar da lei; a pressão vem da homologação do cliente). Cálculo pelos fatores do GHG Protocol Brasil, versionados; escopo 1 (combustível), escopo 2 (energia), escopo 3 categoria 5 (resíduos) e categoria 1 (material comprado e parcela atribuída à âncora). Todas as telas, empresas e números desta página são fictícios.</p>
 </footer>
@@ -976,9 +952,9 @@ h1:focus,h2:focus{outline:none}
 <nav class="bottom-nav" aria-label="Categorias da página">
 <button type="button" data-go="inicio" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg><span>Início</span></button>
 <button type="button" data-go="calculadora"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8.5 6.5h7"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h.01M15.5 18h.01"/></svg><span>Calculadora</span></button>
-<button type="button" data-go="fluxo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="6" r="2.4"/><circle cx="19" cy="6" r="2.4"/><circle cx="12" cy="18.5" r="2.4"/><path d="M7.4 6h9.2M6.2 8.2l4 8M17.8 8.2l-4 8"/></svg><span>Fluxo</span></button>
-<button type="button" data-go="excecoes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 2.6v5.2c0 4.6-3 8.4-7 10.2-4-1.8-7-5.6-7-10.2V5.6z"/><path d="m9 11.8 2.2 2.2 3.8-4.2"/></svg><span>Exceções</span></button>
-<button type="button" data-go="validacao"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M21 20H3"/></svg><span>Validação</span></button>
+<button type="button" data-go="como-funciona"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="6" r="2.4"/><circle cx="19" cy="6" r="2.4"/><circle cx="12" cy="18.5" r="2.4"/><path d="M7.4 6h9.2M6.2 8.2l4 8M17.8 8.2l-4 8"/></svg><span>Como funciona</span></button>
+<button type="button" data-go="seguranca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 2.6v5.2c0 4.6-3 8.4-7 10.2-4-1.8-7-5.6-7-10.2V5.6z"/><path d="m9 11.8 2.2 2.2 3.8-4.2"/></svg><span>Segurança</span></button>
+<button type="button" data-go="piloto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7.5 8 6 8-6"/></svg><span>Piloto</span></button>
 </nav>
 
 <script>
@@ -1071,8 +1047,8 @@ mpe:{device:"phone",cap:"App da MPE (PWA instalável) — tela fictícia.",steps
   risk:"Número sem contexto não significa nada para ela — e ela não volta no mês seguinte.",
   fix:"Resultado em linguagem de operação (energia, combustível, material, resíduo), com o documento de cada lançamento a um toque.",
   mock:{k:"Mês fechado · fictício",h:"Seu mês em carbono",s:"Todos os itens aplicáveis confirmados",
-   big:["Emissões do mês","6,4 tCO₂e","Escopo 1 combustível · Escopo 2 energia · Escopo 3 material e resíduos"],
-   rows:[["Energia","1,9 tCO₂e",["Fatura","p-ok"]],["Combustível","2,6 tCO₂e",["Nota","p-ok"]],["Material + resíduos","1,9 tCO₂e",["Nota + CDF","p-ok"]]],
+   big:["Emissões do mês","19,4 tCO₂e","Escopo 1 combustível · Escopo 2 energia · Escopo 3 material e resíduos"],
+   rows:[["Energia","0,2 tCO₂e",["Fatura","p-ok"]],["Combustível","1,5 tCO₂e",["Nota","p-ok"]],["Material + resíduos","17,7 tCO₂e",["Nota + CDF","p-ok"]]],
    cta:"Ver o dossiê do período",note:"Cada número abre o documento e o fator que o geraram."}},
  {t:"Baixa e compartilha o dossiê",time:"~1 min",
   user:"Baixa o dossiê do período (PDF) ou gera link de verificação para cliente, banco ou edital — e pode revogar o acesso.",
@@ -1081,7 +1057,7 @@ mpe:{device:"phone",cap:"App da MPE (PWA instalável) — tela fictícia.",steps
   risk:"Ela perceber a plataforma como “só mais uma exigência do cliente” e não ver valor próprio.",
   fix:"O dossiê é dela: serve para outros clientes, crédito e editais. Esse é o motivo para voltar no 2º mês.",
   mock:{k:"Dossiê do período",h:"Pronto para verificação",s:"12 meses · 11 fechados · 1 com ressalva declarada",
-   rows:[["Emissões do período","78,2 tCO₂e (fictício)",["Consolidado","p-ok"]],["Lacunas","1 CDF pendente, declarado",["Ressalva","p-wait"]],["Método","GHG Protocol Brasil · fatores versionados",["Auditável","p-info"]]],
+   rows:[["Emissões do período","232,9 tCO₂e (fictício)",["Consolidado","p-ok"]],["Lacunas","1 CDF pendente, declarado",["Ressalva","p-wait"]],["Método","GHG Protocol Brasil · fatores versionados",["Auditável","p-info"]]],
    cta:"Compartilhar com verificador",note:"Não é certificado nem selo — é evidência organizada para quem verifica."}}
 ]},
 ancora:{device:"web",cap:"Painel web da âncora — tela fictícia.",steps:[
@@ -1132,7 +1108,7 @@ ancora:{device:"web",cap:"Painel web da âncora — tela fictícia.",steps:[
   fix:"Os dois nunca se somam sem rótulo: o painel mostra as camadas separadas e a exportação carrega a qualidade de cada linha.",
   mock:{k:"Escopo 3 · categoria 1",h:"Parcela atribuída à sua empresa",s:"Regra v1.0 · participação no volume comprado (fictício)",
    kpis:[["Parcela do mês","182 tCO₂e"],["Dado primário","91%"],["Estimativa","9%"]],
-   rows:[["Metalúrgica Exemplo Ltda","3,1 tCO₂e atribuídas",["Primário","p-ok"]],["Plásticos Exemplo ME","5,8 tCO₂e atribuídas",["Primário","p-ok"]],["Transportes Exemplo EPP","1,2 tCO₂e atribuídas",["Estimativa","p-wait"]]],
+   rows:[["Metalúrgica Exemplo Ltda","6,8 tCO₂e atribuídas",["Primário","p-ok"]],["Plásticos Exemplo ME","5,8 tCO₂e atribuídas",["Primário","p-ok"]],["Transportes Exemplo EPP","1,2 tCO₂e atribuídas",["Estimativa","p-wait"]]],
    cta:"Exportar para o inventário",note:"Sem faturas, sem preços, sem o total do fornecedor e sem o percentual exato de alocação — só a parcela e o método em termos gerais."}},
  {t:"Usa na homologação e no relato",time:"sob demanda",
   user:"Consulta status do dossiê de cada fornecedor (pronto, em verificação, com ressalvas, validade) para homologação, cliente e relato.",
@@ -1181,7 +1157,7 @@ verificador:{device:"web",cap:"Painel do verificador — acesso temporário, tel
   risk:"Número bonito sem fonte — o problema que a plataforma existe para resolver.",
   fix:"Nenhum lançamento existe sem documento vinculado ou rótulo explícito de estimativa.",
   mock:{k:"Amostragem",h:"Trilha de um lançamento",s:"Energia · mês de referência (fictício)",
-   rows:[["Documento","fatura da concessionária · hash e data registrados",["Fonte","p-ok"]],["Campos confirmados","4.820 kWh · confirmado pela MPE em um toque",["Trilha","p-ok"]],["Fator aplicado","GHG Protocol Brasil · versão do período",["Versionado","p-info"]],["Resultado","1,9 tCO₂e no escopo 2",["Calculado","p-ok"]]],
+   rows:[["Documento","fatura da concessionária · hash e data registrados",["Fonte","p-ok"]],["Campos confirmados","4.820 kWh · confirmado pela MPE em um toque",["Trilha","p-ok"]],["Fator aplicado","0,0461 tCO₂/MWh · SIN 2025, MCTI",["Versionado","p-info"]],["Resultado","0,22 tCO₂e no escopo 2",["Calculado","p-ok"]]],
    cta:"Amostrar próximo lançamento",note:"Correções da MPE ficam no histórico — nada é sobrescrito."}},
  {t:"Testa exceções e lacunas",time:"30–60 min",
   user:"Examina meses faltando, MTR sem CDF, estimativas rotuladas e itens marcados “não se aplica”.",
@@ -1281,31 +1257,16 @@ document.querySelectorAll(".tab").forEach(function(t){
 });
 render();
 
-/* ================= simulador de adesão ================= */
-function fmt(n){return Math.round(n).toLocaleString("pt-BR");}
-function sim(){
-  var conv=+document.getElementById("s-convites").value,
-      abriu=+document.getElementById("s-abriu").value,
-      envio=+document.getElementById("s-envio").value,
-      mes2=+document.getElementById("s-mes2").value;
-  document.getElementById("o-convites").textContent=conv;
-  document.getElementById("o-abriu").textContent=abriu+"%";
-  document.getElementById("o-envio").textContent=envio+"%";
-  document.getElementById("o-mes2").textContent=mes2+"%";
-  var nAbriu=conv*abriu/100, nEnvio=nAbriu*envio/100, nMes2=nEnvio*mes2/100;
-  var rowsF=[["Convidados",conv],["Abriram o convite",nAbriu],["1º envio feito",nEnvio],["Ativos no 2º mês",nMes2]];
-  document.getElementById("funnel").innerHTML=rowsF.map(function(r){
-    var pct=conv?Math.max(2,r[1]/conv*100):0;
-    return '<div class="f-row"><span class="f-l">'+r[0]+'</span><span class="f-bar"><i style="width:'+pct+'%"></i></span><span class="f-v">'+fmt(r[1])+'</span></div>';
-  }).join("");
-  document.getElementById("out-ativos").textContent=fmt(nMes2);
-  document.getElementById("out-conv").textContent=conv?("conversão total de "+Math.round(nMes2/conv*100)+"% dos convidados"):"";
-  document.getElementById("out-receita").textContent=nMes2>0?fmt(Math.ceil(conv/nMes2*100)):"—";
+/* ================= contato do piloto ================= */
+/* Preencha o e-mail aqui para o botão aparecer na página "Piloto e contato". */
+var CONTATO_EMAIL="vambertoadm@gmail.com";
+if(CONTATO_EMAIL){
+  var bc=document.getElementById("btn-contato");
+  bc.href="mailto:"+CONTATO_EMAIL+"?subject="+encodeURIComponent("Piloto ProvaR Carbono")+
+    "&body="+encodeURIComponent("Empresa:\nMeu papel (âncora, fornecedor ou verificador):\nQuantidade de fornecedores (se âncora):\n");
+  bc.hidden=false;
+  document.getElementById("contato-falta").hidden=true;
 }
-["s-convites","s-abriu","s-envio","s-mes2"].forEach(function(id){
-  document.getElementById(id).addEventListener("input",sim);
-});
-sim();
 /* ================= calculadora GEE / crédito ================= */
 (function(){
   var METH={
@@ -1313,7 +1274,7 @@ sim();
       nome:"GHG Protocol Brasil",
       auto:[["Classificação automática","Escopo 1 combustíveis · Escopo 2 energia · Escopo 3 material, resíduo e frete"],
         ["GWP (potencial de aquecimento)","AR5 (IPCC), como no PBGHG"],
-        ["Ano-base dos fatores","SIN 2025 · aço worldsteel 2025 · demais: exemplo, conferir fonte oficial"],
+        ["Ano-base dos fatores","SIN e mistura dos combustíveis 2025 · aço worldsteel 2025 · alumínio IAI 2023 · resíduos DESNZ/DEFRA 2026"],
         ["Regra de alocação à âncora","Parcela = total × % declarado por você (regra declarada e auditável)"]],
       mudou:"a classificação passa a ser em <strong>escopos 1, 2 e 3</strong>, com GWP AR5 e a regra de alocação à âncora."},
     iso:{t:"📊 Resultado — ISO 14064-1",sub:"As mesmas emissões nas categorias 1–6 da norma. Categorias 5 e 6 não estão neste teste (uso do produto e outras).",
@@ -1321,7 +1282,7 @@ sim();
       auto:[["Classificação automática","Cat. 1 diretas · Cat. 2 energia · Cat. 3 transporte · Cat. 4 produtos/serviços usados"],
         ["Categorias 5 e 6","Uso do produto e outras — fora deste teste, declaradas como lacuna"],
         ["GWP (potencial de aquecimento)","AR5 (IPCC), mesmos fatores do GHG Protocol neste teste"],
-        ["Ano-base dos fatores","SIN 2025 · aço worldsteel 2025 · demais: exemplo, conferir fonte oficial"]],
+        ["Ano-base dos fatores","SIN e mistura dos combustíveis 2025 · aço worldsteel 2025 · alumínio IAI 2023 · resíduos DESNZ/DEFRA 2026"]],
       mudou:"só o <strong>agrupamento</strong> muda — escopos viram <strong>categorias 1 a 4</strong> da norma (5 e 6 fora do teste). O total e os fatores são os mesmos."},
     sbce:{t:"📊 Triagem regulatória — SBCE (Lei 15.042/2024, art. 30)",sub:"Separada do inventário corporativo: os limiares valem para as emissões das fontes e instalações reguladas (diretas). Energia comprada e material comprado não entram no enquadramento.",
       nome:"Triagem SBCE",
@@ -1341,10 +1302,10 @@ sim();
   };
   var curMeth="ghg", fatoresDestravados=false;
   var USER_IDS=["c-empresa","c-meses","c-energia","c-diesel","c-gasolina","c-etanol","c-glp","c-aco","c-aluminio","c-aterro","c-reciclado","c-frete","c-producao","c-receita","c-alocacao","c-preco"];
-  var FACTOR_IDS=["f-sin","f-diesel","f-gasolina","f-glp","f-aco","f-aluminio","f-aterro","f-reciclado","f-frete"];
-  var FACTOR_LABEL={"f-sin":"Fator SIN (energia)","f-diesel":"Fator diesel","f-gasolina":"Fator gasolina","f-glp":"Fator GLP","f-aco":"Fator aço","f-aluminio":"Fator alumínio","f-aterro":"Fator resíduo em aterro","f-reciclado":"Fator resíduo reciclado","f-frete":"Fator frete"};
-  var FACTOR_UNIT={"f-sin":"tCO2/MWh","f-diesel":"kgCO2/L","f-gasolina":"kgCO2/L","f-glp":"kgCO2/kg","f-aco":"tCO2e/t","f-aluminio":"tCO2e/t","f-aterro":"tCO2e/t","f-reciclado":"tCO2e/t","f-frete":"kgCO2e/km"};
-  var FACTOR_SOURCE={"f-sin":"SIN 2025 — conferir ano-base no PBGHG","f-diesel":"combustao — conferir PBGHG ano-base","f-gasolina":"exemplo — conferir fonte oficial","f-glp":"exemplo — conferir fonte oficial","f-aco":"worldsteel 2025 (media global)","f-aluminio":"exemplo — conferir fonte oficial","f-aterro":"exemplo — conferir fonte oficial","f-reciclado":"exemplo — conferir fonte oficial","f-frete":"exemplo — conferir fonte oficial"};
+  var FACTOR_IDS=["f-sin","f-diesel","f-mix-bio","f-gasolina","f-mix-etanol","f-glp","f-aco","f-aluminio","f-aterro","f-reciclado","f-frete"];
+  var FACTOR_LABEL={"f-sin":"Fator SIN (energia)","f-diesel":"Fator diesel, parte fóssil","f-mix-bio":"Biodiesel no diesel","f-gasolina":"Fator gasolina, parte fóssil","f-mix-etanol":"Etanol na gasolina","f-glp":"Fator GLP","f-aco":"Fator aço","f-aluminio":"Fator alumínio","f-aterro":"Fator resíduo em aterro","f-reciclado":"Fator resíduo reciclado","f-frete":"Fator frete"};
+  var FACTOR_UNIT={"f-sin":"tCO2/MWh","f-diesel":"kgCO2e/L","f-mix-bio":"%","f-gasolina":"kgCO2e/L","f-mix-etanol":"%","f-glp":"kgCO2/kg","f-aco":"tCO2e/t","f-aluminio":"tCO2e/t","f-aterro":"tCO2e/t","f-reciclado":"tCO2e/t","f-frete":"kgCO2e/km"};
+  var FACTOR_SOURCE={"f-sin":"MCTI — media anual SIN 2025","f-diesel":"GHG Protocol Brasil: 2,603 CO2 + CH4 e N2O (AR5)","f-mix-bio":"media 2025: 14% ate julho, 15% desde agosto","f-gasolina":"GHG Protocol Brasil: 2,212 CO2 + CH4 e N2O (AR5)","f-mix-etanol":"media 2025: 27% ate julho, 30% desde agosto","f-glp":"GHG Protocol Brasil, so CO2","f-aco":"worldsteel 2025 (media global)","f-aluminio":"International Aluminium Institute 2023 (media mundial, primario e reciclado)","f-aterro":"DESNZ/DEFRA 2026, Reino Unido: residuo comercial e industrial","f-reciclado":"DESNZ/DEFRA 2026, Reino Unido: so coleta e transporte","f-frete":"caminhao medio, 5,81 km/L — Inventario Nacional de Veiculos 2024"};
   /* limites de sanidade: acima disso, provavelmente erro de unidade */
   var HIGH={"c-energia":[200000,"kWh/mês — confira se não digitou o valor da conta em R$ ou o consumo do ano inteiro"],
     "c-diesel":[50000,"litros/mês — confira se não somou o ano inteiro ou digitou em R$"],
@@ -1360,14 +1321,14 @@ sim();
     "c-receita":[50000000,"R$/mês — confira se não digitou a receita do ano"],
     "c-preco":[1000,"R$/tCO₂e — preço bem acima do usual; confira se é por tonelada"],
     "f-sin":[1,"tCO₂/MWh — bem acima do fator SIN usual (0,0461)"],
-    "f-diesel":[10,"kgCO₂/L — bem acima do usual (≈2,68)"],
-    "f-gasolina":[10,"kgCO₂/L — bem acima do usual (≈2,31)"],
-    "f-glp":[10,"kgCO₂/kg — bem acima do usual (≈2,98)"],
+    "f-diesel":[10,"kgCO₂e/L — bem acima do usual (≈2,64)"],
+    "f-gasolina":[10,"kgCO₂e/L — bem acima do usual (≈2,30)"],
+    "f-glp":[10,"kgCO₂/kg — bem acima do usual (≈2,93)"],
     "f-aco":[10,"tCO₂e/t — bem acima do usual (≈2,17)"],
-    "f-aluminio":[30,"tCO₂e/t — bem acima do exemplo (6,5)"],
-    "f-aterro":[5,"tCO₂e/t — bem acima do exemplo (0,45)"],
-    "f-reciclado":[5,"tCO₂e/t — bem acima do exemplo (0,05)"],
-    "f-frete":[2,"kgCO₂e/km — bem acima do exemplo (0,09)"]};
+    "f-aluminio":[30,"tCO₂e/t — bem acima do primário mundial (14,8)"],
+    "f-aterro":[5,"tCO₂e/t — bem acima do usual (≈0,52)"],
+    "f-reciclado":[5,"tCO₂e/t — bem acima do usual (≈0,005)"],
+    "f-frete":[2,"kgCO₂e/km — bem acima de um caminhão pesado (≈0,63)"]};
   function el(id){return document.getElementById(id);}
   /* Número pt-BR: vírgula é decimal (0,4 = 0,4) e ponto é milhar (1.500 = 1500)
      nos campos de magnitude inteira (kWh, km, litros, kg, R$, meses): aí o ponto
@@ -1383,7 +1344,7 @@ sim();
     var sinal=1;
     if(t[0]==="-"||t[0]==="+"){if(t[0]==="-")sinal=-1;t=t.slice(1);}
     if(!/^[0-9.,]+$/.test(t))return {v:NaN,erro:"formato"};
-    var aviso="",norm=null;
+    var aviso="",ambiguo=false,norm=null;
     var temPonto=t.indexOf(".")>=0,temVirgula=t.indexOf(",")>=0;
     if(temPonto&&temVirgula){
       var dec=t.lastIndexOf(",")>t.lastIndexOf(".")?",":".";
@@ -1403,8 +1364,8 @@ sim();
         aviso="⚠ Valor incompleto: entendemos como "+fmtVal(sinal*parseFloat(norm))+". Complete os decimais depois da vírgula se houver.";
       }else{
         norm=(pv[0]===""?"0":pv[0])+"."+pv[1];
-        if(MILHAR_PONTO[id]&&pv[1].length===3&&pv[0]!==""&&pv[0]!=="0")
-          aviso="⚠ Entendemos "+String(raw).trim()+" como "+fmtVal(sinal*parseFloat(norm))+" (vírgula decimal). Se quis dizer "+fmtVal(sinal*parseFloat(pv.join(""))).replace(/\./g,"")+", digite sem vírgula ou com ponto de milhar ("+pv[0]+"."+pv[1]+").";
+        if(MILHAR_PONTO[id]&&pv[1].length===3&&pv[0]!==""&&pv[0]!=="0"){ambiguo=true;
+          aviso="⚠ Entendemos "+String(raw).trim()+" como "+fmtVal(sinal*parseFloat(norm))+" (vírgula decimal). Se quis dizer "+fmtVal(sinal*parseFloat(pv.join(""))).replace(/\./g,"")+", digite sem vírgula ou com ponto de milhar ("+pv[0]+"."+pv[1]+").";}
       }
     }else if(temPonto){
       var pp=t.split(".");
@@ -1418,23 +1379,26 @@ sim();
         norm=pp.join("");
         /* milhar natural da unidade: sem aviso. Só o zero à esquerda (0.500)
            continua ambíguo — pode ser 0,5 digitado com ponto decimal. */
-        if(/^0/.test(pp[0]))
-          aviso="⚠ Entendemos "+String(raw).trim()+" como "+fmtVal(sinal*parseFloat(norm)).replace(/\./g,"")+" (ponto de milhar). Se quis dizer "+fmtVal(sinal*parseFloat(pp[0]+"."+pp[1]))+", digite com vírgula: "+fmtVal(sinal*parseFloat(pp[0]+"."+pp[1]))+".";
+        if(/^0/.test(pp[0])){ambiguo=true;
+          aviso="⚠ Entendemos "+String(raw).trim()+" como "+fmtVal(sinal*parseFloat(norm)).replace(/\./g,"")+" (ponto de milhar). Se quis dizer "+fmtVal(sinal*parseFloat(pp[0]+"."+pp[1]))+", digite com vírgula: "+fmtVal(sinal*parseFloat(pp[0]+"."+pp[1]))+".";}
       }else{
         norm=(pp[0]===""?"0":pp[0])+"."+pp[1];
-        if(pp[1].length===3&&pp[0]!==""&&pp[0]!=="0")
-          aviso="⚠ Entendemos "+String(raw).trim()+" como "+fmtVal(sinal*parseFloat(norm))+" (ponto decimal). Se quis dizer "+fmtVal(sinal*parseFloat(pp.join(""))).replace(/\./g,"")+", digite sem ponto.";
+        if(pp[1].length===3&&pp[0]!==""&&pp[0]!=="0"){ambiguo=true;
+          aviso="⚠ Entendemos "+String(raw).trim()+" como "+fmtVal(sinal*parseFloat(norm))+" (ponto decimal). Se quis dizer "+fmtVal(sinal*parseFloat(pp.join(""))).replace(/\./g,"")+", digite sem ponto.";}
       }
     }else norm=t;
     var v=sinal*parseFloat(norm);
     if(isNaN(v))return {v:NaN,erro:"formato"};
-    return {v:v,aviso:aviso};
+    return {v:v,aviso:aviso,ambiguo:ambiguo};
   }
   function num(id){var r=parseBR(id,el(id).value);return isNaN(r.v)||r.v<0?0:r.v;}
   function f2(n){return n.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});}
   function f0(n){return Math.round(n).toLocaleString("pt-BR");}
   function money(n){return "R$ "+n.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});}
   var defaults={};
+  /* leitura ambígua (ex.: 1.500 t lido como 1,5): ao sair do campo o valor é
+     reescrito, então o aviso fica guardado aqui até a pessoa editar de novo */
+  var leituraAmbigua={};
   USER_IDS.concat(FACTOR_IDS).forEach(function(id){defaults[id]=el(id).value;});
   function fatorAlterado(id){return parseBR(id,el(id).value).v!==parseBR(id,defaults[id]).v;}
   function algumFatorAlterado(){return FACTOR_IDS.some(fatorAlterado);}
@@ -1461,9 +1425,11 @@ sim();
       if(parsed.erro){setMsg(id,"✕ Não entendi esse número: use vírgula para decimal (ex.: 0,4) e ponto para milhar (ex.: 1.500), só com dígitos. Enquanto houver erro, emitir/baixar/copiar/imprimir o relatório fica bloqueado — nenhum valor é presumido por você.","err");erros++;return;}
       if(v<0){setMsg(id,"✕ Valor negativo não existe aqui: corrija o número. Enquanto houver erro, emitir/baixar/copiar/imprimir o relatório fica bloqueado — o valor digitado nunca é trocado por 0 no relatório.","err");erros++;return;}
       if(id==="c-meses"&&(!Number.isInteger(v)||v<1||v>12)){setMsg(id,"✕ Período deve ser um número inteiro de 1 a 12 meses. Corrija para liberar o relatório.","err");erros++;return;}
+      if((id==="f-mix-bio"||id==="f-mix-etanol")&&v>100){setMsg(id,"✕ Percentual não pode passar de 100%. Corrija para liberar o relatório.","err");erros++;return;}
       if(id==="c-alocacao"&&v>100){setMsg(id,"✕ Parcela não pode passar de 100%. Corrija para liberar o relatório — o valor digitado nunca é trocado por 100% no relatório.","err");erros++;return;}
       if(HIGH[id]&&v>HIGH[id][0]){setMsg(id,"⚠ Valor muito alto para "+HIGH[id][1]+". Se estiver certo, pode manter — o cálculo usa o valor digitado.","warn");avisos++;return;}
-      if(parsed.aviso){setMsg(id,parsed.aviso+" O cálculo usa o valor entendido acima; se não era isso, corrija a digitação.","warn");avisos++;return;}
+      var aviso=parsed.aviso||(leituraAmbigua[id]&&leituraAmbigua[id].valor===raw?leituraAmbigua[id].aviso:"");
+      if(aviso){setMsg(id,aviso+" O cálculo usa o valor entendido acima; se não era isso, corrija a digitação.","warn");avisos++;return;}
       setMsg(id,"");
     });
     var box=el("valid-summary");
@@ -1491,26 +1457,33 @@ sim();
       return '<div class="kv"><span>'+r[0]+'</span><b style="white-space:normal;text-align:right;max-width:55%">'+r[1]+'</b></div>';
     }).join("");
   }
+  /* Combustível vendido no Brasil é mistura: só a parte fóssil gera CO2 no escopo 1.
+     A parte renovável entra com CH4 e N2O (naoCO2, GWP AR5) e o CO2 dela é biogênico,
+     relatado à parte. Valores por litro puro, GHG Protocol Brasil. */
+  var BIO={etanolHidratado:{co2:1.457,naoCO2:0.01329},etanolAnidro:{co2:1.526,naoCO2:0.00881},biodiesel:{co2:2.431,naoCO2:0.01454}};
   function calc(){
     var meses=Math.min(12,Math.max(1,num("c-meses")||1));
     var energia=num("c-energia")/1000*num("f-sin")*meses;
-    var diesel=num("c-diesel")*num("f-diesel")/1000*meses;
-    var gasolina=num("c-gasolina")*num("f-gasolina")/1000*meses;
-    var etanolBio=num("c-etanol")*1.51/1000*meses;
+    var pBio=Math.min(100,num("f-mix-bio"))/100,pEta=Math.min(100,num("f-mix-etanol"))/100;
+    var lDiesel=num("c-diesel")*meses,lGasolina=num("c-gasolina")*meses,lEtanol=num("c-etanol")*meses;
+    var diesel=lDiesel*((1-pBio)*num("f-diesel")+pBio*BIO.biodiesel.naoCO2)/1000;
+    var gasolina=lGasolina*((1-pEta)*num("f-gasolina")+pEta*BIO.etanolAnidro.naoCO2)/1000;
+    var etanol=lEtanol*BIO.etanolHidratado.naoCO2/1000;
+    var biogenico=(lDiesel*pBio*BIO.biodiesel.co2+lGasolina*pEta*BIO.etanolAnidro.co2+lEtanol*BIO.etanolHidratado.co2)/1000;
     var glp=num("c-glp")*num("f-glp")/1000*meses;
     var aco=num("c-aco")*num("f-aco")*meses;
     var aluminio=num("c-aluminio")*num("f-aluminio")*meses;
     var aterro=num("c-aterro")*num("f-aterro")*meses;
     var reciclado=num("c-reciclado")*num("f-reciclado")*meses;
     var frete=num("c-frete")*num("f-frete")/1000*meses;
-    var e1=diesel+gasolina+glp,e2=energia,e3=aco+aluminio+aterro+reciclado+frete;
+    var e1=diesel+gasolina+etanol+glp,e2=energia,e3=aco+aluminio+aterro+reciclado+frete;
     var total=e1+e2+e3,anual=meses?total/meses*12:0;
     var sbceBase=meses?e1/meses*12:0; /* triagem art.30: só diretas (escopo 1) */
     var foraSbce=meses?(e2+e3)/meses*12:0;
     var prod=num("c-producao")*meses,receita=num("c-receita")*meses;
     var aloc=Math.min(100,num("c-alocacao")),parcela=total*aloc/100;
     var preco=num("c-preco"),custo=total*preco;
-    return {meses:meses,energia:energia,diesel:diesel,gasolina:gasolina,etanolBio:etanolBio,glp:glp,
+    return {meses:meses,energia:energia,diesel:diesel,gasolina:gasolina,etanol:etanol,biogenico:biogenico,glp:glp,
       aco:aco,aluminio:aluminio,aterro:aterro,reciclado:reciclado,frete:frete,
       e1:e1,e2:e2,e3:e3,total:total,anual:anual,sbceBase:sbceBase,foraSbce:foraSbce,prod:prod,receita:receita,aloc:aloc,parcela:parcela,preco:preco,custo:custo};
   }
@@ -1542,11 +1515,11 @@ sim();
       ["Intensidade por receita",r.receita?f2(r.total/(r.receita/1000000))+" tCO₂e / R$ 1 mi":"— informe a receita"],
       ["Parcela atribuída à âncora ("+fmtVal(r.aloc)+"% declarado)",f2(r.parcela)+" tCO₂e"]
     ];
-    if(r.etanolBio>0)baseKv.push(["CO₂ biogênico do etanol (fora do total)",f2(r.etanolBio)+" tCO₂"]);
+    if(r.biogenico>0)baseKv.push(["CO₂ biogênico de etanol e biodiesel (fora do total)",f2(r.biogenico)+" tCO₂"]);
     if(algumFatorAlterado())baseKv.push(["⚠ Fator alterado pelo usuário","ver bloco 🔒 e relatório"]);
     if(curMeth==="ghg"){
       barRows=[["Escopo 1 · combustíveis",r.e1],["Escopo 2 · energia",r.e2],["Escopo 3 · material, resíduo, frete",r.e3]];
-      kvRows=[["Escopo 1 (diesel, gasolina, GLP)",f2(r.e1)+" tCO₂e"],["Escopo 2 (energia · SIN)",f2(r.e2)+" tCO₂e"],
+      kvRows=[["Escopo 1 (combustíveis)",f2(r.e1)+" tCO₂e"],["Escopo 2 (energia · SIN)",f2(r.e2)+" tCO₂e"],
         ["Escopo 3 cat. 1 (aço + alumínio)",f2(r.aco+r.aluminio)+" tCO₂e"],["Escopo 3 cat. 5 (resíduos)",f2(r.aterro+r.reciclado)+" tCO₂e"],
         ["Escopo 3 transporte (frete)",f2(r.frete)+" tCO₂e"]].concat(baseKv);
       alert='<div class="alert info"><strong>Leitura:</strong> o maior bloco costuma ser o material comprado (escopo 3). É ele que vira a parcela da âncora — e é onde documento e fator mais importam.</div>';
@@ -1602,13 +1575,16 @@ sim();
       refresh();
     });
   });
-  USER_IDS.concat(FACTOR_IDS).forEach(function(id){el(id).addEventListener("input",refresh);});
+  USER_IDS.concat(FACTOR_IDS).forEach(function(id){el(id).addEventListener("input",function(){delete leituraAmbigua[id];refresh();});});
   /* ao sair do campo, a exibição vira pt-BR canônica (0.4 -> 0,4 · 1.500 -> 1500),
      confirmando visualmente como o valor foi entendido */
   USER_IDS.slice(1).concat(FACTOR_IDS).forEach(function(id){
     el(id).addEventListener("blur",function(){
       var r=parseBR(id,el(id).value);
-      if(!r.erro&&el(id).value.trim()!=="")el(id).value=fmtVal(r.v).replace(/\./g,"");
+      if(!r.erro&&el(id).value.trim()!==""){
+        el(id).value=fmtVal(r.v).replace(/\./g,"");
+        if(r.ambiguo)leituraAmbigua[id]={valor:el(id).value,aviso:r.aviso};
+      }
       refresh();
     });
   });
@@ -1665,7 +1641,7 @@ sim();
   }
   el("btn-ajustar-fator").addEventListener("click",function(){setLock(fatoresDestravados);refresh();});
   function restaurarExemplo(){
-    USER_IDS.concat(FACTOR_IDS).forEach(function(id){el(id).value=defaults[id];});
+    USER_IDS.concat(FACTOR_IDS).forEach(function(id){el(id).value=defaults[id];delete leituraAmbigua[id];});
     setLock(true);refresh();
   }
   el("btn-exemplo").addEventListener("click",restaurarExemplo);
@@ -1685,7 +1661,7 @@ sim();
     L.push("- GLP: "+fmtVal(num("c-glp"))+" kg/mês (nota do fornecedor de gás)");
     L.push("- Aço comprado: "+fmtVal(num("c-aco"))+" t/mês · Alumínio comprado: "+fmtVal(num("c-aluminio"))+" t/mês (NF-e de compra)");
     L.push("- Resíduo para aterro: "+fmtVal(num("c-aterro"))+" t/mês · Resíduo reciclado: "+fmtVal(num("c-reciclado"))+" t/mês (MTR/CDF/balança)");
-    L.push("- Frete/viagens: "+fmtVal(num("c-frete"))+" km/mês (CT-e/romaneio)");
+    L.push("- Frete contratado: "+fmtVal(num("c-frete"))+" km/mês (CT-e/romaneio)");
     L.push("- Produção: "+fmtVal(num("c-producao"))+" t/mês · Receita: "+money(num("c-receita"))+"/mês");
     L.push("- Parcela da âncora declarada: "+fmtVal(r.aloc)+"% · Preço do crédito informado: "+money(r.preco)+"/tCO2e");
     L.push("");
@@ -1695,11 +1671,12 @@ sim();
       L.push("- "+FACTOR_LABEL[id]+": "+fmtVal(num(id))+" "+FACTOR_UNIT[id]+" ("+FACTOR_SOURCE[id]+")"+
         (fatorAlterado(id)?"  ⚠ FATOR ALTERADO PELO USUÁRIO (automático seria "+fmtVal(parseBR(id,defaults[id]).v)+" "+FACTOR_UNIT[id]+")":""));
     });
-    L.push("- Fator etanol biogênico: 1,51 kgCO2/L (fixo; CO2 biogênico à parte: "+f2(r.etanolBio)+" tCO2 no período)");
+    L.push("- Fator etanol biogênico: 1,457 kgCO2/L (fixo, etanol hidratado)");
     if(algumFatorAlterado())L.push("⚠ ATENÇÃO: há fator(es) alterado(s) pelo usuário no modo avançado — o resultado não usa só os valores automáticos da metodologia.");
     L.push("");
     L.push("3) 📊 RESULTADO CALCULADO NO PERÍODO");
     L.push("- Escopo 1 / Cat. 1 (combustíveis): "+f2(r.e1)+" tCO2e");
+    L.push("- CO2 biogênico de etanol e biodiesel (à parte, fora do total): "+f2(r.biogenico)+" tCO2");
     L.push("- Escopo 2 / Cat. 2 (energia): "+f2(r.e2)+" tCO2e");
     L.push("- Escopo 3 (material, resíduos, frete): "+f2(r.e3)+" tCO2e");
     L.push("- TOTAL: "+f2(r.total)+" tCO2e · projeção anualizada: "+f2(r.anual)+" tCO2e/ano");
@@ -1713,7 +1690,7 @@ sim();
     L.push("LIMITAÇÕES");
     L.push("- Estimativa para teste, a partir de dados informados sem documentos.");
     L.push("- Não é inventário verificado, selo, certificado nem garantia de neutralidade.");
-    L.push("- Fatores marcados como exemplo devem ser conferidos na fonte oficial do ano-base.");
+    L.push("- Fatores são médias publicadas, algumas de fora do Brasil (aço, alumínio e resíduos). Confira na fonte oficial do ano-base e use o fator do fornecedor quando houver.");
     L.push("- Triagem SBCE não é parecer jurídico; enquadramento é pelas fontes/instalações reguladas (art. 30) e pela regulamentação.");
     L.push("- Privacidade por inferência: este relatório é da própria empresa e traz o percentual exato. Para a âncora, compartilhe só a parcela atribuída e o método em termos gerais — parcela + percentual exato permitiriam reconstruir o total por divisão.");
     L.push("- Crédito de carbono fica fora do inventário e da meta; qualidade (CCP/VCMI) deve ser exigida.");
@@ -1764,16 +1741,19 @@ sim();
       rows.push(["automatico_metodologia",id,num(id),FACTOR_UNIT[id],
         fatorAlterado(id)?"FATOR ALTERADO PELO USUARIO (automatico seria "+fmtVal(parseBR(id,defaults[id]).v)+")":FACTOR_SOURCE[id]]);
     });
-    rows.push(["automatico_metodologia","f-etanol-biogenico",1.51,"kgCO2/L","fixo; fora do total fossil"]);
-    [["escopo1",r.e1,"tCO2e"],["escopo2",r.e2,"tCO2e"],["escopo3",r.e3,"tCO2e"],
+    rows.push(["automatico_metodologia","f-etanol-biogenico",1.457,"kgCO2/L","fixo; fora do total fossil"]);
+    [["escopo1",r.e1,"tCO2e"],["escopo2",r.e2,"tCO2e"],["escopo3",r.e3,"tCO2e"],["co2_biogenico_fora_do_total",r.biogenico,"tCO2"],
      ["total",r.total,"tCO2e"],["anualizado",r.anual,"tCO2e/ano"],
      ["parcela_ancora",r.parcela,"tCO2e"],["creditos_equivalentes",r.total,"creditos"],
      ["custo_estimado",r.custo,"BRL"]
-    ].forEach(function(x){rows.push(["resultado_calculado",x[0],x[1].toFixed(4),x[2],"calculado pela plataforma"]);});
+    ].forEach(function(x){rows.push(["resultado_calculado",x[0],Number(x[1].toFixed(4)),x[2],"calculado pela plataforma"]);});
     var csv=rows.map(function(row){
-      return row.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"';}).join(";");
-    }).join("\n")+"\n";
-    download("provar-carbono-relatorio-gee-dados.csv",csv,"text/csv;charset=utf-8");
+      return row.map(function(c){
+        if(typeof c==="number")c=String(c).replace(".",","); /* decimal pt-BR */
+        return '"'+String(c).replace(/"/g,'""')+'"';
+      }).join(";");
+    }).join("\r\n")+"\r\n";
+    download("provar-carbono-relatorio-gee-dados.csv","\ufeff"+csv,"text/csv;charset=utf-8");
   });
   el("btn-copiar").addEventListener("click",function(){
     if(bloqueado())return;
@@ -1842,9 +1822,11 @@ sim();
 <script>
 /* ===== navegação por categorias (uma seção por vez, estado preservado) ===== */
 (function(){
-  var CATS={inicio:"Início",calculadora:"Calculadora GEE",fluxo:"Fluxo e jornadas",
-            excecoes:"Exceções e privacidade",validacao:"Validação e adesão"};
-  var ORDER=["inicio","calculadora","fluxo","excecoes","validacao"];
+  var CATS={inicio:"Início",calculadora:"Calculadora","como-funciona":"Como funciona",
+            seguranca:"Segurança e privacidade",piloto:"Piloto e contato"};
+  var ORDER=["inicio","calculadora","como-funciona","seguranca","piloto"];
+  /* endereços antigos continuam funcionando */
+  var ANTIGOS={fluxo:"como-funciona",excecoes:"seguranca",validacao:"piloto",metricas:"piloto",validar:"piloto"};
   var panels=[].slice.call(document.querySelectorAll("[data-cat]"));
   var current="inicio";
   /* primeira seção de cada categoria sem margem grande */
@@ -1882,8 +1864,9 @@ sim();
     document.body.classList.toggle("calc-active",cat==="calculadora");
     var mt=document.getElementById("mobile-total");
     if(mt)mt.hidden=cat!=="calculadora";
-    if(opts.push!==false&&location.hash!=="#"+cat){
-      history.pushState(null,"","#"+cat);
+    var destino=opts.target||cat;
+    if(opts.push!==false&&location.hash!=="#"+destino){
+      history.pushState(null,"","#"+destino);
     }
     if(opts.target){
       var t=document.getElementById(opts.target);
@@ -1910,10 +1893,14 @@ sim();
     if(!b)return;
     show(b.getAttribute("data-go"),{target:b.getAttribute("data-target")||null,focus:true});
   });
+  /* aceita categoria (#piloto), seção (#jornadas) e vazio (Início) */
   function fromHash(){
     var h=(location.hash||"").replace("#","");
-    if(CATS[h])show(h,{push:false,scroll:false,noAnim:true});
-    else if(h==="relatorio")show("calculadora",{push:false,target:"relatorio",scroll:false});
+    h=ANTIGOS[h]||h;
+    var alvo=!CATS[h]&&h?document.getElementById(h):null;
+    var painel=alvo&&alvo.closest("[data-cat]");
+    if(painel)show(painel.getAttribute("data-cat"),{push:false,target:h,scroll:false,noAnim:true});
+    else show(CATS[h]?h:"inicio",{push:false,scroll:false,noAnim:true});
   }
   window.addEventListener("hashchange",fromHash);
   window.addEventListener("popstate",fromHash);
@@ -1921,16 +1908,16 @@ sim();
   var INDEX=[
     {t:"Calculadora de GEE e crédito de carbono",c:"calculadora",k:"ghg iso sbce credito relatorio fatores escopo"},
     {t:"Relatório simples para análise",c:"calculadora",target:"relatorio",k:"relatorio baixar txt csv imprimir pdf"},
-    {t:"Mapa geral: quem faz o quê",c:"fluxo",target:"mapa",k:"mapa etapas atores swimlane"},
-    {t:"Jornada da MPE fornecedora (app)",c:"fluxo",target:"jornadas",j:"mpe",k:"mpe app fornecedora convite envio"},
-    {t:"Jornada da empresa âncora (painel)",c:"fluxo",target:"jornadas",j:"ancora",k:"ancora painel homologacao escopo 3"},
-    {t:"Jornada do verificador",c:"fluxo",target:"jornadas",j:"verificador",k:"verificador parecer trilha auditoria"},
-    {t:"O mês típico da MPE",c:"fluxo",target:"mes",k:"mes rotina push pendencia ciclo"},
-    {t:"Estados e pendências",c:"fluxo",target:"estados",k:"estados pendencia dossie pronto verificacao"},
-    {t:"Exceções: ilegível, MTR sem CDF, mês faltando",c:"excecoes",target:"excecoes-sec",k:"excecao ilegivel mtr cdf alocacao estimativa"},
-    {t:"Privacidade: quem vê o quê",c:"excecoes",target:"privacidade",k:"privacidade fatura preco consentimento inferencia percentual alocacao reconstruir total"},
-    {t:"Funil de adesão e métricas do piloto",c:"validacao",target:"metricas",k:"adesao funil piloto metricas"},
-    {t:"O que o fluxo ainda precisa provar",c:"validacao",target:"validar",k:"hipoteses validar provar riscos"}
+    {t:"Mapa geral: quem faz o quê",c:"como-funciona",target:"mapa",k:"mapa etapas atores swimlane"},
+    {t:"Jornada da MPE fornecedora (app)",c:"como-funciona",target:"jornadas",j:"mpe",k:"mpe app fornecedora convite envio"},
+    {t:"Jornada da empresa âncora (painel)",c:"como-funciona",target:"jornadas",j:"ancora",k:"ancora painel homologacao escopo 3"},
+    {t:"Jornada do verificador",c:"como-funciona",target:"jornadas",j:"verificador",k:"verificador parecer trilha auditoria"},
+    {t:"O mês típico da MPE",c:"como-funciona",target:"mes",k:"mes rotina push pendencia ciclo"},
+    {t:"Estados e pendências",c:"como-funciona",target:"estados",k:"estados pendencia dossie pronto verificacao"},
+    {t:"Exceções: ilegível, MTR sem CDF, mês faltando",c:"seguranca",target:"excecoes-sec",k:"excecao ilegivel mtr cdf alocacao estimativa"},
+    {t:"Privacidade: quem vê o quê",c:"seguranca",target:"privacidade",k:"privacidade fatura preco consentimento inferencia percentual alocacao reconstruir total"},
+    {t:"Participar do piloto",c:"piloto",target:"participar",k:"piloto contato email participar ancora fornecedor verificador"},
+    {t:"O que o piloto acompanha",c:"piloto",target:"acompanha",k:"metricas adesao cdf primeiro envio"}
   ];
   var input=document.getElementById("nav-search"),box=document.getElementById("search-results");
   function norm(x){return x.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");}
@@ -1941,7 +1928,7 @@ sim();
     var hits=INDEX.filter(function(it){return norm(it.t+" "+it.k).indexOf(q)>-1;}).slice(0,6);
     box.innerHTML=hits.length?hits.map(function(it,i){
       return '<button type="button" role="option" data-hit="'+INDEX.indexOf(it)+'"><span class="sr-t">'+it.t+'</span><span class="sr-c">'+CATS[it.c]+'</span></button>';
-    }).join(""):'<div class="search-empty">Nada encontrado — tente “relatório”, “CDF” ou “funil”.</div>';
+    }).join(""):'<div class="search-empty">Nada encontrado — tente “relatório”, “CDF” ou “piloto”.</div>';
     box.classList.add("show");
   }
   if(input){
@@ -1967,7 +1954,6 @@ sim();
     });
   }
   fromHash();
-  if(!CATS[(location.hash||"").replace("#","")])show("inicio",{push:false,scroll:false,noAnim:true});
 })();
 </script>
 </body>
