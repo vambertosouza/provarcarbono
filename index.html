@@ -1039,11 +1039,13 @@ h1:focus,h2:focus{outline:none}
     <p style="color:var(--muted);margin:0 0 14px;font-size:.92rem">Os gráficos mudam junto com os dados da calculadora. Toque em uma fonte para destacá-la. Na impressão, os gráficos saem fixos, com a marca d'água da ProvaR Carbono.</p>
     <div class="alert" id="report-invalid" role="alert" hidden><strong>⛔ Relatório invalidado:</strong> os dados atuais têm valores inválidos (veja os campos marcados na calculadora). O relatório foi ocultado para não exibir valores antigos ou normalizados — corrija os campos para o relatório voltar a ser exibido e liberado para baixar, copiar ou imprimir.</div>
     <div class="btn-row" style="margin:0 0 16px">
-      <button class="btn primary" id="btn-imprimir" type="button">Imprimir ou salvar em PDF</button>
+      <button class="btn primary" id="btn-pdf" type="button">Baixar relatório (.pdf)</button>
+      <button class="btn" id="btn-imprimir" type="button">Imprimir ou salvar PDF visual</button>
       <button class="btn primary" id="btn-txt" type="button">Baixar resumo (.txt)</button>
       <button class="btn" id="btn-csv" type="button">Baixar dados (.csv)</button>
       <button class="btn" id="btn-copiar" type="button">Copiar resumo</button>
       <span class="copy-status" id="copy-status" role="status"></span>
+      <span class="copy-status" id="export-status" role="status" aria-live="polite"></span>
     </div>
     <article class="rv" id="rv" aria-label="Relatório visual"></article>
     <details class="rel-texto"><summary>Ver o resumo em texto</summary><pre id="report-text"></pre></details>
@@ -1776,7 +1778,7 @@ if(CONTATO_EMAIL){
       box.classList.add("show");
     }else{box.innerHTML="";box.classList.remove("show");}
     /* bloqueio efetivo da exportação */
-    ["btn-relatorio","btn-imprimir","btn-txt","btn-csv","btn-copiar"].forEach(function(bid){
+    ["btn-relatorio","btn-pdf","btn-imprimir","btn-txt","btn-csv","btn-copiar"].forEach(function(bid){
       var b=el(bid);if(!b)return;
       b.disabled=erros>0;
       b.title=erros>0?"Bloqueado: corrija os valores inválidos marcados para liberar o relatório":"";
@@ -2140,6 +2142,7 @@ if(CONTATO_EMAIL){
       /* relatório já aberto não pode continuar exibindo texto com valores normalizados/antigos */
       rt.textContent="";rt.hidden=true;ri.hidden=false;el("rv").hidden=true;
       var st=el("copy-status");if(st)st.textContent="";
+      var es=el("export-status");if(es)es.textContent="";
       return;
     }
     ri.hidden=true;rt.hidden=false;rt.textContent=reportText();el("rv").hidden=false;visual(animar===true);
@@ -2150,11 +2153,136 @@ if(CONTATO_EMAIL){
     buildReport(true);var r=el("relatorio");r.hidden=false;
     r.scrollIntoView({behavior:"smooth",block:"start"});
   });
-  function download(name,content,type){
-    var blob=new Blob([content],{type:type}),url=URL.createObjectURL(blob);
-    var a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();
-    document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(url);},500);
+  /* PDF baixável sem serviço externo. A impressão visual original continua disponível. */
+  function pdfReportBytes(data){
+    var W=595.28,H=841.89,M=42,B=54,MAX=W-2*M;
+    var widths=[[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584,761,556,761,222,556,333,1000,556,556,333,1000,667,333,1000,761,611,761,761,222,222,333,333,350,556,1000,333,1000,500,333,944,761,500,667,278,333,556,556,556,556,260,556,333,737,370,556,584,333,737,333,400,584,333,333,333,556,537,278,333,333,365,556,834,834,834,611,667,667,667,667,667,667,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,500,556,556,556,556,278,278,278,278,556,556,556,556,556,556,556,584,611,556,556,556,556,500,556,500],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584,761,556,761,278,556,500,1000,556,556,333,1000,667,333,1000,761,611,761,761,278,278,500,500,350,556,1000,333,1000,556,333,944,761,500,667,278,333,556,556,556,556,280,556,333,737,370,556,584,333,737,333,400,584,333,333,333,611,556,278,333,333,365,556,834,834,834,611,722,722,722,722,722,722,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,556,556,556,556,556,278,278,278,278,611,611,611,611,611,611,611,584,611,611,611,611,611,556,611,556]];
+    var cp=[8364,0,8218,402,8222,8230,8224,8225,710,8240,352,8249,338,0,381,0,0,8216,8217,8220,8221,8226,8211,8212,732,8482,353,8250,339,0,382,376];
+    function clean(value){
+      return String(value==null?"":value).normalize("NFKC").replace(/[✏️🔒📊⚠]/gu,"").replace(/→/g," > ").replace(/×/g," x ").replace(/[\u0000-\u001f\u007f]/g," ").replace(/\s+/g," ").trim();
+    }
+    function codes(value){return Array.from(clean(value)).map(function(c){var n=c.codePointAt(0),j=cp.indexOf(n);return n>=32&&n<=126||n>=160&&n<=255?n:j>=0&&n!==0?128+j:63;});}
+    function hex(value){return codes(value).map(function(n){return n.toString(16).padStart(2,"0");}).join("").toUpperCase();}
+    function measure(value,size,bold){return codes(value).reduce(function(a,n){return a+(widths[bold?1:0][n]||556);},0)*size/1000;}
+    function wrap(value,size,bold,max){
+      var words=clean(value).split(" "),out=[],line="";
+      words.forEach(function(word){
+        if(!word)return;
+        if(measure(word,size,bold)>max){
+          if(line){out.push(line);line="";}
+          var piece="";
+          Array.from(word).forEach(function(c){if(piece&&measure(piece+c,size,bold)>max){out.push(piece);piece="";}piece+=c;});
+          line=piece;return;
+        }
+        var next=line?line+" "+word:word;
+        if(line&&measure(next,size,bold)>max){out.push(line);line=word;}else line=next;
+      });
+      if(line)out.push(line);return out.length?out:[""];
+    }
+    var ink="0.137 0.153 0.176",muted="0.34 0.38 0.42",brand="0.651 0.243 0.055",paper="0.95 0.96 0.97",line="0.82 0.84 0.87",white="1 1 1";
+    var pages=[],page,y;
+    function n(v){return Number(v).toFixed(2);}
+    function txt(value,x,top,size,bold,color){
+      page.push("BT /"+(bold?"F2":"F1")+" "+n(size)+" Tf "+(color||ink)+" rg 1 0 0 1 "+n(x)+" "+n(H-top)+" Tm <"+hex(value)+"> Tj ET");
+    }
+    function rect(x,top,w,h,color){page.push("q "+color+" rg "+n(x)+" "+n(H-top-h)+" "+n(w)+" "+n(h)+" re f Q");}
+    function rule(x,top,w){rect(x,top,w,.65,line);}
+    function newPage(){
+      page=[];pages.push(page);rect(0,0,W,6,brand);
+      txt("ProvaR Carbono",M,33,15,true,ink);
+      txt("ESTIMATIVA - NÃO VERIFICADA",W-M-measure("ESTIMATIVA - NÃO VERIFICADA",8.5,true),31,8.5,true,brand);
+      rule(M,43,MAX);y=63;
+    }
+    function ensure(h){if(y+h>H-B)newPage();}
+    function paragraph(value,size,bold,color,x,max){
+      size=size||10.4;x=x==null?M:x;max=max||W-M-x;
+      var lines=wrap(value,size,!!bold,max),lh=size+4;
+      lines.forEach(function(t){ensure(lh);txt(t,x,y+size,size,!!bold,color);y+=lh;});
+      y+=3;
+    }
+    function heading(value){ensure(46);y+=9;rect(M,y,4,16,brand);txt(value,M+12,y+12,12,true,ink);y+=26;}
+    function bar(name,val,maximum,display,colour){
+      ensure(39);var lines=wrap(name,10.4,true,MAX-120);
+      lines.forEach(function(t){txt(t,M,y+10.4,10.4,true,ink);y+=13;});
+      txt(display,W-M-measure(display,10,true),y-2.6,10,true,ink);
+      rect(M,y+2,MAX,8,paper);if(maximum>0&&val>0)rect(M,y+2,Math.max(1,MAX*val/maximum),8,colour||brand);
+      y+=20;
+    }
+    newPage();
+    rect(M,y,MAX,6,brand);y+=19;
+    paragraph("Relatório de emissões de carbono",23,true,ink);
+    paragraph(data.company,12,true,ink);
+    paragraph(data.method+" · "+data.period+" · "+data.date,10.4,false,muted);
+    ensure(112);rect(M,y,MAX,86,paper);var top=y+15;
+    txt(data.resultLabel,M+15,top,10,true,brand);
+    var valSize=Math.min(33,(MAX-30)*33/Math.max(MAX-30,measure(data.result,33,true)));
+    txt(data.result,M+15,top+37,valSize,true,ink);
+    txt("Estimativa para análise, não constitui verificação.",M+15,top+58,9.5,false,muted);y+=100;
+    heading("De onde vem o carbono");
+    var largest=Math.max.apply(null,data.groups.map(function(g){return g.value;}).concat([0]));
+    var palette=["0.65 0.24 0.055","0.15 0.35 0.60","0.65 0.45 0.08","0.12 0.46 0.34","0.43 0.32 0.66","0.65 0.23 0.40"];
+    data.groups.forEach(function(g,i){bar(g.name,g.value,largest,g.display,palette[i%palette.length]);});
+    if(data.extra.length){heading("Indicadores da metodologia");data.extra.forEach(function(t){paragraph(t,10.4,false,ink);});}
+    heading("Detalhamento por item");
+    if(!data.items.length)paragraph("Nenhum consumo positivo informado.",10.4,false,muted);
+    data.items.forEach(function(item){
+      ensure(68);paragraph(item.name+"  |  "+item.emissions,11,true,ink);
+      paragraph("Consumo no período: "+item.quantity+" · Fator: "+item.factor,10.2,false,ink);
+      paragraph("Fonte: "+item.source+(item.changed?" · FATOR ALTERADO PELO USUÁRIO":""),9.7,false,muted);
+      rule(M,y,MAX);y+=8;
+    });
+    heading("Dados, metodologia e limitações");
+    var lines=data.fullText.split(/\r?\n/).slice(5);
+    lines.forEach(function(t){
+      var v=clean(t);
+      if(!v){y+=6;return;}
+      if(/^[123]\)\s|^LIMITAÇÕES$|^PRÓXIMOS PASSOS$/.test(v)){heading(v);return;}
+      paragraph(v,10.4,false,ink);
+    });
+    pages.forEach(function(p,i){page=p;rule(M,H-43,MAX);txt("ProvaR Carbono · provarcarbono.com.br",M,H-26,9,false,muted);var foot="Página "+(i+1)+" de "+pages.length;txt(foot,W-M-measure(foot,9,false),H-26,9,false,muted);});
+    /* Objetos e offsets são ASCII; strings de texto usam hexadecimal WinAnsi. */
+    var objects=[null,"<< /Type /Catalog /Pages 2 0 R >>",null,"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>","<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>"];
+    var kids=[];
+    pages.forEach(function(p){
+      var pid=objects.length,cid=pid+1,stream=p.join("\n")+"\n";
+      kids.push(pid+" 0 R");
+      objects.push("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 "+W+" "+H+"] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents "+cid+" 0 R >>");
+      objects.push("<< /Length "+stream.length+" >>\nstream\n"+stream+"endstream");
+    });
+    objects[2]="<< /Type /Pages /Kids ["+kids.join(" ")+"] /Count "+kids.length+" >>";
+    var infoId=objects.length;objects.push("<< /Title <"+hex("Relatório de emissões de carbono - "+data.company)+"> /Author <"+hex("ProvaR Carbono")+"> /Subject <"+hex(data.method)+"> >>");
+    var pdf="%PDF-1.4\n%ProvaR Carbono\n",offsets=[0];
+    for(var i=1;i<objects.length;i++){offsets[i]=pdf.length;pdf+=i+" 0 obj\n"+objects[i]+"\nendobj\n";}
+    var xref=pdf.length;pdf+="xref\n0 "+objects.length+"\n0000000000 65535 f \n";
+    offsets.slice(1).forEach(function(o){pdf+=String(o).padStart(10,"0")+" 00000 n \n";});
+    pdf+="trailer\n<< /Size "+objects.length+" /Root 1 0 R /Info "+infoId+" 0 R >>\nstartxref\n"+xref+"\n%%EOF\n";
+    return Uint8Array.from(pdf,function(c){return c.charCodeAt(0);});
   }
+  function pdfSnapshot(){
+    var r=calc(),per=r.meses+(r.meses===1?" mês":" meses"),extra=[];
+    var result=curMeth==="sbce"?f2(r.sbceBase)+" tCO2e/ano":curMeth==="credito"?f2(r.total)+" créditos":f2(r.total)+" tCO2e";
+    var label=curMeth==="sbce"?"Base direta anualizada da triagem SBCE":curMeth==="credito"?"Créditos equivalentes no período":"Total no período";
+    if(curMeth==="sbce")extra.push("Inventário total anualizado: "+f2(r.anual)+" tCO2e/ano. Base direta: "+f2(r.sbceBase)+" tCO2e/ano. Limiar de monitoramento: acima de 10.000 tCO2e/ano. Limiar de conciliação: acima de 25.000 tCO2e/ano. Triagem, não parecer jurídico.");
+    if(curMeth==="credito")extra.push("Custo estimado: "+money(r.custo)+". Metade do preço: "+money(r.custo/2)+". Dobro do preço: "+money(r.custo*2)+". Compensação fora do inventário.");
+    if(curMeth==="iso")extra.push("Categoria 1: "+f2(r.e1)+" tCO2e; categoria 2: "+f2(r.e2)+" tCO2e; categoria 3: "+f2(r.frete)+" tCO2e; categoria 4: "+f2(r.aco+r.aluminio+r.aterro+r.reciclado)+" tCO2e. Categorias 5 e 6 não incluídas neste teste.");
+    return {company:el("c-empresa").value.trim()||"Empresa não informada",method:METH[curMeth].nome,period:per,date:new Date().toLocaleDateString("pt-BR"),resultLabel:label,result:result,extra:extra,fullText:reportText(),
+      groups:gruposFonte(r).map(function(g){return {name:g.nome,value:g.v,display:f2(g.v)+" tCO2e"};}),
+      items:itensRelatorio(r).map(function(x){return {name:x.nome,quantity:fmtVal(x.q)+" "+x.u,factor:x.ft,source:x.fonte||FACTOR_SOURCE[x.f],emissions:f2(x.v)+" tCO2e",changed:!!x.alt};})};
+  }
+  function download(name,content,type){
+    var status=el("export-status"),url="",a;
+    try{
+      var blob=new Blob([content],{type:type});url=URL.createObjectURL(blob);
+      a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();
+      if(status)status.textContent="Solicitação de download iniciada: "+name+". Confira os downloads do navegador.";
+    }catch(error){if(status)status.textContent="Não foi possível iniciar o download. Tente novamente.";}
+    finally{if(a&&a.parentNode)a.parentNode.removeChild(a);if(url)setTimeout(function(){URL.revokeObjectURL(url);},30000);}
+  }
+  el("btn-pdf").addEventListener("click",function(){
+    if(bloqueado())return;
+    try{download("provar-carbono-relatorio-gee.pdf",pdfReportBytes(pdfSnapshot()),"application/pdf");}
+    catch(e){el("export-status").textContent="Não foi possível gerar o PDF direto. Use a opção de impressão visual ou tente novamente.";}
+  });
   var tituloPagina="";
   el("btn-imprimir").addEventListener("click",function(){if(!bloqueado())window.print();});
   /* vale também para Ctrl/Cmd+P: atualiza o relatório e dá nome ao PDF */
@@ -2164,11 +2292,13 @@ if(CONTATO_EMAIL){
     document.title="Relatorio de carbono - "+(el("c-empresa").value.trim()||"ProvaR Carbono");
   });
   window.addEventListener("afterprint",function(){if(tituloPagina){document.title=tituloPagina;tituloPagina="";}});
-  el("btn-txt").addEventListener("click",function(){if(bloqueado())return;buildReport();download("provar-carbono-relatorio-gee-simples.txt",reportText(),"text/plain;charset=utf-8");});
+  el("btn-txt").addEventListener("click",function(){if(bloqueado())return;buildReport();download("provar-carbono-relatorio-gee-simples.txt","\ufeff"+reportText().replace(/\n/g,"\r\n"),"text/plain;charset=utf-8");});
   el("btn-csv").addEventListener("click",function(){
     if(bloqueado())return;
     var r=calc(),rows=[["origem","item","valor","unidade","observacao"]];
     rows.push(["plataforma","nome","ProvaR Carbono","","o carbono da tua cadeia, com prova"]);
+    rows.push(["plataforma","natureza_relatorio","Estimativa para análise, não verificada","","Não é inventário verificado, selo, certificado nem garantia de neutralidade."]);
+    rows.push(["plataforma","data_emissao",new Date().toLocaleDateString("pt-BR"),"","Data local da emissão"]);
     rows.push(["usuario","empresa",el("c-empresa").value||"","","informado pelo usuario"]);
     rows.push(["usuario","metodologia_escolhida",curMeth,"","escolhida pelo usuario"]);
     rows.push(["usuario","periodo",r.meses,"meses","informado pelo usuario"]);
@@ -2186,12 +2316,16 @@ if(CONTATO_EMAIL){
     rows.push(["automatico_metodologia","f-etanol-biogenico",1.457,"kgCO2/L","fixo; fora do total fossil"]);
     [["escopo1",r.e1,"tCO2e"],["escopo2",r.e2,"tCO2e"],["escopo3",r.e3,"tCO2e"],["co2_biogenico_fora_do_total",r.biogenico,"tCO2"],
      ["total",r.total,"tCO2e"],["anualizado",r.anual,"tCO2e/ano"],
+     ["base_triagem_sbce_anual",r.sbceBase,"tCO2e/ano"],["fora_triagem_sbce_anual",r.foraSbce,"tCO2e/ano"],
      ["parcela_ancora",r.parcela,"tCO2e"],["creditos_equivalentes",r.total,"creditos"],
      ["custo_estimado",r.custo,"BRL"]
     ].forEach(function(x){rows.push(["resultado_calculado",x[0],Number(x[1].toFixed(4)),x[2],"calculado pela plataforma"]);});
+    if(r.prod)rows.push(["resultado_calculado","intensidade_producao",Number((r.total/r.prod).toFixed(4)),"tCO2e/t","calculado pela plataforma"]);
+    if(r.receita)rows.push(["resultado_calculado","intensidade_receita",Number((r.total/(r.receita/1000000)).toFixed(4)),"tCO2e/R$ mi","calculado pela plataforma"]);
     var csv=rows.map(function(row){
       return row.map(function(c){
         if(typeof c==="number")c=String(c).replace(".",","); /* decimal pt-BR */
+        else if(/^[\s\uFEFF]*[=+\-@]/.test(String(c))||/^[\t\r\n]/.test(String(c)))c="\'"+String(c); /* evita interpretação de texto como fórmula em planilhas */
         return '"'+String(c).replace(/"/g,'""')+'"';
       }).join(";");
     }).join("\r\n")+"\r\n";
