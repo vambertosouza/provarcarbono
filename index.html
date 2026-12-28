@@ -572,7 +572,8 @@ h1:focus,h2:focus{outline:none}
 .rv-heroi .u{font-size:1.15rem;font-weight:700;letter-spacing:0;margin-left:6px;white-space:nowrap}
 .rv-heroi .d{display:block;margin-top:8px;font-size:.9rem;color:#e6eaee}
 .rv-corpo{padding:22px 30px 26px;display:grid;gap:18px}
-.rv-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px}
+.rv-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media screen and (max-width:1240px){.rv-tiles{grid-template-columns:1fr 1fr}}
 .rv-tile{border:1px solid var(--line);border-radius:14px;padding:13px 15px;background:var(--surface)}
 .rv-tile b{display:block;font-size:1.32rem;line-height:1.2;font-weight:800;letter-spacing:-.02em}
 .rv-tile span{display:block;color:var(--muted);font-size:.84rem;line-height:1.35;margin-top:3px}
