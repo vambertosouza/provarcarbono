@@ -906,7 +906,7 @@ h1:focus,h2:focus{outline:none}
   <div class="meth-grid" id="metodologias" role="group" aria-label="Passo 1 — escolha a metodologia">
     <button class="meth" data-meth="ghg" aria-pressed="true"><div class="m-k">Metodologia 1</div><div class="m-t">GHG Protocol Brasil</div><div class="m-d">Escopos 1, 2 e 3. Fatores versionados por ano-base, GWP do AR5. É a base do cálculo do dossiê.</div></button>
     <button class="meth" data-meth="iso" aria-pressed="false"><div class="m-k">Metodologia 2</div><div class="m-t">ISO 14064-1</div><div class="m-d">As mesmas emissões reorganizadas nas categorias 1 a 6 da norma — útil quando o cliente ou verificador pede nesse formato.</div></button>
-    <button class="meth" data-meth="sbce" aria-pressed="false"><div class="m-k">Metodologia 3</div><div class="m-t">Triagem SBCE</div><div class="m-d">Lei 15.042/2024 (art. 30): limiares de 10 mil e 25 mil tCO₂e/ano aplicados só às emissões diretas das fontes/instalações reguladas — separados do inventário corporativo. Triagem, não parecer jurídico.</div></button>
+    <button class="meth" data-meth="sbce" aria-pressed="false"><div class="m-k">Metodologia 3</div><div class="m-t">Triagem SBCE</div><div class="m-d">Lei 15.042/2024 (art. 30): limiares de 10 mil e 25 mil tCO₂e/ano, só para emissões diretas e por instalação — separados do inventário corporativo. A soma da empresa é um sinal inicial. Triagem, não parecer jurídico.</div></button>
     <button class="meth" data-meth="credito" aria-pressed="false"><div class="m-k">Metodologia 4</div><div class="m-t">Crédito de carbono</div><div class="m-d">Quantidade equivalente em créditos e custo estimado pelo preço que você informar. Compensação fica fora do inventário.</div></button>
   </div>
 
@@ -1646,14 +1646,15 @@ if(CONTATO_EMAIL){
         ["GWP (potencial de aquecimento)","AR5 (IPCC), mesmos fatores do GHG Protocol neste teste"],
         ["Ano-base dos fatores","SIN e mistura dos combustíveis 2025 · aço worldsteel 2025 · alumínio IAI 2023 · resíduos DESNZ/DEFRA 2026"]],
       mudou:"só o <strong>agrupamento</strong> muda — escopos viram <strong>categorias 1 a 4</strong> da norma (5 e 6 fora do teste). O total e os fatores são os mesmos."},
-    sbce:{t:"📊 Triagem regulatória — SBCE (Lei 15.042/2024, art. 30)",sub:"Separada do inventário corporativo: os limiares valem para as emissões das fontes e instalações reguladas (diretas). Energia comprada e material comprado não entram no enquadramento.",
+    sbce:{t:"📊 Triagem regulatória — SBCE (Lei 15.042/2024, art. 30)",sub:"Separada do inventário corporativo: os limiares valem para as emissões das fontes e instalações reguladas (diretas). Energia comprada e material comprado ficam fora desta triagem.",
       nome:"Triagem SBCE",
       auto:[["Limiar automático de monitoramento","acima de 10.000 tCO₂e/ano (art. 30); até 10.000, fora"],
         ["Limiar automático de conciliação","acima de 25.000 tCO₂e/ano (art. 30); até 25.000, monitoramento"],
         ["Base da triagem regulatória","Só emissões diretas das fontes/instalações reguladas (escopo 1 de combustíveis/processo informados), anualizadas"],
-        ["Fora da triagem","Energia comprada (escopo 2) e material, resíduo e frete (escopo 3) — ficam no inventário corporativo, não no enquadramento"],
+        ["Como o limiar é medido","Por instalação ou, quando só há fontes móveis, pelo conjunto delas (minuta em consulta). Aqui a conta soma a empresa inteira"],
+        ["Fora da triagem","Energia comprada (escopo 2) e material, resíduo e frete (escopo 3) — ficam no inventário corporativo"],
         ["GWP / fatores","AR5 · mesmos fatores automáticos abaixo"]],
-      mudou:"a <strong>triagem regulatória se separa do inventário corporativo</strong>: os limiares de 10 mil e 25 mil tCO₂e/ano (art. 30) passam a valer só sobre as <strong>emissões diretas</strong> — energia comprada e material comprado ficam fora do enquadramento."},
+      mudou:"a <strong>triagem regulatória se separa do inventário corporativo</strong>: os limiares de 10 mil e 25 mil tCO₂e/ano (art. 30) passam a valer só sobre as <strong>emissões diretas</strong> — energia comprada e material comprado ficam fora desta triagem."},
     credito:{t:"📊 Crédito de carbono — equivalente e custo",sub:"Quantidade equivalente ao total estimado e custo pelo preço informado. Compensação fica fora do inventário e da meta.",
       nome:"Crédito de carbono",
       auto:[["Conversão automática","1 crédito = 1 tCO₂e do total estimado"],
@@ -1874,12 +1875,18 @@ if(CONTATO_EMAIL){
   var SBCE_SETOR={aluminio:"e1",cimento:"e1","aco-integrada":"e1",papel:"e1",vidro:"e1",petroleo:"e1","min-ferro-bauxita":"e1",
     "aco-semi":"e2",ceramica:"e2",alimentos:"e2",refino:"e2",eletrico:"e2","min-outras":"e2",transporte:"e3",
     quimica:"quimica",aereo:"aereo",residuos:"residuos"};
+  /* Minuta do decreto do PB-MRV, em consulta pública até 05/02/2027. É proposta, não regra:
+     rever estes textos quando o decreto for publicado. Conferido em 30/12/2026 em análise jurídica;
+     o texto da minuta não foi lido (plataforma Brasil Participativo fora do ar). */
+  var SBCE_MINUTA_FONTE="https://www.mayerbrown.com/en/insights/publications/2026/12/semc-submits-to-public-consultation-draft-decrees-establishing-the-pbmrv-and-the-pbce-under-the-sbce";
+  var SBCE_INSTALACAO="Esta conta soma as emissões diretas informadas para a empresa inteira e serve como sinal inicial. Pela minuta em consulta, o limiar é medido por instalação ou, quando só há fontes móveis, pelo conjunto delas. Se você tem mais de uma unidade, faça uma triagem para cada. Unidades integradas na operação são somadas, mesmo com CNPJs ou contratos diferentes.";
+  var SBCE_MINUTA="A minuta do decreto de medição (PB-MRV), em consulta pública até 05/02/2027, é proposta, não regra. Ela permite que o órgão gestor inclua a energia comprada e prevê adesão voluntária de quem está abaixo do limiar, quando já houver regras para a atividade.";
   function setorSbce(){
     var s=el("c-setor"),et=SBCE_ETAPA[SBCE_SETOR[s.value]||"outro"];
     return {nome:s.options[s.selectedIndex].text,inicio:et[0],texto:et[1],
       ressalva:"Estar no setor não basta: a obrigação também depende de emissões diretas acima de 10.000 tCO₂e/ano e de regras ainda em definição. O primeiro ano de cada etapa é para elaborar o plano de monitoramento."};
   }
-  var CREDITO_SBCE="Crédito do mercado voluntário não cumpre automaticamente obrigação no SBCE: para isso, precisa ser reconhecido como CRVE, com metodologia credenciada, verificação independente e registro.";
+  var CREDITO_SBCE="Crédito do mercado voluntário não cumpre automaticamente obrigação no SBCE: para isso, precisa ser reconhecido como CRVE, com metodologia credenciada, verificação independente e inscrição no registro central. A minuta em consulta exige também a baixa do crédito no registro de origem.";
   function bars(rows){
     var max=Math.max.apply(null,rows.map(function(r){return r[1];}).concat([0.0001]));
     return rows.map(function(r){
@@ -1928,8 +1935,10 @@ if(CONTATO_EMAIL){
         ["Limiar de monitoramento (art. 30)","acima de 10.000 tCO₂e/ano"],["Limiar de conciliação (art. 30)","acima de 25.000 tCO₂e/ano"],
         ["Distância da base até o 1º limiar",fx==="fora"?(Math.round(r.sbceBase*1000000)/1000000===10000?"no limiar":f2(10000-r.sbceBase)+" tCO₂e/ano abaixo"):f2(r.sbceBase-10000)+" tCO₂e/ano acima"],
         ["Setor informado",setor.nome],["Calendário do setor",setor.inicio]].concat(baseKv);
-      alert='<div class="alert '+cls+'"><strong>Triagem regulatória (art. 30 da Lei 15.042/2024):</strong> '+faixa+' Material comprado, resíduo, frete e energia comprada são emissões indiretas: entram no inventário corporativo, <strong>não</strong> no enquadramento. É triagem — o enquadramento jurídico definitivo depende das fontes/instalações reguladas e da regulamentação; isto não é parecer jurídico.</div>'+
-        '<div class="alert info"><strong>Quando começa — '+setor.inicio+':</strong> '+setor.texto+' '+setor.ressalva+' Fonte: <a href="'+SBCE_FONTE+'" target="_blank" rel="noopener">Ministério da Fazenda, Portaria nº 3.199/2026</a>, conferida em 28/12/2026.</div>';
+      alert='<div class="alert '+cls+'"><strong>Triagem regulatória (art. 30 da Lei 15.042/2024):</strong> '+faixa+' Material comprado, resíduo, frete e energia comprada são emissões indiretas: entram no inventário corporativo, <strong>não</strong> nesta triagem. É triagem — o enquadramento jurídico definitivo depende das fontes/instalações reguladas e da regulamentação; isto não é parecer jurídico.</div>'+
+        '<div class="alert info"><strong>Quando começa — '+setor.inicio+':</strong> '+setor.texto+' '+setor.ressalva+' Fonte: <a href="'+SBCE_FONTE+'" target="_blank" rel="noopener">Ministério da Fazenda, Portaria nº 3.199/2026</a>, conferida em 28/12/2026.</div>'+
+        '<div class="alert info"><strong>Uma instalação ou a empresa toda?</strong> '+SBCE_INSTALACAO+'</div>'+
+        '<div class="alert info"><strong>O que ainda pode mudar:</strong> '+SBCE_MINUTA+' Fonte: <a href="'+SBCE_MINUTA_FONTE+'" target="_blank" rel="noopener">análise do escritório Mayer Brown sobre a minuta</a>, conferida em 30/12/2026.</div>';
     }else{
       bigK="Créditos equivalentes ao período";bigV=f2(r.total)+" créditos";
       bigD="1 crédito = 1 tCO₂e · custo estimado de "+money(r.custo)+" a "+money(r.preco)+"/t informado por você.";
@@ -2094,7 +2103,8 @@ if(CONTATO_EMAIL){
         [10000,25000].map(function(x){return '<span style="position:absolute;top:0;height:26px;border-left:1.5px dashed var(--ink);left:'+(x/teto*100)+'%"></span>';}).join("")+
         '<div style="position:relative;height:42px;font-size:.8rem;margin-top:8px"><span style="position:absolute;left:'+(10000/teto*100)+'%;transform:translateX(-50%);text-align:center">10.000<br>monitoramento</span><span style="position:absolute;left:'+(25000/teto*100)+'%;transform:translateX(-60%);text-align:center">25.000<br>conciliação</span></div></div>'+
         '<p style="margin:8px 0 0">'+{fora:"Até 10.000 tCO₂e/ano: fora do monitoramento nesta triagem.",monitoramento:"Acima de 10.000 tCO₂e/ano: faixa de monitoramento.",conciliacao:"Acima de 25.000 tCO₂e/ano: faixa de conciliação."}[faixaSbce(r.sbceBase)]+' Não é parecer jurídico.</p>'+
-        '<p style="margin:8px 0 0"><strong>Setor: '+setorSbce().nome+'.</strong> '+setorSbce().texto+' '+setorSbce().ressalva+' Fonte: Portaria SEMC/MF nº 3.199/2026.</p></section>';
+        '<p style="margin:8px 0 0"><strong>Setor: '+setorSbce().nome+'.</strong> '+setorSbce().texto+' '+setorSbce().ressalva+' Fonte: Portaria SEMC/MF nº 3.199/2026.</p>'+
+        '<p style="margin:8px 0 0">'+SBCE_INSTALACAO+'</p><p style="margin:8px 0 0">'+SBCE_MINUTA+'</p></section>';
     }else if(curMeth==="credito"){
       extra='<section class="rv-card"><h4>Quanto custaria compensar</h4><p class="sub2">'+f2(r.total)+' créditos em três cenários de preço</p>'+
         VZ.barras([{nome:"Metade do preço",v:r.custo/2,txt:money(r.custo/2)},{nome:"Preço informado ("+money(r.preco)+"/t)",v:r.custo,txt:money(r.custo)},{nome:"Dobro do preço",v:r.custo*2,txt:money(r.custo*2)}])+'<p style="margin:10px 0 0">'+CREDITO_SBCE+'</p></section>';
@@ -2167,7 +2177,7 @@ if(CONTATO_EMAIL){
     L.push("- Escopo 3 (material, resíduos, frete): "+f2(r.e3)+" tCO2e");
     L.push("- TOTAL: "+f2(r.total)+" tCO2e · projeção anualizada: "+f2(r.anual)+" tCO2e/ano");
     var fxSbce=faixaSbce(r.sbceBase);
-    L.push("- Triagem regulatória SBCE (art. 30, Lei 15.042/2024) — SEPARADA do inventário: base de emissões diretas (escopo 1) anualizada = "+f2(r.sbceBase)+" tCO2e/ano -> "+(fxSbce==="fora"?"até 10.000 tCO2e/ano (fora do monitoramento nesta triagem; a lei fala em acima de 10.000)":fxSbce==="monitoramento"?"acima de 10.000 e até 25.000 tCO2e/ano (faixa de monitoramento)":"acima de 25.000 tCO2e/ano (faixa de conciliação)")+". Energia comprada e escopo 3 ("+f2(r.foraSbce)+" tCO2e/ano anualizados) NÃO entram no enquadramento. Triagem, não enquadramento jurídico definitivo.");
+    L.push("- Triagem regulatória SBCE (art. 30, Lei 15.042/2024) — SEPARADA do inventário: base de emissões diretas (escopo 1) anualizada = "+f2(r.sbceBase)+" tCO2e/ano -> "+(fxSbce==="fora"?"até 10.000 tCO2e/ano (fora do monitoramento nesta triagem; a lei fala em acima de 10.000)":fxSbce==="monitoramento"?"acima de 10.000 e até 25.000 tCO2e/ano (faixa de monitoramento)":"acima de 25.000 tCO2e/ano (faixa de conciliação)")+". Energia comprada e escopo 3 ("+f2(r.foraSbce)+" tCO2e/ano anualizados) ficam fora desta triagem. Triagem, não enquadramento jurídico definitivo.");
     var setor=setorSbce();
     L.push("- Calendário do SBCE — setor informado: "+setor.nome+" -> "+setor.inicio+". "+setor.texto+" "+setor.ressalva+" Fonte: Ministério da Fazenda, Portaria SEMC/MF nº 3.199/2026, conferida em 28/12/2026.");
     if(r.prod)L.push("- Intensidade: "+f2(r.total/r.prod)+" tCO2e por tonelada produzida");
@@ -2179,6 +2189,8 @@ if(CONTATO_EMAIL){
     L.push("- Estimativa para teste, a partir de dados informados sem documentos.");
     L.push("- Não é inventário verificado, selo, certificado nem garantia de neutralidade.");
     L.push("- Fatores são médias publicadas, algumas de fora do Brasil (aço, alumínio e resíduos). Confira na fonte oficial do ano-base e use o fator do fornecedor quando houver.");
+    L.push("- SBCE, instalação ou empresa: "+SBCE_INSTALACAO);
+    L.push("- SBCE, o que ainda pode mudar: "+SBCE_MINUTA+" Fonte: análise do escritório Mayer Brown, conferida em 30/12/2026: "+SBCE_MINUTA_FONTE);
     L.push("- Triagem SBCE não é parecer jurídico; enquadramento é pelas fontes/instalações reguladas (art. 30) e pela regulamentação.");
     L.push("- Privacidade por inferência: este relatório é da própria empresa e traz o percentual exato. Para a âncora, compartilhe só a parcela atribuída e o método em termos gerais — parcela + percentual exato permitiriam reconstruir o total por divisão.");
     L.push("- Crédito de carbono fica fora do inventário e da meta; qualidade (CCP/VCMI) deve ser exigida. "+CREDITO_SBCE);
@@ -2315,7 +2327,7 @@ if(CONTATO_EMAIL){
     var r=calc(),per=r.meses+(r.meses===1?" mês":" meses"),extra=[];
     var result=curMeth==="sbce"?f2(r.sbceBase)+" tCO2e/ano":curMeth==="credito"?f2(r.total)+" créditos":f2(r.total)+" tCO2e";
     var label=curMeth==="sbce"?"Base direta anualizada da triagem SBCE":curMeth==="credito"?"Créditos equivalentes no período":"Total no período";
-    if(curMeth==="sbce")extra.push("Inventário total anualizado: "+f2(r.anual)+" tCO2e/ano. Base direta: "+f2(r.sbceBase)+" tCO2e/ano. Limiar de monitoramento: acima de 10.000 tCO2e/ano. Limiar de conciliação: acima de 25.000 tCO2e/ano. Triagem, não parecer jurídico.","Setor informado: "+setorSbce().nome+". Calendário: "+setorSbce().inicio+". "+setorSbce().texto+" "+setorSbce().ressalva+" Fonte: Portaria SEMC/MF nº 3.199/2026.");
+    if(curMeth==="sbce")extra.push("Inventário total anualizado: "+f2(r.anual)+" tCO2e/ano. Base direta: "+f2(r.sbceBase)+" tCO2e/ano. Limiar de monitoramento: acima de 10.000 tCO2e/ano. Limiar de conciliação: acima de 25.000 tCO2e/ano. Triagem, não parecer jurídico.","Setor informado: "+setorSbce().nome+". Calendário: "+setorSbce().inicio+". "+setorSbce().texto+" "+setorSbce().ressalva+" Fonte: Portaria SEMC/MF nº 3.199/2026.",SBCE_INSTALACAO,SBCE_MINUTA+" Conferido em 30/12/2026.");
     if(curMeth==="credito")extra.push("Custo estimado: "+money(r.custo)+". Metade do preço: "+money(r.custo/2)+". Dobro do preço: "+money(r.custo*2)+". Compensação fora do inventário.",CREDITO_SBCE);
     if(curMeth==="iso")extra.push("Categoria 1: "+f2(r.e1)+" tCO2e; categoria 2: "+f2(r.e2)+" tCO2e; categoria 3: "+f2(r.frete)+" tCO2e; categoria 4: "+f2(r.aco+r.aluminio+r.aterro+r.reciclado)+" tCO2e. Categorias 5 e 6 não incluídas neste teste.");
     return {company:el("c-empresa").value.trim()||"Empresa não informada",method:METH[curMeth].nome,period:per,date:new Date().toLocaleDateString("pt-BR"),resultLabel:label,result:result,extra:extra,fullText:reportText(),
@@ -2356,6 +2368,8 @@ if(CONTATO_EMAIL){
     rows.push(["usuario","metodologia_escolhida",curMeth,"","escolhida pelo usuario"]);
     rows.push(["usuario","setor_sbce",setorSbce().nome,"","informado pelo usuario; nao altera o calculo"]);
     rows.push(["automatico_metodologia","calendario_sbce",setorSbce().inicio,"","Portaria SEMC/MF 3.199/2026, conferida em 28/12/2026"]);
+    rows.push(["automatico_metodologia","base_triagem_sbce","Soma da empresa inteira","","Sinal inicial. "+SBCE_INSTALACAO]);
+    rows.push(["automatico_metodologia","minuta_pb_mrv","Em consulta publica ate 05/02/2027","",SBCE_MINUTA]);
     rows.push(["usuario","periodo",r.meses,"meses","informado pelo usuario"]);
     [["energia","c-energia","kWh/mes"],["diesel","c-diesel","L/mes"],["gasolina","c-gasolina","L/mes"],
      ["etanol","c-etanol","L/mes"],["glp","c-glp","kg/mes"],["aco","c-aco","t/mes"],
